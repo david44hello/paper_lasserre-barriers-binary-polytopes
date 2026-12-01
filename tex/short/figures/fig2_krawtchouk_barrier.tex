@@ -1,0 +1,46 @@
+\begin{figure}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize]
+  \draw[-{Stealth[length=2.2mm]}, thick] (0,0) -- (10.4,0) node[right] {Lasserre level $r$};
+  \draw[-{Stealth[length=2.2mm]}, thick] (0,0) -- (0,6.25) node[above] {Fixed-coordinate protection $c / \sqrt{n}$};
+
+  \fill[failredfill, opacity=0.75]
+    (1.5, 1.10) -- (3.0, 1.905) -- (4.5, 2.567) -- (6.0, 3.143) -- (7.5, 3.656) -- (9.0, 4.125)
+    -- (9.0, 5.90) -- (1.5, 5.90) -- cycle;
+  \fill[okgreenfill, opacity=0.75]
+    (1.5, 0) -- (9.0, 0) -- (9.0, 4.125) -- (7.5, 3.656) -- (6.0, 3.143) -- (4.5, 2.567) -- (3.0, 1.905) -- (1.5, 1.10) -- cycle;
+
+  \draw[accentblue, thick, dashed]
+    plot[smooth] coordinates {(1.5, 1.10) (3.0, 1.556) (4.5, 1.905) (6.0, 2.20) (7.5, 2.460) (9.0, 2.694)};
+  \node[accentblue, font=\scriptsize, anchor=west] at (9.10, 2.69) {$\sqrt{r}$ lower bound};
+
+  \draw[accentpurple, thick, dotted]
+    plot[smooth] coordinates {(1.5, 2.20) (3.0, 3.111) (4.5, 3.811) (6.0, 4.40) (7.5, 4.919) (9.0, 5.389)};
+  \node[accentpurple, font=\scriptsize, anchor=west] at (9.10, 5.38) {$2\sqrt{r}$ Gershgorin bound};
+
+  \draw[black, very thick]
+    plot[smooth] coordinates {(1.5, 1.10) (3.0, 1.905) (4.5, 2.567) (6.0, 3.143) (7.5, 3.656) (9.0, 4.125)};
+  \node[black, font=\scriptsize\bfseries, anchor=west] at (9.10, 4.12) {$\kappa_{n,r+1}/\sqrt{n}$ (EXACT)};
+
+  \foreach \x/\y/\lbl in {1.5/1.10/{$1.00$}, 3.0/1.905/{$1.73$}, 4.5/2.567/{$2.33$}, 6.0/3.143/{$2.86$}, 7.5/3.656/{$3.32$}, 9.0/4.125/{$3.75$}}{
+    \fill[black] (\x,\y) circle (2.2pt);
+    \node[font=\tiny, anchor=south east, fill=white, inner sep=1pt, fill opacity=0.88, text opacity=1] at (\x-0.08,\y+0.09) {\lbl};
+  }
+
+  \foreach \r in {1,2,3,4,5,6}{
+    \draw (1.5*\r, 0.08) -- (1.5*\r, -0.08) node[below] {$\r$};
+  }
+  \foreach \v in {1,2,3,4,5}{
+    \draw (0.08, 1.1*\v) -- (-0.08, 1.1*\v) node[left] {$\v$};
+  }
+
+  \node[failred!85!black, font=\scriptsize\bfseries, align=center, fill=failredfill!90, draw=failred!45, rounded corners=2pt, inner sep=3pt] at (3.95, 5.42)
+    {IMPOSSIBLE FOR ALL $P \supseteq W_0(c)$\\[-1pt]\normalfont\scriptsize $\mathbf{1/2} \in \mathrm{Las}_r(P)$ by spectral barrier (Thm.~\ref*{thm:kraw-barrier}(a))};
+  \node[okgreen!85!black, font=\scriptsize\bfseries, align=center, fill=okgreenfill!90, draw=okgreen!45, rounded corners=2pt, inner sep=3pt] at (5.95, 0.65)
+    {ACHIEVED CONSTRUCTIVELY ON FEW FACETS\\[-1pt]\normalfont\scriptsize $P_H(n)$ ($r=1$, all $n$) and dual-BCH $P_{\mathrm{Kraw}}(n,r)$ ($n = 2^m{-}1$, $\le 2(n{+}1)^r$, Thm.~\ref*{thm:kraw-barrier}(b,c))};
+\end{tikzpicture}%
+}
+\caption{Exact phase diagram of the universal $W_0(c)$ Krawtchouk--Lasserre barrier (Theorem~\ref{thm:kraw-barrier}) in the large-$n$ scaling $c / \sqrt{n}$ for Lasserre levels $r = 1, \dots, 6$. Above the exact Krawtchouk eigenvalue curve $\kappa_{n, r+1}/\sqrt{n}$ (black; shaded red region), no $W_0(c)$-protected $0$--$1$ polytope---regardless of facet count or asymmetry---can be refuted at Lasserre level $r$. At every integer $c \le c^*(n, r) = \lceil\kappa_{n, r+1}\rceil - 1$ (green), the explicit polynomial-facet dual-BCH polytopes $P_{\mathrm{Kraw}}(n, r)$ (for $n = 2^m - 1$, $1 \le r \le (n - 1)/2$) and $< 4n$-facet Sylvester--Hadamard polytopes $P_H(n)$ (for every $n \ge 2$ at $r = 1$) achieve $\operatorname{Las-rank} \le r$ while forcing $\mathrm{LS}_+, \mathrm{SA}, \mathrm{LS}, \mathrm{BCC}, \mathrm{Split}, \mathrm{CG} \ge c + 1$.}
+\label{fig:krawtchouk-barrier}
+\end{figure}

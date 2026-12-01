@@ -1,0 +1,189 @@
+\section{Discussion and Open Directions}\label{sec:discussion}
+
+The theorems in Sections~\ref{sec:krawtchouk} and~\ref{sec:seven-atlas} determine the exact spectral limit for $W_0(c)$-protected $0$--$1$ polytopes and organize the seven classical relaxation hierarchies into a five-tier combinatorial atlas. Beyond these boundaries lie natural directions for further work:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Breaking $\Theta(\sqrt{rn})$ for Lasserre versus $\mathrm{LS}_+$ beyond $W_0(c)$:} Theorem~\ref{thm:kraw-barrier}(a) proves that within the class of $W_0(c)$-protected $0$--$1$ polytopes, Lasserre level~$1$ can never surpass $c^*(n, 1) = \lceil\sqrt{n}\rceil - 1$, and the $< 4n$-facet Sylvester--Hadamard polytope $P_H(n)$ attains this exact ceiling. Determining whether a polynomial-facet $0$--$1$ polytope with genuinely correlated (non-$W_0(c)$) protection can achieve $\operatorname{Las-rank} = O(1)$ alongside $\operatorname{LS_+-rank} = \omega(\sqrt{n})$---for instance $\Omega(n^{2/3})$ or $\Omega(n)$---is an inviting next step.
+  \item \emph{Closing the Lasserre constant gaps on $R_k$ and $P_{\mathrm{MP}}$:} Theorem~\ref{thm:seven-cliffs} establishes simultaneous dimension-linear ranks across all seven hierarchies, pinning down $\operatorname{CG-rank}$ and $\operatorname{split-rank}$ exactly while bracketing Lasserre rank in $[\max(1, \lfloor \frac{4}{5}k\rfloor), k]$ on $R_k$ and $[\lfloor \frac{d^2}{4(2d+1)}\rfloor + 1, 2d]$ on $P_{\mathrm{MP}}(M_d, \mathcal{P}_d)$. Pinning down the exact Lasserre rank constants on both combinatorial families is a natural problem for which we know of no resolution.
+\end{itemize}
+Further extensions---covering asymmetric biased-$W_p(c)$ Lasserre barriers, $d$-dimensional cross-split ($\mathrm{Cross}_d$) and convex-cover / Stabbing Planes lower bounds, tight noncommutative quantum Navascu\'es--Pironio--Ac\'in ($\mathrm{NPA}_r$) thresholds on frustrated $d$-level toric codes, planar-grid linear constraint system games, and Heisenberg hyperbooks, and convergence rates on complex Grassmannians, unitary groups, and multi-step exceptional flag manifolds, with linear-degree lower bounds on these and on Stiefel manifolds---are developed in Sections~4--6 of the companion expanded version~\cite{Goel2026Expanded}.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+
+\bibitem{AT11}
+Y.~H.~Au and L.~Tun\c{c}el,
+\emph{Complexity analyses of Bienstock--Zuckerberg and Lasserre relaxations on the matching and stable set polytopes},
+Proc.\ 15th Conf.\ Integer Program.\ Combin.\ Optim.\ (IPCO 2011), LNCS \textbf{6655}, pp.~14--26.
+
+\bibitem{AT18}
+Y.~H.~Au and L.~Tun\c{c}el,
+\emph{Elementary polytopes with high lift-and-project ranks for strong positive semidefinite operators},
+\emph{Discrete Optim.} \textbf{27} (2018), 103--129.
+
+\bibitem{AT25}
+Y.~H.~Au and L.~Tun\c{c}el,
+\emph{Stable set polytopes with high lift-and-project ranks for the Lov\'asz--Schrijver SDP operator},
+\emph{Math.\ Program.} \textbf{212}(1--2) (2025), 79--114.
+
+\bibitem{AS24}
+A.~Avni and A.~Samorodnitsky,
+\emph{Eigenvalues and eigenfunctions of a Hamming ball},
+preprint, arXiv:2411.14597, November 2024.
+
+\bibitem{Bal79}
+E.~Balas,
+\emph{Disjunctive programming},
+\emph{Ann.\ Discrete Math.} \textbf{5} (1979), 3--51.
+
+\bibitem{BCC93}
+E.~Balas, S.~Ceria, and G.~Cornu\'ejols,
+\emph{A lift-and-project cutting plane algorithm for mixed $0$--$1$ programs},
+\emph{Math.\ Program.} \textbf{58} (1993), 295--324.
+
+\bibitem{Bou87}
+A.~Bouchet,
+\emph{Greedy algorithm and symmetric matroids},
+\emph{Math.\ Program.} \textbf{38} (1987), 147--159.
+
+\bibitem{BGHMP06}
+J.~Buresh-Oppenheim, N.~Galesi, S.~Hoory, A.~Magen, and T.~Pitassi,
+\emph{Rank bounds and integrality gaps for cutting planes procedures},
+\emph{Theory of Computing} \textbf{2} (2006), 65--90.
+
+\bibitem{Chv73}
+V.~Chv\'atal,
+\emph{Edmonds polytopes and a hierarchy of combinatorial problems},
+\emph{Discrete Math.} \textbf{4} (1973), 305--337.
+
+\bibitem{CD01}
+W.~Cook and S.~Dash,
+\emph{On the matrix-cut rank of polyhedra},
+\emph{Math.\ Oper.\ Res.} \textbf{26}(1) (2001), 19--30.
+
+\bibitem{CKS90}
+W.~Cook, R.~Kannan, and A.~Schrijver,
+\emph{Chv\'atal closures for mixed integer programming problems},
+\emph{Math.\ Program.} \textbf{47} (1990), 155--174.
+
+\bibitem{CL01}
+G.~Cornu\'ejols and Y.~Li,
+\emph{Elementary closures for integer programs},
+\emph{Oper.\ Res.\ Lett.} \textbf{28}(1) (2001), 1--8.
+
+\bibitem{CL02}
+G.~Cornu\'ejols and Y.~Li,
+\emph{On the rank of mixed $0,1$ polyhedra},
+\emph{Math.\ Program.} \textbf{91} (2002), 391--397.
+
+\bibitem{CPW26}
+G.~Cornu\'ejols, V.~Patil, and J.~Wei,
+\emph{The Lasserre rank of the cropped hypercube},
+preprint, arXiv:2609.27748, September 2026.
+
+\bibitem{DD21}
+S.~Dash and Y.~Dubey,
+\emph{On polytopes with linear rank with respect to generalizations of the split closure},
+preprint, arXiv:2110.04344, October 2021.
+
+\bibitem{DelPia26}
+A.~Del Pia,
+\emph{A quadratic upper bound on the Chv\'atal rank of polytopes in the $0/1$-cube},
+preprint, arXiv:2609.32210, September 2026.
+
+\bibitem{Edm65}
+J.~Edmonds,
+\emph{Maximum matching and a polyhedron with $0,1$-vertices},
+\emph{J.\ Res.\ Nat.\ Bur.\ Standards B} \textbf{69} (1965), 125--130.
+
+\bibitem{ES03}
+F.~Eisenbrand and A.~S.~Schulz,
+\emph{Bounds on the Chv\'atal rank of polytopes in the $0/1$-cube},
+\emph{Combinatorica} \textbf{23}(2) (2003), 245--261.
+
+\bibitem{Goel2026Expanded}
+D.~Goel,
+\emph{Expanded Version of ``Exact Lasserre Barriers and Seven-Hierarchy Separations for Binary Polytopes''},
+preprint, December 2026,\\
+\url{https://doi.org/10.5281/zenodo.24717367}
+
+\bibitem{Gri01}
+D.~Grigoriev,
+\emph{Linear lower bound on degrees of Positivstellensatz calculus proofs for the parity},
+\emph{Theoret.\ Comput.\ Sci.} \textbf{259}(1--2) (2001), 613--622.
+
+\bibitem{Jer75}
+R.~G.~Jeroslow,
+\emph{On defining sets of vertices of the hypercube by linear inequalities},
+\emph{Discrete Math.} \textbf{11}(2) (1975), 119--124.
+
+\bibitem{KLM17}
+A.~Kurpisz, S.~Lepp\"anen, and M.~Mastrolilli,
+\emph{On the hardest problem formulations for the $0/1$ Lasserre hierarchy},
+\emph{Math.\ Oper.\ Res.} \textbf{42}(1) (2017), 135--143 (arXiv:1510.01891).
+
+\bibitem{KLM20}
+A.~Kurpisz, S.~Lepp\"anen, and M.~Mastrolilli,
+\emph{Sum-of-squares hierarchy lower bounds for symmetric formulations},
+\emph{Math.\ Program.} \textbf{182}(1--2) (2020), 369--397 (arXiv:1407.1746).
+
+\bibitem{Las01}
+J.~B.~Lasserre,
+\emph{Global optimization with polynomials and the problem of moments},
+\emph{SIAM J.\ Optim.} \textbf{11}(3) (2001), 796--817.
+
+\bibitem{Lau03}
+M.~Laurent,
+\emph{A comparison of the Sherali--Adams, Lov\'asz--Schrijver, and Lasserre relaxations for $0$--$1$ programming},
+\emph{Math.\ Oper.\ Res.} \textbf{28}(3) (2003), 470--496.
+
+\bibitem{Lov80}
+L.~Lov\'asz,
+\emph{Matroid matching and some applications},
+\emph{J.\ Combin.\ Theory Ser.\ B} \textbf{28}(2) (1980), 208--236.
+
+\bibitem{LS91}
+L.~Lov\'asz and A.~Schrijver,
+\emph{Cones of matrices and set-functions and $0$--$1$ optimization},
+\emph{SIAM J.\ Optim.} \textbf{1}(2) (1991), 166--190.
+
+\bibitem{MS77}
+F.~J.~MacWilliams and N.~J.~A.~Sloane,
+\emph{The Theory of Error-Correcting Codes},
+North-Holland, Amsterdam, 1977.
+
+\bibitem{MS09}
+C.~Mathieu and A.~Sinclair,
+\emph{Sherali--Adams relaxations of the matching polytope},
+Proc.\ 41st ACM Symp.\ Theory Comput.\ (STOC 2009), pp.~293--302.
+
+\bibitem{RS17}
+T.~Rothvo\ss{} and L.~Sanit\`a,
+\emph{$0/1$ polytopes with quadratic Chv\'atal rank},
+\emph{Oper.\ Res.} \textbf{65}(1) (2017), 212--220 (arXiv:1204.4753).
+
+\bibitem{Sch08}
+G.~Schoenebeck,
+\emph{Linear level Lasserre lower bounds for certain $k$-CSPs},
+Proc.\ 49th IEEE Symp.\ Found.\ Comput.\ Sci.\ (FOCS 2008), pp.~593--602.
+
+\bibitem{SA90}
+H.~D.~Sherali and W.~P.~Adams,
+\emph{A hierarchy of relaxations between the continuous and convex hull representations for zero-one programming problems},
+\emph{SIAM J.\ Discrete Math.} \textbf{3}(3) (1990), 411--430.
+
+\bibitem{SL23}
+L.~Slot and M.~Laurent,
+\emph{Sum-of-squares hierarchies for binary polynomial optimization},
+\emph{Math.\ Program.} \textbf{197}(2) (2023), 621--660 (arXiv:2011.04027).
+
+\bibitem{ST99}
+T.~Stephen and L.~Tun\c{c}el,
+\emph{On a representation of the matching polytope via semidefinite liftings},
+\emph{Math.\ Oper.\ Res.} \textbf{24}(1) (1999), 1--7.
+
+\end{thebibliography}
+}

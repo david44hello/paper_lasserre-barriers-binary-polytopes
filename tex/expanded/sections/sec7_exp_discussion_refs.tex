@@ -1,0 +1,408 @@
+\section{Discussion and Open Directions}\label{sec:exp-discussion}
+
+Across Sections~\ref{sec:krawtchouk}--\ref{sec:exp-manifolds}, we have established exact Lasserre barriers and seven-hierarchy separations for binary polytopes, biased-layer, multi-split, and convex-cover extensions, tight quantum $\mathrm{NPA}_r$ thresholds, and compact homogeneous-manifold sum-of-squares convergence laws and linear-degree lower bounds. Beyond these boundaries lie natural directions for further work:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Breaking $\Theta(\sqrt{rn})$ for Lasserre versus $\mathrm{LS}_+$ beyond $W_p(c)$:} Theorem~\ref{thm:kraw-barrier}(a) shows that within $W_0(c)$-protected $0$--$1$ polytopes, Lasserre level~$1$ can never surpass $c^*(n, 1) = \lceil\sqrt{n}\rceil - 1$. Determining whether a polynomial-facet $0$--$1$ polytope with genuinely correlated non-$W_p(c)$ protection can achieve $\operatorname{Las-rank} = O(1)$ alongside $\operatorname{LS_+-rank} = \omega(\sqrt{n})$ is an inviting next step.
+  \item \emph{Exact Lasserre rank constants on $R_k$ and $P_{\mathrm{MP}}$:} Closing the constant gaps between the lower and upper Lasserre bounds in Theorem~\ref{thm:seven-cliffs}---$[\max(1, \lfloor\frac{4}{5}k\rfloor), k]$ on $R_k$ and $[\lfloor\frac{d^2}{4(2d+1)}\rfloor + 1, 2d]$ on $P_{\mathrm{MP}}(M_d, \mathcal{P}_d)$---is a natural problem for which we know of no resolution.
+  \item \emph{Accelerated $O(1/r^2)$ Lasserre rates on compact homogeneous manifolds:} Theorems~\ref{thm:grassmann-sos}--\ref{thm:exceptional-flags} establish explicit $O(1/r)$ smoothing-kernel upper bounds for smooth functions on complex Grassmannians, unitary groups, and multi-step exceptional flag manifolds (and for bilinear forms on complex Grassmannians), and $O(1/\sqrt{r})$ bounds for Lipschitz functions on unitary groups and exceptional flag manifolds, whereas de Klerk and Laurent~\cite{dKL19}, Fang and Fawzi~\cite{FF21}, and Magron~\cite[Corollary~12]{Mag26} achieve $O(1/r^2)$ convergence on the sphere and on products of spheres, balls, simplices, and hypercubes via extremal polynomial kernels; determining whether analogous $O(1/r^2)$ rates hold on multi-step exceptional flag manifolds is an inviting next step.
+\end{itemize}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0.5pt}
+
+\bibitem{Goel2026Focused}
+D.~Goel,
+\emph{Exact Lasserre Barriers and Seven-Hierarchy Separations for Binary Polytopes},
+preprint, December 2026, \url{https://doi.org/10.5281/zenodo.24717371}
+
+\bibitem{ABRB26}
+A.~Almasi, D.~Bug\'ar, C.~Rouz\'e, and P.~Brown,
+\emph{Convergence rates of Sum-of-Hermitian-Squares hierarchies for the Pauli algebra},
+preprint, arXiv:2606.04940, June 2026.
+
+\bibitem{Ark12}
+A.~Arkhipov,
+\emph{Extending and characterizing quantum magic games},
+preprint, arXiv:1209.3819, 2012.
+
+\bibitem{AT11}
+Y.~H.~Au and L.~Tun\c{c}el,
+\emph{Complexity analyses of Bienstock--Zuckerberg and Lasserre relaxations on the matching and stable set polytopes},
+Proc.\ 15th Conf.\ Integer Program.\ Combin.\ Optim.\ (IPCO 2011), LNCS \textbf{6655}, pp.~14--26.
+
+\bibitem{AT18}
+Y.~H.~Au and L.~Tun\c{c}el,
+\emph{Elementary polytopes with high lift-and-project ranks for strong positive semidefinite operators},
+\emph{Discrete Optim.} \textbf{27} (2018), 103--129.
+
+\bibitem{AT25}
+Y.~H.~Au and L.~Tun\c{c}el,
+\emph{Stable set polytopes with high lift-and-project ranks for the Lov\'asz--Schrijver SDP operator},
+\emph{Math.\ Program.} \textbf{212}(1--2) (2025), 79--114.
+
+\bibitem{AS24}
+A.~Avni and A.~Samorodnitsky,
+\emph{Eigenvalues and eigenfunctions of a Hamming ball},
+preprint, arXiv:2411.14597, November 2024.
+
+\bibitem{BP16}
+S.~Bagchi and A.~K.~Pati,
+\emph{Uncertainty relations for general unitary operators},
+\emph{Phys.\ Rev.\ A} \textbf{94} (2016), 042104 (arXiv:1511.04730).
+
+\bibitem{BF98}
+T.~H.~Baker and P.~J.~Forrester,
+\emph{Nonsymmetric Jack polynomials and integral kernels},
+\emph{Duke Math.\ J.} \textbf{95}(1) (1998), 1--50.
+
+\bibitem{Bal79}
+E.~Balas,
+\emph{Disjunctive programming},
+\emph{Ann.\ Discrete Math.} \textbf{5} (1979), 3--51.
+
+\bibitem{BCC93}
+E.~Balas, S.~Ceria, and G.~Cornu\'ejols,
+\emph{A lift-and-project cutting plane algorithm for mixed $0$--$1$ programs},
+\emph{Math.\ Program.} \textbf{58} (1993), 295--324.
+
+\bibitem{BFIKPPR18}
+P.~Beame, N.~Fleming, R.~Impagliazzo, A.~Kolokolova, D.~Pankratov, T.~Pitassi, and R.~Robere,
+\emph{Stabbing planes},
+Proc.\ 9th Innov.\ Theor.\ Comput.\ Sci.\ (ITCS 2018), LIPIcs \textbf{94}, pp.~10:1--10:20.
+
+\bibitem{Bou87}
+A.~Bouchet,
+\emph{Greedy algorithm and symmetric matroids},
+\emph{Math.\ Program.} \textbf{38} (1987), 147--159.
+
+\bibitem{BNR09}
+P.~Bourgade, A.~Nikeghbali, and A.~Rouault,
+\emph{Circular Jacobi ensembles and deformed Verblunsky coefficients},
+\emph{Int.\ Math.\ Res.\ Not.\ IMRN} \textbf{2009} (2009), 4357--4394 (arXiv:0804.4512).
+
+\bibitem{BGHMP06}
+J.~Buresh-Oppenheim, N.~Galesi, S.~Hoory, A.~Magen, and T.~Pitassi,
+\emph{Rank bounds and integrality gaps for cutting planes procedures},
+\emph{Theory of Computing} \textbf{2} (2006), 65--90.
+
+\bibitem{Chv73}
+V.~Chv\'atal,
+\emph{Edmonds polytopes and a hierarchy of combinatorial problems},
+\emph{Discrete Math.} \textbf{4} (1973), 305--337.
+
+\bibitem{CKMR07}
+M.~Christandl, R.~K\"onig, G.~Mitchison, and R.~Renner,
+\emph{One-and-a-half quantum de Finetti theorems},
+\emph{Comm.\ Math.\ Phys.} \textbf{273}(2) (2007), 473--498 (arXiv:quant-ph/0602130).
+
+\bibitem{CLS17}
+R.~Cleve, L.~Liu, and W.~Slofstra,
+\emph{Perfect commuting-operator strategies for linear system games},
+\emph{J.\ Math.\ Phys.} \textbf{58} (2017), 012202 (arXiv:1606.02278).
+
+\bibitem{CM14}
+R.~Cleve and R.~Mittal,
+\emph{Characterization of binary constraint system games},
+Proc.\ 41st Int.\ Colloq.\ Automata, Languages, and Programming (ICALP 2014), LNCS \textbf{8572}, pp.~320--331.
+
+\bibitem{CD01}
+W.~Cook and S.~Dash,
+\emph{On the matrix-cut rank of polyhedra},
+\emph{Math.\ Oper.\ Res.} \textbf{26}(1) (2001), 19--30.
+
+\bibitem{CKS90}
+W.~Cook, R.~Kannan, and A.~Schrijver,
+\emph{Chv\'atal closures for mixed integer programming problems},
+\emph{Math.\ Program.} \textbf{47} (1990), 155--174.
+
+\bibitem{CL01}
+G.~Cornu\'ejols and Y.~Li,
+\emph{Elementary closures for integer programs},
+\emph{Oper.\ Res.\ Lett.} \textbf{28}(1) (2001), 1--8.
+
+\bibitem{CL02}
+G.~Cornu\'ejols and Y.~Li,
+\emph{On the rank of mixed $0,1$ polyhedra},
+\emph{Math.\ Program.} \textbf{91} (2002), 391--397.
+
+\bibitem{CPW26}
+G.~Cornu\'ejols, V.~Patil, and J.~Wei,
+\emph{The Lasserre rank of the cropped hypercube},
+preprint, arXiv:2609.27748, September 2026.
+
+\bibitem{DT20}
+D.~Dadush and S.~Tiwari,
+\emph{On the complexity of branching proofs},
+Proc.\ 35th Comput.\ Complex.\ Conf.\ (CCC 2020), LIPIcs \textbf{169}, pp.~34:1--34:35.
+
+\bibitem{DDG12}
+S.~Dash, S.~S.~Dey, and O.~G\"unl\"uk,
+\emph{Two-dimensional lattice-free cuts and asymmetric disjunctions for mixed-integer polyhedra},
+\emph{Math.\ Program.} \textbf{135} (2012), 221--254.
+
+\bibitem{DDGNS14}
+S.~Dash, N.~B.~Dobbs, O.~G\"unl\"uk, T.~J.~Nowicki, and G.~M.~\'Swirszcz,
+\emph{Lattice-free sets, multi-branch split disjunctions, and mixed-integer programming},
+\emph{Math.\ Program.} \textbf{145}(1--2) (2014), 483--508.
+
+\bibitem{DD21}
+S.~Dash and Y.~Dubey,
+\emph{On polytopes with linear rank with respect to generalizations of the split closure},
+preprint, arXiv:2110.04344, October 2021.
+
+\bibitem{dKL19}
+E.~de Klerk and M.~Laurent,
+\emph{Convergence analysis of a Lasserre hierarchy of upper bounds for polynomial minimization on the sphere},
+preprint, arXiv:1904.08828, April 2019.
+
+\bibitem{DelPia26}
+A.~Del Pia,
+\emph{A quadratic upper bound on the Chv\'atal rank of polytopes in the $0/1$-cube},
+preprint, arXiv:2609.32210, September 2026.
+
+\bibitem{DDM23}
+S.~S.~Dey, Y.~Dubey, and M.~Molinaro,
+\emph{Lower bounds on the size of general branch-and-bound trees},
+\emph{Math.\ Program.} \textbf{198} (2023), 539--559 (arXiv:2103.09807).
+
+\bibitem{Edm65}
+J.~Edmonds,
+\emph{Maximum matching and a polyhedron with $0,1$-vertices},
+\emph{J.\ Res.\ Nat.\ Bur.\ Standards B} \textbf{69} (1965), 125--130.
+
+\bibitem{ES03}
+F.~Eisenbrand and A.~S.~Schulz,
+\emph{Bounds on the Chv\'atal rank of polytopes in the $0/1$-cube},
+\emph{Combinatorica} \textbf{23}(2) (2003), 245--261.
+
+\bibitem{FF21}
+K.~Fang and H.~Fawzi,
+\emph{The sum-of-squares hierarchy on the sphere, and applications in quantum information theory},
+\emph{Math.\ Program.} \textbf{190} (2021), 331--360.
+
+\bibitem{FKMPRSZ25}
+M.~Fanizza, L.~Kroell, A.~Mehta, C.~Paddock, D.~Rochette, W.~Slofstra, and Y.~Zhao,
+\emph{The NPA hierarchy does not always attain the commuting operator value},
+preprint, arXiv:2510.04943, October 2025.
+
+\bibitem{FGI+21}
+N.~Fleming, M.~G\"o\"os, R.~Impagliazzo, T.~Pitassi, R.~Robere, L.-Y.~Tan, and A.~Wigderson,
+\emph{On the power and limitations of branch and cut},
+Proc.\ 36th Comput.\ Complex.\ Conf.\ (CCC 2021), LIPIcs \textbf{200}, pp.~6:1--6:30.
+
+\bibitem{FW08}
+P.~J.~Forrester and S.~O.~Warnaar,
+\emph{The importance of the Selberg integral},
+\emph{Bull.\ Amer.\ Math.\ Soc.\ (N.S.)} \textbf{45}(4) (2008), 489--534 (arXiv:0710.3981).
+
+\bibitem{GK23}
+L.~Golowich and T.~Kaufman,
+\emph{NLTS Hamiltonians and strongly-explicit SoS lower bounds from low-rate quantum LDPC codes},
+preprint, arXiv:2311.09503, November 2023.
+
+\bibitem{Gri01}
+D.~Grigoriev,
+\emph{Linear lower bound on degrees of Positivstellensatz calculus proofs for the parity},
+\emph{Theoret.\ Comput.\ Sci.} \textbf{259}(1--2) (2001), 613--622.
+
+\bibitem{Gri01k}
+D.~Grigoriev,
+\emph{Complexity of Positivstellensatz proofs for the knapsack},
+\emph{Comput.\ Complex.} \textbf{10}(2) (2001), 139--154.
+
+\bibitem{Hel78}
+S.~Helgason,
+\emph{Differential Geometry, Lie Groups, and Symmetric Spaces},
+Academic Press, New York, 1978.
+
+\bibitem{Hoe63}
+W.~Hoeffding,
+\emph{Probability inequalities for sums of bounded random variables},
+\emph{J.\ Amer.\ Statist.\ Assoc.} \textbf{58}(301) (1963), 13--30.
+
+\bibitem{Jer75}
+R.~G.~Jeroslow,
+\emph{On defining sets of vertices of the hypercube by linear inequalities},
+\emph{Discrete Math.} \textbf{11}(2) (1975), 119--124.
+
+\bibitem{Kit03}
+A.~Yu.~Kitaev,
+\emph{Fault-tolerant quantum computation by anyons},
+\emph{Ann.\ Phys.} \textbf{303}(1) (2003), 2--30.
+
+\bibitem{KLM26}
+I.~Klep, N.~Leijenhorst, and V.~Magron,
+\emph{Quantitative semidefinite certificates for ground-state energies of Pauli Hamiltonians},
+preprint, arXiv:2605.29959, May 2026.
+
+\bibitem{KN26}
+N.~Kocurek and C.~Nirkhe,
+\emph{Spectral certificates and non-commutative sum-of-squares lower bounds for Hamiltonians},
+preprint, arXiv:2511.02264, November 2025 (v4, October 2026).
+
+\bibitem{KM09}
+R.~K\"onig and G.~Mitchison,
+\emph{A most compendious and facile quantum de Finetti theorem},
+\emph{J.\ Math.\ Phys.} \textbf{50}(1) (2009), 012105 (arXiv:quant-ph/0703210).
+
+\bibitem{KSDN24}
+I.~Kull, N.~Schuch, B.~Dive, and M.~Navascu\'es,
+\emph{Lower bounding ground-state energies of local Hamiltonians through the renormalization group},
+\emph{Phys.\ Rev.\ X} \textbf{14} (2024), 021008 (arXiv:2212.03014).
+
+\bibitem{KLM17}
+A.~Kurpisz, S.~Lepp\"anen, and M.~Mastrolilli,
+\emph{On the hardest problem formulations for the $0/1$ Lasserre hierarchy},
+\emph{Math.\ Oper.\ Res.} \textbf{42}(1) (2017), 135--143 (arXiv:1510.01891).
+
+\bibitem{KLM20}
+A.~Kurpisz, S.~Lepp\"anen, and M.~Mastrolilli,
+\emph{Sum-of-squares hierarchy lower bounds for symmetric formulations},
+\emph{Math.\ Program.} \textbf{182}(1--2) (2020), 369--397 (arXiv:1407.1746).
+
+\bibitem{Las01}
+J.~B.~Lasserre,
+\emph{Global optimization with polynomials and the problem of moments},
+\emph{SIAM J.\ Optim.} \textbf{11}(3) (2001), 796--817.
+
+\bibitem{Las11}
+J.~B.~Lasserre,
+\emph{A new look at nonnegativity on closed sets and polynomial optimization},
+\emph{SIAM J.\ Optim.} \textbf{21}(3) (2011), 864--885.
+
+\bibitem{Lau03}
+M.~Laurent,
+\emph{A comparison of the Sherali--Adams, Lov\'asz--Schrijver, and Lasserre relaxations for $0$--$1$ programming},
+\emph{Math.\ Oper.\ Res.} \textbf{28}(3) (2003), 470--496.
+
+\bibitem{LS26}
+M.~Laurent and L.~Slot,
+\emph{An overview of convergence rates for sum of squares hierarchies in polynomial optimization},
+in \emph{Recent Developments in Industrial and Applied Mathematics} (ICIAM 2023), ICIAM2023 Springer Series, Springer, 2026, pp.~149--176 (arXiv:2408.04417).
+
+\bibitem{LR08}
+Y.~Li and J.-P.~P.~Richard,
+\emph{Cook, Kannan and Schrijver's example revisited},
+\emph{Discrete Optim.} \textbf{5}(4) (2008), 724--734.
+
+\bibitem{LPZ26}
+A.~Loi, M.~Palmieri, and F.~Zuddas,
+\emph{The Szeg\H{o} log-term and local rigidity of K\"ahler--Einstein polarizations of compact Hermitian symmetric spaces},
+preprint, arXiv:2611.12708, November 2026.
+
+\bibitem{Lov80}
+L.~Lov\'asz,
+\emph{Matroid matching and some applications},
+\emph{J.\ Combin.\ Theory Ser.\ B} \textbf{28}(2) (1980), 208--236.
+
+\bibitem{LS91}
+L.~Lov\'asz and A.~Schrijver,
+\emph{Cones of matrices and set-functions and $0$--$1$ optimization},
+\emph{SIAM J.\ Optim.} \textbf{1}(2) (1991), 166--190.
+
+\bibitem{MS77}
+F.~J.~MacWilliams and N.~J.~A.~Sloane,
+\emph{The Theory of Error-Correcting Codes},
+North-Holland, Amsterdam, 1977.
+
+\bibitem{Mag26}
+V.~Magron,
+\emph{Convergence rates for polynomial optimization on set products},
+\emph{SIAM J.\ Optim.} \textbf{36}(3) (2026), 1867--1886 (arXiv:2505.18580).
+
+\bibitem{MS08}
+S.~Massar and P.~Spindel,
+\emph{Uncertainty relation for the discrete Fourier transform},
+\emph{Phys.\ Rev.\ Lett.} \textbf{100} (2008), 190401 (arXiv:0710.0723).
+
+\bibitem{MS09}
+C.~Mathieu and A.~Sinclair,
+\emph{Sherali--Adams relaxations of the matching polytope},
+Proc.\ 41st ACM Symp.\ Theory Comput.\ (STOC 2009), pp.~293--302.
+
+\bibitem{Mor94}
+M.~Morgenstern,
+\emph{Existence and explicit constructions of $q + 1$ regular Ramanujan graphs for every prime power $q$},
+\emph{J.\ Combin.\ Theory Ser.\ B} \textbf{62}(1) (1994), 44--62.
+
+\bibitem{NPA08}
+M.~Navascu\'es, S.~Pironio, and A.~Ac\'in,
+\emph{A convergent hierarchy of semidefinite programs characterizing the set of quantum correlations},
+\emph{New J.\ Phys.} \textbf{10} (2008), 073013.
+
+\bibitem{PRSS23}
+C.~Paddock, V.~Russo, T.~Silverthorne, and W.~Slofstra,
+\emph{Arkhipov's theorem, graph minors, and linear system nonlocal games},
+\emph{Algebraic Combinatorics} \textbf{6}(4) (2023), 1119--1162 (arXiv:2205.04645).
+
+\bibitem{PT21}
+O.~Parekh and K.~Thompson,
+\emph{Application of the level-$2$ quantum Lasserre hierarchy in quantum approximation algorithms},
+Proc.\ 48th Int.\ Colloq.\ Automata, Languages, and Programming (ICALP 2021), LIPIcs \textbf{198}, pp.~102:1--102:20 (arXiv:2105.05698).
+
+\bibitem{Per72}
+A.~M.~Perelomov,
+\emph{Coherent states for arbitrary Lie group},
+\emph{Comm.\ Math.\ Phys.} \textbf{26}(3) (1972), 222--236.
+
+\bibitem{PNA10}
+S.~Pironio, M.~Navascu\'es, and A.~Ac\'in,
+\emph{Convergent relaxations of polynomial optimization problems with noncommuting variables},
+\emph{SIAM J.\ Optim.} \textbf{20}(5) (2010), 2157--2180 (arXiv:0903.4368).
+
+\bibitem{Rao24}
+S.~Rao,
+\emph{A unified approach to quantum de Finetti theorems and SoS rounding via geometric quantization},
+preprint, arXiv:2411.04057, November 2024.
+
+\bibitem{RS17}
+T.~Rothvo\ss{} and L.~Sanit\`a,
+\emph{$0/1$ polytopes with quadratic Chv\'atal rank},
+\emph{Oper.\ Res.} \textbf{65}(1) (2017), 212--220 (arXiv:1204.4753).
+
+\bibitem{Sch08}
+G.~Schoenebeck,
+\emph{Linear level Lasserre lower bounds for certain $k$-CSPs},
+Proc.\ 49th IEEE Symp.\ Found.\ Comput.\ Sci.\ (FOCS 2008), pp.~593--602.
+
+\bibitem{SA90}
+H.~D.~Sherali and W.~P.~Adams,
+\emph{A hierarchy of relaxations between the continuous and convex hull representations for zero-one programming problems},
+\emph{SIAM J.\ Discrete Math.} \textbf{3}(3) (1990), 411--430.
+
+\bibitem{Slo19}
+W.~Slofstra,
+\emph{The set of quantum correlations is not closed},
+\emph{Forum Math.\ Pi} \textbf{7} (2019), e1 (arXiv:1703.08618).
+
+\bibitem{SL22c}
+L.~Slot and M.~Laurent,
+\emph{Improved convergence analysis of Lasserre's measure-based upper bounds for polynomial minimization on compact sets},
+\emph{Math.\ Program.} \textbf{193} (2022), 831--871 (arXiv:1905.08142).
+
+\bibitem{SL23}
+L.~Slot and M.~Laurent,
+\emph{Sum-of-squares hierarchies for binary polynomial optimization},
+\emph{Math.\ Program.} \textbf{197}(2) (2023), 621--660 (arXiv:2011.04027).
+
+\bibitem{ST99}
+T.~Stephen and L.~Tun\c{c}el,
+\emph{On a representation of the matching polytope via semidefinite liftings},
+\emph{Math.\ Oper.\ Res.} \textbf{24}(1) (1999), 1--7.
+
+\bibitem{Wey39}
+H.~Weyl,
+\emph{The Classical Groups: Their Invariants and Representations},
+Princeton University Press, Princeton, NJ, 1939.
+
+\bibitem{Zha98}
+G.~Zhang,
+\emph{Berezin transform on compact Hermitian symmetric spaces},
+\emph{Manuscripta Math.} \textbf{97}(3) (1998), 371--388.
+
+\end{thebibliography}
+}

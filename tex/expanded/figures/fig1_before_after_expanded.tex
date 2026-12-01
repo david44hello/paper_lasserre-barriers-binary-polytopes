@@ -1,0 +1,76 @@
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\small,
+  panel/.style={draw=black!35, rounded corners=5pt, fill=white, inner sep=0pt},
+  hdr/.style={font=\small\bfseries, anchor=west},
+  beforebox/.style={draw=opengrey, fill=opengreyfill, rounded corners=3pt, inner sep=6pt, align=left, font=\footnotesize},
+  afterbox/.style={draw=okgreen, fill=okgreenfill, rounded corners=3pt, inner sep=6pt, align=left, font=\footnotesize},
+  arr/.style={-{Stealth[length=2.8mm]}, very thick, accentblue}
+]
+
+\draw[panel] (0.0, 0.0) rectangle (10.6, 11.15);
+\node[hdr] at (0.38, 10.68) {(a) Barriers, $\mathrm{Cross}_d$, \& Convex Covers (Secs.~\ref{sec:krawtchouk}, \ref{sec:exp-biased-multisplit})};
+
+\node[anchor=west, font=\footnotesize\bfseries, text=black!75] at (0.38, 10.00) {BEFORE (Prior benchmarks~\cite{Lau03,DT20,DD21,DDM23,CPW26}):};
+\draw[fill=okgreenfill, draw=okgreen, thick] (0.42, 8.84) rectangle (3.55, 9.74);
+\node[font=\footnotesize\bfseries, align=center, text=okgreen!85!black] at (1.985, 9.29) {gap $\le 2\times$\\(cropped cube)};
+\draw[fill=opengreyfill, draw=opengrey, thick, densely dashed] (3.55, 8.84) rectangle (10.18, 9.74);
+\node[font=\footnotesize, align=center, text=black!80] at (6.865, 9.27) {Universal $W_0(c)$/$W_p(c)$ barriers \& few-facet\\optima not known to us};
+
+\draw[arr] (5.30, 8.70) -- (5.30, 8.16);
+
+\node[anchor=west, font=\footnotesize\bfseries, text=okgreen!80!black] at (0.38, 7.84) {AFTER (Theorems~\ref{thm:kraw-barrier}, \ref{thm:biased-kraw}, \ref{thm:cross-d}):};
+\draw[fill=okgreenfill, draw=okgreen, thick] (0.42, 6.72) rectangle (5.92, 7.54);
+\node[font=\footnotesize\bfseries, align=center, text=okgreen!85!black] at (3.17, 7.13) {$c \le c^*(n, r) = \lceil\kappa_{n,r+1}\rceil - 1$\\attained constructively};
+\draw[fill=failredfill, draw=failred, thick] (5.92, 6.72) rectangle (10.18, 7.54);
+\node[font=\footnotesize\bfseries, align=center, text=failred!85!black] at (8.05, 7.13) {$c \ge \kappa_{n,r+1}$:\\IMPOSSIBLE};
+\draw[very thick, black] (5.92, 6.56) -- (5.92, 7.70);
+\node[font=\footnotesize\bfseries, anchor=north] at (5.92, 6.50) {exact integer threshold (zero gap)};
+
+\node[afterbox, text width=9.35cm, anchor=north] at (5.30, 5.84) {\raggedright
+  \textbf{Universal $W_0(c)$ ceiling:} $c^*(n, r) = \lceil n - 2 w_{\min}(K_{r+1}^{(n)})\rceil - 1$ (extending~\cite{CPW26}).\\[4pt]
+  \begin{itemize}[leftmargin=1.3em,itemsep=3pt,topsep=2pt]
+    \item $P_H(n)$ ($< 4n$ facets, every $n \ge 2$): $\mathrm{Las} = \mathbf{1}$ vs.\ $\ge \lceil\sqrt{n}\rceil$;
+    \item $P_{\mathrm{Kraw}}(n,r)$ ($n = 2^m{-}1$, $\le 2(n{+}1)^r$): $\mathrm{Las} \le r$ vs.\ $\ge \lceil\kappa_{n,r+1}\rceil$;
+    \item $P_{\mathrm{bias}}(n,p)$ ($\mathbf{1/2} \notin P_{\mathrm{bias}}$): $\mathrm{Las} = 1$ vs.\ $\Omega(\sqrt{pn})$;
+    \item $\mathrm{Cross}_d \ge \lceil(c{+}1)/d\rceil$ (ext.~\cite{DD21}); biased convex covers $S \ge \exp(2\min(p,1{-}p)^2 c^2/n)$.
+  \end{itemize}
+};
+
+\draw[panel] (11.1, 0.0) rectangle (21.7, 11.15);
+\node[hdr] at (11.48, 10.68) {(b) Five-Tier Combinatorial Atlas (Sec.~\ref{sec:seven-atlas})};
+
+\node[anchor=west, font=\footnotesize\bfseries, text=black!75] at (11.48, 10.00) {BEFORE:};
+\node[beforebox, text width=9.35cm, anchor=north] at (16.40, 9.74) {\raggedright
+  Linear rank in all~$7$ known for $Q_{n,1/2}$~\cite{CL02,Lau03,CPW26} and Tseitin~\cite{Gri01,BGHMP06,Sch08,DD21}; isolated clique/matching~\cite{LS91,Edm65,ST99,MS09,AT11}. Combinatorial bisubmodular/matroid-parity linear rank \& $3$-regime polytopes not known to us.
+};
+
+\draw[arr] (16.40, 7.62) -- (16.40, 7.10);
+
+\node[anchor=west, font=\footnotesize\bfseries, text=okgreen!80!black] at (11.48, 6.80) {AFTER (Theorems~\ref{thm:seven-cliffs} and~\ref{thm:multi-tier}):};
+\draw[fill=okgreenfill!80, draw=okgreen, thick, rounded corners=2.5pt] (11.48, 5.24) rectangle (14.24, 6.52);
+\node[font=\scriptsize\bfseries, align=center, text=okgreen!85!black] at (12.86, 5.88) {Constant $O(1)$\\[2pt]$\mathrm{Las}(\mathcal{K}_n) = 1$\\$\mathrm{LS}_+(P_{n,q}) = q{-}1$};
+
+\draw[fill=accentamberfill, draw=accentamber, thick, rounded corners=2.5pt] (14.40, 5.24) rectangle (18.42, 6.52);
+\node[font=\scriptsize\bfseries, align=center, text=accentamber!90!black] at (16.41, 5.88) {Mid-Tier\\[2pt]$\mathrm{Split}(P_{n,q}) \sim \log n$\\$\mathrm{LS}_+(\mathcal{K}_n) \in [\lceil n^{1/4}\rceil,\lceil\sqrt{n}\rceil{+}1]$};
+
+\draw[fill=failredfill, draw=failred, thick, rounded corners=2.5pt] (18.58, 5.24) rectangle (21.32, 6.52);
+\node[font=\scriptsize\bfseries, align=center, text=failred!85!black] at (19.95, 5.88) {Linear $\Omega(n)$\\[2pt]$\mathrm{SA}(P_{n,q}) \ge n{-}q$\\All 7 on $R_k, P_{\mathrm{MP}}$};
+
+\node[afterbox, text width=9.35cm, anchor=north] at (16.40, 4.98) {\raggedright
+  \textbf{Five explicit combinatorial families ($5$ rank tiers):}
+  \begin{itemize}[leftmargin=1.3em,itemsep=3pt,topsep=3pt]
+    \item $R_k$ \& $P_{\mathrm{MP}}$: \textbf{ALL 7} hierarchies simultaneously $\Omega(n)$;
+    \item $P_{n, q}$ ($q \ge 2$): exact $3$-tier ($q{-}1$ vs.\ $\log n$ vs.\ $n{-}q$);
+    \item $Q^{\mathrm{card}}_{n,1}$ ($2$ ineqs.): $\mathrm{Split}=\dots=\mathrm{Las}=1$ vs.\ $\mathrm{CG}=\Theta(\log n)$;
+    \item $\mathcal{K}_n$: simultaneous $1 \ll [\lceil n^{1/4}\rceil,\lceil\sqrt{n}\rceil{+}1] \ll n{-}2$.
+  \end{itemize}
+};
+
+\end{tikzpicture}%
+}
+\caption{\textbf{Before-and-after overview: binary-polytope barriers, biased/multi-split/convex-cover extensions, and the five-tier combinatorial atlas (Sections~\ref{sec:krawtchouk}--\ref{sec:exp-biased-multisplit}).} Core results in Sections~\ref{sec:krawtchouk} and~\ref{sec:seven-atlas} are contained in full from the companion focused article~\cite{Goel2026Focused}; biased $W_p(c)$ barriers, $\mathrm{Cross}_d$, and convex-cover / Stabbing Planes extensions appear in Section~\ref{sec:exp-biased-multisplit}.}
+\label{fig:before-after}
+\end{figure}

@@ -1,0 +1,166 @@
+\section{The Lasserre Barrier and the Polytopes That Attain It}\label{sec:krawtchouk}
+
+This section establishes the exact integer threshold governing when level~$r$ of Lasserre's sum-of-squares hierarchy can certify integer infeasibility on a $0$--$1$ polytope containing the half-integral layer $W_0(c)$, and attains this barrier constructively on explicit few-facet polytopes (Sylvester--Hadamard at level~$1$ for every $n \ge 2$, and dual-BCH at levels $1 \le r \le (n - 1)/2$ for $n = 2^m - 1$).
+
+\subsection{Hierarchy conventions and symmetric Krawtchouk compression}\label{subsec:hier-conv}
+
+Let $P = \{\mathbf{x} \in [0, 1]^n : g_\ell(\mathbf{x}) \ge 0 \;\; (\ell \in [m])\}$ be a $0$--$1$ linear relaxation with affine defining inequalities $g_\ell(\mathbf{x}) = d_\ell - \mathbf{a}_\ell^\top \mathbf{x} \ge 0$ (including the box inequalities $x_i \ge 0$ and $1 - x_i \ge 0$) and integer hull $P_I := \operatorname{conv}(P \cap \{0, 1\}^n)$. We recall the seven classical hierarchies, adopting Laurent's indexing~\cite{Lau03} for the Sherali--Adams and Lasserre levels:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Chv\'atal--Gomory ($\mathrm{CG}$) and Split ($\mathrm{SC}$):} $\mathrm{CG}(P)$ intersects $P$ with all valid rounded halfspaces $\mathbf{c}^\top \mathbf{x} \le \lfloor b \rfloor$ ($\mathbf{c} \in \Z^n$, $\max_{\mathbf{x} \in P} \mathbf{c}^\top \mathbf{x} \le b$). The \emph{split closure}~\cite{CKS90} $\mathrm{SC}(P)$ (equivalently the Gomory mixed-integer ($\mathrm{GMI}$) or mixed-integer rounding ($\mathrm{MIR}$) closure~\cite{CL01}) intersects $\operatorname{conv}(P \cap D(\boldsymbol{\pi}, \pi_0))$ over all integer split disjunctions $D(\boldsymbol{\pi}, \pi_0) := \{\mathbf{x} : \boldsymbol{\pi}^\top \mathbf{x} \le \pi_0 \text{ or } \boldsymbol{\pi}^\top \mathbf{x} \ge \pi_0 + 1\}$ ($\boldsymbol{\pi} \in \Z^n \setminus \{\mathbf{0}\}$, $\pi_0 \in \Z$).
+  \item \textbf{Balas--Ceria--Cornu\'ejols ($\mathrm{BCC}$), Lov\'asz--Schrijver ($\mathrm{LS}$, $\mathrm{LS}_+$), and Sherali--Adams ($\mathrm{SA}$):} $\mathrm{BCC}(P) = \bigcap_{i=1}^n \operatorname{conv}((P \cap \{x_i = 0\}) \cup (P \cap \{x_i = 1\}))$. Under Lov\'asz--Schrijver~\cite{LS91}, $\mathbf{x} \in N_+(P)$ if and only if there exists a symmetric matrix $Y \in \R^{(n+1)\times(n+1)}$ with $Y \succeq 0$, $Y_{0,0} = 1$, $Y_{0,i} = Y_{i,i} = x_i$, $Y\mathbf{e}_i \in x_i (\{1\} \times P)$, and $Y(\mathbf{e}_0 - \mathbf{e}_i) \in (1 - x_i)(\{1\} \times P)$ for all $i \in [n]$; dropping $Y \succeq 0$ defines $N(P)$ ($\mathrm{LS}$). Under Sherali--Adams~\cite{SA90}, $\mathbf{x} \in \mathrm{SA}_t(P)$ ($t \ge 0$) if and only if there exists $y : \binom{[n]}{\le t + 1} \to \R$ ($y_\emptyset = 1$, $y_{\{i\}} = x_i$) such that for every defining inequality $g_\ell(\mathbf{x}) = d_\ell - \mathbf{a}_\ell^\top \mathbf{x} \ge 0$ and every disjoint $I, J \subseteq [n]$ with $|I| + |J| \le t$,
+  \[
+    \sum_{K \subseteq J} (-1)^{|K|} \Bigl(d_\ell\, y_{I \cup K} - \sum_{s = 1}^n a_{\ell, s}\, y_{I \cup K \cup \{s\}}\Bigr) \;\ge\; 0
+  \]
+  (with equality for defining equations).
+  \item \textbf{Lasserre / Sum-of-Squares ($\mathrm{Las}_r$):} Following Laurent~\cite{Lau03}, $\mathbf{x} \in \mathrm{Las}_r(P)$ ($r \ge 0$) if and only if there exists a moment vector $y : \binom{[n]}{\le 2r + 2} \to \R$ ($y_\emptyset = 1$, $y_{\{i\}} = x_i$) such that the $(r + 1)$-th \emph{moment matrix} $M_{r+1}(y) := (y_{I \cup J})_{|I|, |J| \le r + 1}$ is positive semidefinite ($M_{r+1}(y) \succeq 0$) and for every defining inequality $g_\ell \ge 0$ (including box inequalities), the $r$-th \emph{localizing matrix} $M_r(g_\ell \cdot y)$ indexed by $|I|, |J| \le r$ with entries $d_\ell y_{I \cup J} - \sum_{s=1}^n a_{\ell, s} y_{I \cup J \cup \{s\}}$ satisfies $M_r(g_\ell \cdot y) \succeq 0$ (and $M_r(g_\ell \cdot y) = 0$ for defining equations). Under this indexing, $\mathrm{Las}_0(P) = P$ and $\mathrm{Las}_t(P) \subseteq N_+^{(t)}(P) \cap \mathrm{SA}_t(P)$ for every $t \ge 0$~\cite{Lau03}.
+\end{itemize}
+Iterative operators ($\mathrm{CG}, \mathrm{SC}, \mathrm{BCC}, N, N_+$) act by $t$-fold composition $H_t(P) := H(H_{t-1}(P))$ ($H_0(P) := P$), whereas $\mathrm{SA}_t$ and $\mathrm{Las}_t$ are direct level-$t$ lifts. For any hierarchy operator $H$, its \emph{rank} on $P$ is $\operatorname{rank}_H(P) := \min\{t \ge 0 : H_t(P) = P_I\}$ (writing $\operatorname{CG-rank}$, $\operatorname{split-rank}$, $\operatorname{BCC-rank}$, $\operatorname{LS-rank}$, $\operatorname{LS_+-rank}$, $\operatorname{SA-rank}$, and $\operatorname{Las-rank}$). Always $\operatorname{CG-rank} \ge \operatorname{split-rank}$ and $\operatorname{BCC-rank} \ge \operatorname{LS-rank} \ge \operatorname{SA-rank} \ge \operatorname{Las-rank}$, while $\operatorname{LS_+-rank} \ge \operatorname{Las-rank}$.
+
+For an integer $0 \le c \le n$, define the \emph{symmetric $c$-fixed half-integral layer}
+\begin{equation}\label{eq:W0-layer}
+  W_0(c) \;:=\; \Bigl\{\,\mathbf{w} \in \bigl\{0, \tfrac{1}{2}, 1\bigr\}^n \;:\; \bigl|\{i \in [n] : w_i \in \{0, 1\}\}\bigr| \le c\,\Bigr\} \;\subset\; [0, 1]^n.
+\end{equation}
+Given $P = \{\mathbf{x} \in [0, 1]^n : d_\ell - \mathbf{a}_\ell^\top \mathbf{x} \ge 0\} \subset [0, 1]^n$, its \emph{non-empty cone lift} in $[0, 1]^{n+1}$ is
+\begin{equation}\label{eq:cone-lift}
+  Q(P) \;:=\; \Bigl\{\,(x_0, \mathbf{x}) \in [0, 1]^{n+1} \;:\; x_i \le x_0 \;(\forall i \in [n]),\;\; d_\ell x_0 - \mathbf{a}_\ell^\top \mathbf{x} \ge 0 \;(\forall \ell \in [m])\,\Bigr\},
+\end{equation}
+which obeys $(Q(P))_I = \{(0, \mathbf{0})\}$ whenever $P_I = \emptyset$.
+
+For integers $n \ge 2$ and $0 \le s \le n$, recall the $s$-th \emph{binary Krawtchouk polynomial}~\cite[Ch.~5~\S7]{MS77}
+\[
+  K_s^{(n)}(w) \;:=\; [z^s]\bigl((1 - z)^w (1 + z)^{n - w}\bigr).
+\]
+For $1 \le r \le n - 1$, let $K_{n, r} \in \R^{(r+1)\times(r+1)}$ be the symmetric tridiagonal matrix with zero diagonal and off-diagonal entries $(K_{n, r})_{s, s+1} = (K_{n, r})_{s+1, s} = \sqrt{(s + 1)(n - s)}$ ($0 \le s \le r - 1$), and set
+\begin{equation}\label{eq:kappa-def}
+  \kappa_{n, r + 1} \;:=\; n - 2 w_{\min}\bigl(K_{r + 1}^{(n)}\bigr) \;\in\; (0, n),
+\end{equation}
+where $w_{\min}(K_{r+1}^{(n)})$ is the smallest root of $K_{r+1}^{(n)}$. Under the uniform Rademacher moment vector $y_S := 2^{-|S|}$ ($|S| \le 2r + 2$), the spin variables $\chi_i := 2x_i - 1$ satisfy $\chi_i^2 = 1$ on $\{0, 1\}$ and $M_{r+1}(y) = I \succ 0$ in the orthonormal Fourier basis $\{\chi^A : |A| \le r + 1\}$ ($\chi^A := \prod_{i \in A} \chi_i$). For any weight vector $\mathbf{a} \in \R^n$, let $A_{\mathbf{a}}(Q_n^{\le r})$ be the weighted adjacency operator on the truncated hypercube $Q_n^{\le r} := \binom{[n]}{\le r}$, with entries $(A_{\mathbf{a}}(Q_n^{\le r}))_{A, B} = \sum_{i=1}^n a_i \mathbf{1}[A \triangle B = \{i\}]$, which represents multiplication by $\mathbf{a}^\top \boldsymbol{\chi}$ compressed to $\operatorname{span}\{\chi^A : |A| \le r\}$.
+
+\begin{lemma}[Symmetric Krawtchouk spectrum and unified $W_0(c)$ protection]\label{lem:kraw-compress}
+Fix integers $n \ge 2$ and $1 \le r \le n - 1$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+  \item \emph{Krawtchouk spectrum and closed-form sandwich:} $K_{r+1}^{(n)}(w)$ has $r + 1$ distinct simple real roots $0 < w_{\min}(K_{r+1}^{(n)}) < \dots < w_{\max}(K_{r+1}^{(n)}) < n$, and $\lambda = n - 2w$ is an eigenvalue of $K_{n, r}$ if and only if $K_{r+1}^{(n)}(w) = 0$. On $Q_n^{\le r}$,
+  \[
+    \bigl\|A_{\mathbf{1}}(Q_n^{\le r})\bigr\|_{\mathrm{op}} \;=\; \lambda_{\max}(K_{n, r}) \;=\; \kappa_{n, r + 1},
+  \]
+  satisfying the universal closed-form sandwich
+  \begin{equation}\label{eq:kappa-sandwich}
+    \sqrt{r(n - r + 1)} \le \kappa_{n, r+1} < n \;\;(\forall\, 1 \le r \le n - 1),
+    \quad
+    \kappa_{n, r+1} < 2\sqrt{r(n - r + 1)} \;\;(\forall\, 1 \le r \le \tfrac{n + 1}{2}),
+  \end{equation}
+  with exact small-$r$ values
+  \[
+    \kappa_{n, 2} = \sqrt{n},
+    \qquad
+    \kappa_{n, 3} = \sqrt{3n - 2} \;\;(n \ge 3),
+    \qquad
+    \kappa_{n, 4} = \sqrt{3n - 4 + \sqrt{6n^2 - 18n + 16}} \;\;(n \ge 4).
+  \]
+  (The description of this spectrum by Krawtchouk roots is known~\cite{SL23,AS24}; it also underlies Cornu\'ejols, Patil, and Wei's cropped-hypercube analysis~\cite{CPW26}.)
+  \item \emph{Unified $W_0(c)$ six-hierarchy protection:} For any $0$--$1$ polytope $P \subset [0, 1]^n$ with $P_I = \emptyset$ and $W_0(c) \subseteq P$ ($1 \le c \le n - 1$),
+  \[
+    \mathrm{LS}_+\text{-},\;\; \mathrm{SA}\text{-},\;\; \mathrm{LS}\text{-},\;\; \mathrm{BCC}\text{-},\;\; \mathrm{Split}\text{-},\;\; \operatorname{CG-rank}(P) \;\ge\; c + 1.
+  \]
+  Identical lower bounds hold for the non-empty cone $Q(P)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Put $F(z) := (1 - z)^w(1 + z)^{n - w} = \sum_{s=0}^n K_s^{(n)}(w) z^s$. Logarithmic differentiation yields $(1 - z^2) F'(z) = ((n - 2w) - nz) F(z)$. Comparing coefficients of $z^s$ gives the three-term recurrence
+\[
+  (s + 1)K_{s+1}^{(n)}(w) + (n - s + 1)K_{s-1}^{(n)}(w) \;=\; (n - 2w)K_s^{(n)}(w)
+\]
+with $K_0^{(n)} = 1$, $K_{-1}^{(n)} = 0$. Rescaling $\widehat{K}_s(w) := \binom{n}{s}^{-1/2} K_s^{(n)}(w)$ gives $(K_{n, r} - (n - 2w)I)\mathbf{v}(w) = -\sqrt{(r + 1)(n - r)}\,\widehat{K}_{r+1}(w)\mathbf{e}_r$ where $\mathbf{v}(w) := (\widehat{K}_0(w), \dots, \widehat{K}_r(w))^\top \neq \mathbf{0}$. Thus $\operatorname{spec}(K_{n, r}) = \{n - 2w : K_{r+1}^{(n)}(w) = 0\}$. Since $K_{n, r}$ is an irreducible symmetric tridiagonal principal submatrix of $K_{n, n}$ (which represents $\sum_{i=1}^n \chi_i$ on the $(n + 1)$-dimensional $S_n$-invariant subspace of functions on $\{0, 1\}^n$, with spectrum $\{n - 2k : 0 \le k \le n\}$), Cauchy interlacing places all $r + 1$ simple roots strictly in $(0, n)$.
+
+On the orthonormal $S_n$-invariant basis $e_s := \binom{n}{s}^{-1/2}\sum_{|A|=s}\chi^A$ ($0 \le s \le r$), $A_{\mathbf{1}}(Q_n^{\le r})$ acts identically as $K_{n, r}$. Conversely, for any $v = (v_A)_{|A| \le r}$ with layer norms $N_s := (\sum_{|A|=s} v_A^2)^{1/2}$, Cauchy--Schwarz on $\sum_{|A|=s,\, i \notin A} v_A v_{A \cup \{i\}} \le (\sum_{|A|=s}(n - s)v_A^2)^{1/2}(\sum_{|B|=s+1}(s + 1)v_B^2)^{1/2} = \sqrt{n - s}\,N_s \cdot \sqrt{s + 1}\,N_{s+1}$ yields
+\[
+  \bigl|v^\top A_{\mathbf{1}}(Q_n^{\le r}) v\bigr| \;\le\; 2\sum_{s=0}^{r-1}\sqrt{(s + 1)(n - s)}\,N_s\,N_{s+1} \;=\; N^\top K_{n, r} N \;\le\; \lambda_{\max}(K_{n, r})\|v\|_2^2,
+\]
+proving $\|A_{\mathbf{1}}(Q_n^{\le r})\|_{\mathrm{op}} = \lambda_{\max}(K_{n, r}) = \kappa_{n, r+1}$.
+
+The $2 \times 2$ bottom-right principal submatrix of $K_{n, r}$ on $\{r - 1, r\}$ has off-diagonal $\sqrt{r(n - r + 1)}$, giving $\kappa_{n, r+1} \ge \sqrt{r(n - r + 1)}$ by Cauchy interlacing. When $1 \le r \le (n + 1)/2$, $f(t) := t(n + 1 - t)$ is strictly increasing on $[0, r]$, so by Gershgorin's circle theorem every row $s \in \{0, \dots, r\}$ of $K_{n, r}$ has off-diagonal sum $\sqrt{f(s)} + \sqrt{f(s + 1)} < 2\sqrt{f(r)} = 2\sqrt{r(n - r + 1)}$ (treating out-of-bounds terms at $s = 0$ and $s = r$ as $0$). Direct characteristic polynomials of $K_{n, 1}, K_{n, 2}, K_{n, 3}$ ($\lambda^2 - n$, $\lambda(\lambda^2 - (3n - 2))$, and $\lambda^4 - (6n - 8)\lambda^2 + 3n(n - 2)$) give the exact formulas for $\kappa_{n, 2}, \kappa_{n, 3}, \kappa_{n, 4}$.
+
+(b) Under $y_S := 2^{-|S|}$ ($|S| \le c + 1$), conditioning on $x_i = 1$ ($i \in I$) and $x_j = 0$ ($j \in J$) for disjoint $|I| + |J| \le c$ evaluates the Sherali--Adams expression to $2^{-(|I| + |J|)} g_\ell(\mathbf{w}^{(I, J)}) \ge 0$ at a point $\mathbf{w}^{(I, J)} \in W_0(|I| + |J|) \subseteq P$, so $\mathbf{1/2} \in \mathrm{SA}_c(P)$ and $\operatorname{BCC}, \operatorname{LS}, \operatorname{SA-rank}(P) \ge c + 1$.
+
+For $\mathrm{LS}_+$: for each $t \in [c]$ and $\mathbf{x} \in W_0(t - 1)$, the PSD matrix $Y(\mathbf{x}) := \binom{1}{\mathbf{x}}\binom{1}{\mathbf{x}}^\top + \operatorname{diag}(0, x_1(1 - x_1), \dots, x_n(1 - x_n)) \succeq 0$ satisfies $Y\mathbf{e}_0 = \operatorname{diag}(Y) = (1, \mathbf{x})^\top$; whenever $x_i = \tfrac{1}{2}$, $2 Y\mathbf{e}_i = (1, \mathbf{x}^{(i\to 1)})^\top \in \{1\} \times W_0(t)$ and $2 Y(\mathbf{e}_0 - \mathbf{e}_i) = (1, \mathbf{x}^{(i\to 0)})^\top \in \{1\} \times W_0(t)$ (while for $x_i \in \{0, 1\}$, one column is $\mathbf{0}$ and the other is $(1, \mathbf{x})^\top$). Hence $W_0(t - 1) \subseteq N_+(\operatorname{conv}(W_0(t)))$, inductively placing $\mathbf{1/2} \in N_+^{(c)}(P)$ and giving $\operatorname{LS_+-rank}(P) \ge c + 1$.
+
+For $\mathrm{SC}$ and $\mathrm{CG}$ (following the parity argument of Cornu\'ejols and Li~\cite{CL02}): for each $t = c, c - 1, \dots, 1$, fix $\mathbf{x} \in W_0(t - 1)$ and any integer split $D(\boldsymbol{\pi}, \pi_0)$ ($\boldsymbol{\pi} \in \Z^n \setminus \{\mathbf{0}\}$, $\pi_0 \in \Z$), with half-set $F := \{i \in [n] : x_i = \tfrac{1}{2}\}$. If $\sum_{i \in F} \pi_i$ is even, then $\boldsymbol{\pi}^\top \mathbf{x} \in \Z$, so $\mathbf{x} \in D(\boldsymbol{\pi}, \pi_0) \cap W_0(t)$. If $\sum_{i \in F} \pi_i$ is odd, choose any $i^* \in F$ with $\pi_{i^*}$ odd; setting $x_{i^*} \in \{0, 1\}$ yields two points $\mathbf{y}^{(0)}, \mathbf{y}^{(1)} \in W_0(t) \cap D(\boldsymbol{\pi}, \pi_0)$ (both having integer $\boldsymbol{\pi}^\top \mathbf{y}$) averaging to $\mathbf{x}$. Thus $W_0(t - 1) \subseteq \mathrm{SC}(\operatorname{conv}(W_0(t)))$, inductively placing $\mathbf{1/2} \in \mathrm{SC}^{(c)}(P)$ and giving $\operatorname{CG-rank}(P) \ge \operatorname{split-rank}(P) \ge c + 1$.
+
+Finally, fixing $x_0 = 1$ deterministically ($\tilde{y}_S := 2^{-|S \setminus \{0\}|}$ for $\mathrm{SA}_c$, zero diagonal perturbation on index~$0$ for $\mathrm{LS}_+$, and noting $0 \notin F$ for $\mathrm{SC}$) lifts all six lower bounds identically to $Q(P)$.
+\end{proof}
+
+\subsection{Exact universal \texorpdfstring{$W_0(c)$}{W0(c)} Lasserre barrier and few-facet attainment}\label{subsec:kraw-barrier}
+
+For any $m \ge 3$ ($n := 2^m - 1 \ge 7$) and $1 \le r \le (n - 1)/2$, let $\alpha_1, \dots, \alpha_n$ be the distinct elements of $\F_{2^m}^\times$, and let $H^+ \in \F_2^{(rm + 1) \times n}$ be the extended binary BCH parity-check matrix whose $i$-th column is the constant bit $1$ concatenated with the $\F_2$-expansion of $(\alpha_i, \alpha_i^3, \dots, \alpha_i^{2r - 1}) \in (\F_{2^m})^r$. Let $\mathcal{D}_{\mathrm{BCH}}^+(n, r)$ be the distribution of $\mathbf{a}(\mathbf{v}) \in \{-1, +1\}^n$ with $a_i(\mathbf{v}) := (-1)^{(\mathbf{v}^\top H^+)_i}$ for $\mathbf{v} \sim \mathrm{Unif}(\F_2^{rm + 1})$; its support is antipodally symmetric of size $|\operatorname{supp}(\mathcal{D}_{\mathrm{BCH}}^+(n, r))| \le 2^{rm + 1} = 2(n + 1)^r$ (polynomial in $n$ for fixed $r$). Every $\le 2r + 1$ columns of $H^+$ are $\F_2$-linearly independent: if $\sum_{i \in S} H^+_{\cdot, i} = \mathbf{0}$ for nonempty $S$ with $|S| \le 2r + 1$, the top all-$1$ row forces $t := |S|$ to be even ($2 \le t \le 2r$), and Frobenius squaring in characteristic~$2$ extends $\sum_{i \in S} \alpha_i^{2j - 1} = 0$ ($j \in [r]$) to $\sum_{i \in S} \alpha_i^k = 0$ for all $1 \le k \le 2r$, a $t \times t$ Vandermonde contradiction. Hence $\mathbf{a} \sim \mathcal{D}_{\mathrm{BCH}}^+(n, r)$ is \emph{exact $(2r + 1)$-wise independent}.
+
+Set $c_{\mathrm{opt}}(n, r) := \lceil \kappa_{n, r + 1} \rceil - 1 \in \{1, \dots, n - 1\}$ and define the \emph{Optimal Krawtchouk Dual-BCH Polytope} and its non-empty cone:
+\begin{equation}\label{eq:Pkraw-def}
+  P_{\mathrm{Kraw}}(n, r) \;:=\; \Bigl\{\,\mathbf{x} \in [0, 1]^n \;:\; \mathbf{a}^\top (2\mathbf{x} - \mathbf{1}) \le c_{\mathrm{opt}}(n, r) \quad \forall\,\mathbf{a} \in \operatorname{supp}\bigl(\mathcal{D}_{\mathrm{BCH}}^+(n, r)\bigr)\,\Bigr\},
+\end{equation}
+with $Q_{\mathrm{Kraw}}(n, r) := Q(P_{\mathrm{Kraw}}(n, r))$. Recall the symmetric $2^n$-facet cropped hypercube $Q_{n, \rho} := \{\mathbf{x} \in [0, 1]^n : \sum_{i \in I}(1 - x_i) + \sum_{i \notin I} x_i \ge \rho \;\forall I \subseteq [n]\}$ (so $Q_{n, 1/2}$ is the standard cropped hypercube). Replacing $\mathcal{D}_{\mathrm{BCH}}^+(n, r)$ by $\mathcal{D}_{\mathrm{all}} := \mathrm{Unif}(\{-1, +1\}^n)$ defines $P_{\mathrm{sym}}(n, r)$ for arbitrary integers $n \ge 2$ and $1 \le r \le n - 1$; note that $P_{\mathrm{sym}}(n, r)$ is the cropped hypercube $Q_{n, \rho}$ with $\rho = (n - c_{\mathrm{opt}})/2$. For $0 < \rho < 1$, Cornu\'ejols, Patil, and Wei~\cite[Theorem~2 and Lemma~8]{CPW26} determine the Lasserre rank of $Q_{n, \rho}$ by this same Krawtchouk criterion; below we extend the criterion to every integer $c$ and, as a universal barrier, to every polytope containing $W_0(c)$.
+
+At $r = 1$, for \emph{every} integer $n \ge 2$, taking $N := 2^{\lceil \log_2 n \rceil} \in [n, 2n - 2]$, $R := \lceil \sqrt{n} \rceil - 1$, and rows $\mathbf{a}_1^\top, \dots, \mathbf{a}_N^\top \in \{-1, +1\}^n$ of the first $n$ columns of the Sylvester Hadamard matrix $H_N$ ($\sum_{k=1}^N \mathbf{a}_k \mathbf{a}_k^\top = N I_n$) yields the explicit $(2N \le 4n - 4)$-non-box-facet \emph{Sylvester--Hadamard polytope}
+\begin{equation}\label{eq:PH-def}
+  P_H(n) \;:=\; \Bigl\{\,\mathbf{x} \in [0, 1]^n \;:\; \bigl|\mathbf{a}_k^\top (2\mathbf{x} - \mathbf{1})\bigr| \le R \quad (\forall\, k \in [N])\,\Bigr\},
+  \qquad
+  Q_H(n) \;:=\; Q\bigl(P_H(n)\bigr).
+\end{equation}
+
+\begin{theorem}[Exact universal $W_0(c)$ Lasserre barrier and few-facet attainment]\label{thm:kraw-barrier}
+Fix integers $n \ge 2$ and $1 \le r \le n - 1$, and define
+\[
+  c^*(n, r) \;:=\; \max\Bigl\{\,c \in \Z_{\ge 0} \;:\; \exists\, P \subset [0, 1]^n \text{ with } P_I = \emptyset,\; W_0(c) \subseteq P,\; \operatorname{Las-rank}(P) \le r\,\Bigr\}.
+\]
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+  \item \emph{Exact universal barrier across all $0$--$1$ polytopes:} For \emph{every} $0$--$1$ polytope $P \subset [0, 1]^n$ (arbitrary non-symmetric facets, arbitrary facet count) containing $W_0(c)$ for an integer $c \ge \kappa_{n, r+1}$, we have $\mathbf{1/2} \in \mathrm{Las}_r(P)$, hence $\operatorname{Las-rank}(P) \ge r + 1$ whenever $P_I = \emptyset$. Consequently, exact to the single integer,
+  \begin{equation}\label{eq:cstar-exact}
+    \begin{split}
+      c^*(n, r) &= \bigl\lceil \kappa_{n, r + 1} \bigr\rceil - 1 = \bigl\lceil n - 2 w_{\min}\bigl(K_{r+1}^{(n)}\bigr) \bigr\rceil - 1 \\
+      &\in \Bigl[\,\bigl\lceil\sqrt{r(n - r + 1)}\bigr\rceil - 1,\;\; \bigl\lceil 2\sqrt{r(n - r + 1)}\bigr\rceil - 1\,\Bigr]
+    \end{split}
+  \end{equation}
+  (with the upper bracket holding for $1 \le r \le (n + 1)/2$, and $\le n - 1$ for all $1 \le r \le n - 1$). Thus no argument that uses only $W_0(c)$ inside $P$ can show a gap larger than order $\sqrt{rn}$ between level~$r$ of Lasserre and $\mathrm{LS}_+$ or split rank.
+  \item \emph{Constructive polynomial-facet attainment ($n = 2^m - 1$):} For every $m \ge 3$ ($n = 2^m - 1 \ge 7$) and $1 \le r \le (n - 1)/2$, the explicit dual-BCH polytope $P_{\mathrm{Kraw}}(n, r)$ ($\le 2(n + 1)^r$ non-box facets) and its non-empty cone $Q_{\mathrm{Kraw}}(n, r)$ satisfy $(P_{\mathrm{Kraw}}(n, r))_I = \emptyset$, $(Q_{\mathrm{Kraw}}(n, r))_I = \{(0, \mathbf{0})\}$, $W_0(c^*(n, r)) \subseteq P_{\mathrm{Kraw}}(n, r)$,
+  \[
+    \operatorname{Las-rank}\bigl(P_{\mathrm{Kraw}}(n, r)\bigr),\; \operatorname{Las-rank}\bigl(Q_{\mathrm{Kraw}}(n, r)\bigr) \;\le\; r,
+  \]
+  and
+  \begin{multline*}
+    \mathrm{LS}_+\text{-},\; \mathrm{Split}\text{-},\; \mathrm{CG}\text{-},\; \mathrm{SA}\text{-},\; \mathrm{LS}\text{-},\; \operatorname{BCC-rank}\bigl(P_{\mathrm{Kraw}}(n, r)\bigr) \\
+    \;\ge\; c^*(n, r) + 1 \;=\; \bigl\lceil \kappa_{n, r + 1} \bigr\rceil \;\ge\; \bigl\lceil \sqrt{r(n - r + 1)} \bigr\rceil,
+  \end{multline*}
+  with identical lower bounds on $Q_{\mathrm{Kraw}}(n, r)$.
+  \item \emph{Level-$1$ attainment on $< 4n$ facets for every $n \ge 2$:} For every integer $n \ge 2$, both $P_H(n)$ ($\le 4n - 4$ non-box facets, $\pm 2$ integer coefficients) and $Q_H(n)$ satisfy $(P_H(n))_I = \emptyset$, $(Q_H(n))_I = \{(0, \mathbf{0})\}$, $\operatorname{Las-rank}(P) = 1$, and $\mathrm{LS}_+\text{-}, \mathrm{SA}\text{-}, \mathrm{LS}\text{-}, \mathrm{BCC}\text{-}, \mathrm{Split}\text{-}, \operatorname{CG-rank}(P) \ge \lceil \sqrt{n} \rceil$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Write each non-box facet of $P$ in spin coordinates $\boldsymbol{\chi} = 2\mathbf{x} - \mathbf{1}$ as $g_\ell(\boldsymbol{\chi}) = c_\ell - \mathbf{a}_\ell^\top \boldsymbol{\chi} \ge 0$, and assume $W_0(c) \subseteq P$ for an integer $c \ge \kappa_{n, r+1}$. Fix any facet $\ell$ and choose $\pi \in S_n$ sorting $\alpha_1 := |a_{\ell, \pi(1)}| \ge \dots \ge \alpha_n := |a_{\ell, \pi(n)}| \ge 0$. Evaluating $g_\ell \ge 0$ at $\mathbf{w}^* \in W_0(c)$ defined by $2w^*_{\pi(i)} - 1 := \operatorname{sgn}(a_{\ell, \pi(i)})$ for $i \le c$ (with $\operatorname{sgn}(0) := +1$) and $0$ for $i > c$ gives $c_\ell \ge \sum_{i=1}^c \alpha_i =: \|\mathbf{a}_\ell\|_{(c)}$. Set $\beta_k := \alpha_k - \alpha_{k+1} \ge 0$ ($\alpha_{n+1} := 0$) and define $\mathbf{s}_k \in \{-1, 0, +1\}^n$ by $(\mathbf{s}_k)_{\pi(i)} := \operatorname{sgn}(a_{\ell, \pi(i)})$ for $i \le k$ and $0$ for $i > k$ (whenever $\beta_k > 0$, $\alpha_k > 0$ already ensures $a_{\ell, \pi(i)} \neq 0$ for all $i \le k$). Then $\mathbf{a}_\ell = \sum_{k=1}^n \beta_k \mathbf{s}_k$ and $\|\mathbf{a}_\ell\|_{(c)} = \sum_{k=1}^n \min(k, c)\beta_k$.
+
+For each $k \in [n]$: first, $\|A_{\mathbf{s}_k}(Q_n^{\le r})\|_{\mathrm{op}} \le \sum_{i=1}^k \|A_{\mathbf{e}_{\pi(i)}}(Q_n^{\le r})\|_{\mathrm{op}} = k$ (since each $A_{\mathbf{e}_j}(Q_n^{\le r})$ splits into $2\times 2$ Pauli-$X$ blocks and zeros, having operator norm~$1$); second, diagonal sign conjugation $U_{A, A} := \prod_{i \in A \cap S_k} (\mathbf{s}_k)_i$ on $S_k := \{\pi(1), \dots, \pi(k)\}$ makes $A_{\mathbf{s}_k}(Q_n^{\le r})$ unitarily equivalent to $A_{\mathbf{1}_{S_k}}(Q_n^{\le r})$, which decomposes block-diagonally over $T \subseteq [n] \setminus S_k$ into principal submatrices $A_{\mathbf{1}}(Q_k^{\le r - |T|})$ of $A_{\mathbf{1}}(Q_n^{\le r})$, each of operator norm $\le \kappa_{n, r+1}$ by Lemma~\ref{lem:kraw-compress}(a). Hence $\|A_{\mathbf{s}_k}(Q_n^{\le r})\|_{\mathrm{op}} \le \min(k, \kappa_{n, r+1}) \le \min(k, c)$, and the triangle inequality yields
+\[
+  \bigl\|A_{\mathbf{a}_\ell}(Q_n^{\le r})\bigr\|_{\mathrm{op}} \;\le\; \sum_{k=1}^n \beta_k \min(k, c) \;=\; \|\mathbf{a}_\ell\|_{(c)} \;\le\; c_\ell.
+\]
+Under the uniform Rademacher moments $y_S := 2^{-|S|}$, in the orthonormal Fourier basis $\{\chi^A : |A| \le r\}$ (congruent to the $x$-monomial basis) we have $M_{r+1}(y) = I \succ 0$, $M_r((1 \pm \chi_i)\cdot y) \succeq 0$, and $M_r(g_\ell \cdot y) = c_\ell I - A_{\mathbf{a}_\ell}(Q_n^{\le r}) \succeq 0$ for every $\ell$. Thus $\mathbf{1/2} \in \mathrm{Las}_r(P)$, proving $c^*(n, r) \le \lceil \kappa_{n, r+1} \rceil - 1$ (the matching lower bound $c^*(n, r) \ge \lceil \kappa_{n, r+1} \rceil - 1$ for all $n, r$ is established via $P_{\mathrm{sym}}(n, r)$ in Part~(b) immediately below).
+
+(b) Put $c := c_{\mathrm{opt}}(n, r) = \lceil \kappa_{n, r+1} \rceil - 1 < \kappa_{n, r+1}$, and let $\mathcal{D}$ be either $\mathcal{D}_{\mathrm{BCH}}^+(n, r)$ (for $n = 2^m - 1$, $1 \le r \le (n - 1)/2$) or $\mathcal{D}_{\mathrm{all}}$ (for any $n \ge 2$, $1 \le r \le n - 1$). Every $\mathbf{w} \in W_0(c)$ has at most $c$ nonzero entries in $2\mathbf{w} - \mathbf{1} \in \{-1, 0, +1\}^n$, so $W_0(c) \subseteq P_{\mathrm{Kraw}}(n, r)$ (and $W_0(c) \subseteq P_{\mathrm{sym}}(n, r)$). Let $v^* = (\gamma_0, \dots, \gamma_r)^\top \in \R^{r+1}$ be a unit eigenvector of $K_{n, r}$ for $\lambda_{\max}(K_{n, r}) = \kappa_{n, r+1}$. For each $\mathbf{a} \in \operatorname{supp}(\mathcal{D})$, define the degree-$r$ polynomials
+\begin{align*}
+  p_{\mathbf{a}}(\boldsymbol{\chi}) &\;:=\; \sum_{s=0}^r \gamma_s \binom{n}{s}^{-1/2} \sum_{|A| = s} \mathbf{a}^A \chi^A, \\
+  \tilde{p}_{\mathbf{a}}(x_0, \mathbf{x}) &\;:=\; \sum_{s=0}^r \gamma_s \binom{n}{s}^{-1/2} x_0^{r - s} \sum_{|A| = s} \mathbf{a}^A \tilde{\boldsymbol{\chi}}^A
+  \qquad (\tilde{\chi}_j := 2x_j - x_0).
+\end{align*}
+Because $\mathcal{D}$ is exact $(2r + 1)$-wise independent, averaging over $\mathbf{a} \sim \mathcal{D}$ annihilates every term with $A \neq B$ in $c\, p_{\mathbf{a}}^2$ and every term with $A \triangle B \neq \{i\}$ in $(\mathbf{a}^\top \boldsymbol{\chi}) p_{\mathbf{a}}^2$ identically in $\R[x_0, \mathbf{x}]$. Modulo $\langle \chi_j^2 - 1 \rangle$,
+\begin{align*}
+  \mathbb{E}_{\mathbf{a} \sim \mathcal{D}}\bigl[(c - \mathbf{a}^\top \boldsymbol{\chi})\, p_{\mathbf{a}}(\boldsymbol{\chi})^2\bigr]
+  &\;\equiv\; c\sum_{s=0}^r \gamma_s^2 - 2\sum_{s=0}^{r-1} \gamma_s \gamma_{s+1}\sqrt{(s + 1)(n - s)} \\
+  &\;=\; c - (v^*)^\top K_{n, r} v^* \;=\; c - \kappa_{n, r+1} \;<\; 0.
+\end{align*}
+Applying the pseudo-expectation $\widetilde{\mathbb{E}}_y$ of any $y \in \mathrm{Las}_r(P_{\mathrm{Kraw}}(n, r))$ (or $\mathrm{Las}_r(P_{\mathrm{sym}}(n, r))$) yields $0 \le c - \kappa_{n, r+1} < 0$, a contradiction. Hence $\mathrm{Las}_r(P_{\mathrm{Kraw}}(n, r)) = \emptyset$ (forcing $(P_{\mathrm{Kraw}}(n, r))_I = \emptyset$), proving both $c^*(n, r) = \lceil \kappa_{n, r+1} \rceil - 1$ for all $n, r$ and $\operatorname{Las-rank}(P_{\mathrm{Kraw}}(n, r)) \le r$. On $Q_{\mathrm{Kraw}}(n, r)$, reducing modulo $\langle x_0^2 - x_0, x_i^2 - x_i \rangle$ uses $x_0 \tilde{\chi}_j^2 \equiv x_0$; every surviving diagonal term of $c x_0 \tilde{p}_{\mathbf{a}}^2$ carries $x_0^{2(r - s) + 1}\tilde{\boldsymbol{\chi}}^{2A} \equiv x_0$ and every surviving edge term ($|A| = s, |B| = s + 1, A \triangle B = \{i\}$) carries $x_0^{2r - 2s - 1}\tilde{\boldsymbol{\chi}}^{2B} \equiv x_0$ (as $2r - 2s - 1 \ge 1$). Thus $\mathbb{E}_{\mathbf{a} \sim \mathcal{D}}[(c x_0 - \mathbf{a}^\top \tilde{\boldsymbol{\chi}})\tilde{p}_{\mathbf{a}}^2] \equiv (c - \kappa_{n, r+1})x_0$, forcing $x_0 = 0$ and $\mathbf{x} = \mathbf{0}$ in $\mathrm{Las}_r(Q_{\mathrm{Kraw}}(n, r))$. Lemma~\ref{lem:kraw-compress}(b) supplies all six lower bounds.
+
+(c) For $P_H(n)$ ($R = \lceil \sqrt{n} \rceil - 1$, $R^2 \le n - 1 < n$), $W_0(R) \subseteq P_H(n)$ gives all six lower bounds $\ge R + 1 = \lceil \sqrt{n} \rceil$ by Lemma~\ref{lem:kraw-compress}(b). Conversely, using $(R - t)(R + t)^2 + (R + t)(R - t)^2 = 2R(R^2 - t^2)$ with $t = \mathbf{a}_k^\top \boldsymbol{\chi}$ and $\sum_{k=1}^N (\mathbf{a}_k^\top \boldsymbol{\chi})^2 = N\sum_{i=1}^n \chi_i^2 \equiv Nn \pmod{\langle \chi_i^2 - 1\rangle}$, any $y \in \mathrm{Las}_1(P_H(n))$ satisfies $0 \le 2RN(R^2 - n) < 0$, giving $\mathrm{Las}_1(P_H(n)) = \emptyset$ and $\operatorname{Las-rank}(P_H(n)) = 1$ (since $\mathbf{1/2} \in P_H(n)$). Homogenizing with $x_0$ and using $x_0(2x_i - x_0)^2 \equiv x_0$ yields $0 \le 2RN(R^2 - n)x_0 \implies x_0 = 0$, proving $\operatorname{Las-rank}(Q_H(n)) = 1$.
+\end{proof}
+
+Figure~\ref{fig:krawtchouk-barrier} displays the resulting exact phase diagram of the universal $W_0(c)$ Krawtchouk--Lasserre barrier across levels $r = 1, \dots, 6$.
+
+\input{../figures/fig2_krawtchouk_barrier}

@@ -1,0 +1,91 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\renewcommand{\floatpagefraction}{0.85}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage{hyperref}
+
+\definecolor{linkblue}{RGB}{0,70,170}
+\definecolor{okgreen}{RGB}{27,120,55}
+\definecolor{okgreenfill}{RGB}{217,240,211}
+\definecolor{failred}{RGB}{190,30,45}
+\definecolor{failredfill}{RGB}{252,216,216}
+\definecolor{opengrey}{RGB}{120,120,125}
+\definecolor{opengreyfill}{RGB}{232,232,235}
+\definecolor{accentblue}{RGB}{30,90,160}
+\definecolor{accentbluefill}{RGB}{220,235,250}
+\definecolor{accentamber}{RGB}{180,105,15}
+\definecolor{accentamberfill}{RGB}{254,240,210}
+\definecolor{accentpurple}{RGB}{110,55,155}
+\definecolor{accentpurplefill}{RGB}{236,225,250}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=linkblue,
+  pdftitle={Exact Lasserre Barriers and Seven-Hierarchy Separations for Binary Polytopes},
+  pdfauthor={Dave Goel}
+}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+
+\title{\Large\bfseries Exact Lasserre Barriers and Seven-Hierarchy\\ Separations for Binary Polytopes}
+\author{Dave Goel}
+\date{\small First version: December 1, 2026. This version (1.40): December 1, 2026.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Relaxation hierarchies tighten a linear relaxation of a $0$--$1$ integer problem level by level; the rank of a polytope is the number of levels needed to reach the convex hull of its integer points. We study seven classical hierarchies---Chv\'atal--Gomory ($\mathrm{CG}$), split cuts ($\mathrm{SC}$), Balas--Ceria--Cornu\'ejols ($\mathrm{BCC}$), Lov\'asz--Schrijver ($\mathrm{LS}$ and $\mathrm{LS}_+$), Sherali--Adams ($\mathrm{SA}$), and Lasserre's sum-of-squares hierarchy ($\mathrm{Las}$).\footnote{Expanded version, with biased-layer, multi-split, convex-cover/Stabbing Planes, quantum $\mathrm{NPA}_r$, and compact-manifold extensions~\cite{Goel2026Expanded}: \url{https://doi.org/10.5281/zenodo.24717367}}
+
+First, consider polytopes in $[0, 1]^n$ that contain every point with at most $c$ coordinates equal to $0$ or $1$ and all remaining coordinates equal to $\tfrac{1}{2}$ (the layer $W_0(c)$). We determine the largest integer $c^*(n, r)$ at which level~$r$ of Lasserre's hierarchy can still prove that such a polytope has no integer point. This exact integer ceiling is governed by the smallest root of the binary Krawtchouk polynomial $K_{r+1}^{(n)}$---the same criterion that Cornu\'ejols, Patil, and Wei proved for the symmetric cropped hypercube; we show that it bounds every polytope containing $W_0(c)$ across all integers~$c$. We attain it with explicit polytopes with few facets: at level $r = 1$ in every dimension $n \ge 2$ (Sylvester--Hadamard polytopes, fewer than $4n$ non-box facets, giving Lasserre rank~$1$ versus Lov\'asz--Schrijver $\mathrm{LS}_+$ rank at least $\lceil\sqrt{n}\rceil$), and at levels $1 \le r \le (n - 1)/2$ in dimensions $n = 2^m - 1$ (dual-BCH polytopes, at most $2(n + 1)^r$ non-box facets).
+
+Second, we build a unified combinatorial atlas across the seven hierarchies: two classical combinatorial relaxations---two-way bisubmodular intersection and linear matroid parity---require a linear number of levels in all seven hierarchies simultaneously, while three further explicit families separate five distinct rank tiers among the seven hierarchies across constant, logarithmic, sublinear polynomial, and linear regimes.
+\end{abstract}
+
+\input{figures/fig1_before_after_focused}
+\input{sections/sec1_intro}
+\input{sections/sec2_krawtchouk_lasserre}
+\input{sections/sec3_seven_hierarchy_atlas}
+\input{figures/fig3_seven_hierarchy_atlas}
+\input{sections/sec4_discussion_refs}
+
+\end{document}

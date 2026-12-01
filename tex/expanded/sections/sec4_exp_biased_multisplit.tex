@@ -1,0 +1,174 @@
+\section{Biased Lasserre Barriers, Multi-Split Cuts, and Convex-Cover Lower Bounds}\label{sec:exp-biased-multisplit}
+
+This section extends the symmetric half-integral framework of Section~\ref{sec:krawtchouk} in three directions: (i)~asymmetric biased layers $W_p(c)$ ($p \in (0, 1)$), showing that the center $\mathbf{1/2}$ is not required for sharp Lasserre versus $\mathrm{LS}_+$ separations; (ii)~general $d$-dimensional cross-split closures $\mathrm{Cross}_d$, extending Dash and Dubey's multi-branch split argument~\cite{DD21} to every $W_0(c)$-protected polytope and separating $\mathrm{Cross}_d$ from Lasserre on $P_H(n)$ and $P_{\mathrm{Kraw}}(n, r)$; and (iii)~a universal biased exponential lower bound for arbitrary convex-cover (and hence Stabbing Planes) refutations, together with, for $p = \tfrac{1}{2}$, $c = o(n)$, and $c^2 / (n \log n) \to \infty$, an upper bound with the same leading constant for convex covers of $\operatorname{conv}(W_0(c))$ and a two-way separation between Lasserre and Stabbing Planes.
+
+\subsection{Biased \texorpdfstring{$W_p(c)$}{Wp(c)} Krawtchouk--Lasserre barriers and asymmetric separations}\label{subsec:biased-kraw}
+
+For any bias $p \in (0, 1)$ and integer $0 \le c \le n$, define the \emph{biased $c$-fixed layer}
+\begin{equation}\label{eq:Wp-layer}
+  W_p(c) \;:=\; \Bigl\{\,\mathbf{w} \in \{0, p, 1\}^n \;:\; \bigl|\{i \in [n] : w_i \in \{0, 1\}\}\bigr| \le c\,\Bigr\} \;\subset\; [0, 1]^n,
+\end{equation}
+so $W_{1/2}(c) = W_0(c)$ recovers~\eqref{eq:W0-layer}. For integers $n \ge 2$, $0 \le s \le n$, and $p \in (0, 1)$, recall the $s$-th \emph{biased binary Krawtchouk polynomial}~\cite[Ch.~5~\S7]{MS77}
+\[
+  K_s^{(n, p)}(w) \;:=\; [z^s]\Bigl(\bigl(1 - (1 - p)z\bigr)^w (1 + pz)^{n - w}\Bigr).
+\]
+For $1 \le r \le n - 1$, let $K_{n, r}^{(p)} \in \R^{(r+1)\times(r+1)}$ be the symmetric tridiagonal matrix with diagonal entries $(K_{n, r}^{(p)})_{s, s} = s(1 - 2p)$ ($0 \le s \le r$) and off-diagonal entries $(K_{n, r}^{(p)})_{s, s+1} = (K_{n, r}^{(p)})_{s+1, s} = \sqrt{p(1 - p)(s + 1)(n - s)}$ ($0 \le s \le r - 1$). Under the i.i.d.\ $\mathrm{Bernoulli}(p)^n$ moment vector $y^{(p)}_S := p^{|S|}$ ($|S| \le 2r + 2$), the centered orthonormal basis $\xi_i := (x_i - p)/\sqrt{p(1 - p)}$ obeys $\xi_i^2 = 1 + \frac{1 - 2p}{\sqrt{p(1 - p)}}\xi_i$ on $\{0, 1\}$ and $M_{r+1}(y^{(p)}) = I \succ 0$ in the basis $\{\xi^A : |A| \le r + 1\}$ ($\xi^A := \prod_{i \in A} \xi_i$). Let $B_i^{(p)}$ be the compressed symmetric multiplication operator of $(x_i - p)$ on $\operatorname{span}\{\xi^A : |A| \le r\}$, with entries $(B_i^{(p)})_{A, A} = (1 - 2p)\mathbf{1}[i \in A]$ and $(B_i^{(p)})_{A, B} = \sqrt{p(1 - p)}\,\mathbf{1}[A \triangle B = \{i\}]$, decomposing into $2\times 2$ blocks $\bigl(\begin{smallmatrix} 0 & \sqrt{p(1-p)} \\ \sqrt{p(1-p)} & 1 - 2p \end{smallmatrix}\bigr)$ on $\{e_T, e_{T \cup \{i\}}\}$ for $|T| < r$ with $i \notin T$ and $0$ on $e_T$ with $|T| = r$ and $i \notin T$.
+
+\begin{lemma}[Biased Krawtchouk compression, arrowhead dominance, and $W_p(c)$ protection]\label{lem:biased-kraw-compress}
+Fix integers $n \ge 2$, $1 \le r \le n - 1$, and $p \in (0, 1)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+  \item \emph{Biased Krawtchouk spectrum:} $K_{r+1}^{(n, p)}(w)$ has $r + 1$ distinct simple real roots $0 < w_{\min}(K_{r+1}^{(n,p)}) < \dots < w_{\max}(K_{r+1}^{(n,p)}) < n$; $\lambda = w - np$ is an eigenvalue of $K_{n, r}^{(p)}$ if and only if $K_{r+1}^{(n,p)}(w) = 0$; and on $\operatorname{span}\{\xi^A : |A| \le r\}$,
+  \begin{align*}
+    \lambda_{\max}\!\left(\sum_{i=1}^n B_i^{(p)}\right) &= w_{\max}\bigl(K_{r+1}^{(n,p)}\bigr) - np =: (1 - p)\,\kappa^+_{n, r+1}(p), \\
+    \lambda_{\min}\!\left(\sum_{i=1}^n B_i^{(p)}\right) &= w_{\min}\bigl(K_{r+1}^{(n,p)}\bigr) - np =: -p\,\kappa^-_{n, r+1}(p).
+  \end{align*}
+  For $r = 1$ and arbitrary $p \in (0, 1)$,
+  \[
+    \kappa^{\max}_{n, 2}(p) \;:=\; \max\bigl(\kappa^+_{n, 2}(p),\, \kappa^-_{n, 2}(p)\bigr) \;=\; \frac{\sqrt{(1 - 2p)^2 + 4np(1 - p)} - |1 - 2p|}{2\min(p, 1 - p)}.
+  \]
+  \item \emph{Arrowhead dominance at $r = 1$:} For every disjoint pair $S_k^+, S_k^- \subseteq [n]$ with $k := |S_k^+| + |S_k^-| \le n$, the mixed-sign operator $M_{S_k^+, S_k^-}^{(p)} := \frac{1}{1 - p}\sum_{i \in S_k^+} B_i^{(p)} - \frac{1}{p}\sum_{i \in S_k^-} B_i^{(p)}$ on $\operatorname{span}\{\xi^A : |A| \le 1\}$ obeys
+  \[
+    \lambda_{\max}\!\bigl(M_{S_k^+, S_k^-}^{(p)}\bigr) \;\le\; \min\bigl(k,\; \kappa^{\max}_{n, 2}(p)\bigr).
+  \]
+  \item \emph{Biased $W_p(c)$ protection:} For any $0$--$1$ polytope $P \subset [0, 1]^n$ with $P_I = \emptyset$ and $W_p(c) \subseteq P$ ($1 \le c \le n - 1$),
+  \[
+    \operatorname{LS_+-rank}(P),\;\; \operatorname{SA-rank}(P),\;\; \operatorname{LS-rank}(P),\;\; \operatorname{BCC-rank}(P) \;\ge\; c + 1,
+  \]
+  and identically for the non-empty cone lift $Q(P)$ of~\eqref{eq:cone-lift}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Put $F(z) := (1 - (1 - p)z)^w(1 + pz)^{n - w} = \sum_{s=0}^n K_s^{(n,p)}(w) z^s$. Logarithmic differentiation yields $(1 - (1 - 2p)z - p(1 - p)z^2) F'(z) = ((np - w) - np(1 - p)z) F(z)$. Comparing coefficients of $z^s$ gives
+\[
+  (s + 1)K_{s+1}^{(n,p)}(w) - s(1 - 2p)K_s^{(n,p)}(w) + p(1 - p)(n - s + 1)K_{s-1}^{(n,p)}(w) \;=\; (np - w)K_s^{(n,p)}(w)
+\]
+with $K_0^{(n,p)} = 1$, $K_{-1}^{(n,p)} = 0$. Rescaling $\widehat{K}_s(w) := (-1)^s (p(1 - p))^{-s/2}\binom{n}{s}^{-1/2} K_s^{(n,p)}(w)$ gives $(K_{n, r}^{(p)} - (w - np)I)\mathbf{v}(w) = -\sqrt{p(1 - p)(r + 1)(n - r)}\,\widehat{K}_{r+1}(w)\mathbf{e}_r$ where $\mathbf{v}(w) := (\widehat{K}_0(w), \dots, \widehat{K}_r(w))^\top \neq \mathbf{0}$. Thus $\operatorname{spec}(K_{n, r}^{(p)}) = \{w - np : K_{r+1}^{(n,p)}(w) = 0\}$, and Cauchy interlacing against $K_{n, n}^{(p)}$ (spectrum $\{k - np : 0 \le k \le n\}$) places all $r + 1$ simple roots strictly in $(0, n)$.
+
+On the orthonormal $S_n$-invariant basis $e_s := \binom{n}{s}^{-1/2}\sum_{|A|=s}\xi^A$ ($0 \le s \le r$), $\sum_{i=1}^n B_i^{(p)}$ acts identically as $K_{n, r}^{(p)}$. Conversely, for any $v = (v_A)_{|A| \le r}$ with layer norms $N_s := (\sum_{|A|=s} v_A^2)^{1/2}$, Cauchy--Schwarz yields
+\begin{multline*}
+  v^\top \!\Bigl(\sum_{i=1}^n B_i^{(p)}\Bigr) v \;\le\; \sum_{s=0}^r s(1 - 2p)N_s^2 + 2\sqrt{p(1 - p)}\sum_{s=0}^{r-1}\sqrt{n - s}\,N_s\,\sqrt{s + 1}\,N_{s+1} \\
+  \;=\; N^\top K_{n, r}^{(p)} N \;\le\; \lambda_{\max}\bigl(K_{n, r}^{(p)}\bigr)\|v\|_2^2,
+\end{multline*}
+and symmetrically $v^\top(-\sum_{i=1}^n B_i^{(p)})v \le N^\top K_{n, r}^{(1 - p)} N \le -\lambda_{\min}(K_{n, r}^{(p)})\|v\|_2^2$, using $K_s^{(n, 1-p)}(w) = (-1)^s K_s^{(n, p)}(n - w)$. The $2 \times 2$ characteristic polynomial $\lambda^2 - (1 - 2p)\lambda - np(1 - p) = 0$ of $K_{n, 1}^{(p)}$ gives $\kappa^{\pm}_{n, 2}(p)$; for $p \le \tfrac{1}{2}$, letting $D_0 := \sqrt{(1 - 2p)^2 + 4np(1 - p)} > 1$ ($n \ge 2$), $\kappa^-_{n, 2}(p) - \kappa^+_{n, 2}(p) = \frac{(1 - 2p)(D_0 - 1)}{2p(1 - p)} \ge 0$, yielding $\kappa^{\max}_{n, 2}(p)$.
+
+(b) By $x_i \leftrightarrow 1 - x_i$ ($p \leftrightarrow 1 - p$), assume without loss of generality that $p \in (0, \tfrac{1}{2}]$, so $\lambda_* := \kappa^{\max}_{n, 2}(p) = \kappa^-_{n, 2}(p)$ satisfies $p\lambda_*^2 + (1 - 2p)\lambda_* = n(1 - p)$. Since each $B_i^{(p)}$ has eigenvalues $+(1 - p)$ and $-p$, $\lambda_{\max}(\frac{1}{1 - p}B_i^{(p)}) = \lambda_{\max}(-\frac{1}{p}B_i^{(p)}) = 1$, giving $\lambda_{\max}(M_{S_k^+, S_k^-}^{(p)}) \le k$. On $\{e_\emptyset\} \cup \{e_{\{i\}} : i \in S_k^+ \cup S_k^-\}$ (and $0$ elsewhere), $M_{S_k^+, S_k^-}^{(p)}$ is an arrowhead matrix with $(0, 0)$-entry $0$, diagonal $d_+ := \frac{1 - 2p}{1 - p} \in [0, 1)$ and off-diagonal $u_+ := \sqrt{\frac{p}{1 - p}}$ on $S_k^+$, and diagonal $d_- := -\frac{1 - 2p}{p} \le 0$ and off-diagonal $u_- := -\sqrt{\frac{1 - p}{p}}$ on $S_k^-$. Since $n \ge 2$ implies $\lambda_* > 1 > d_+ \ge 0 \ge d_-$, for every $\lambda \ge 1$ and $p \in (0, \tfrac{1}{2}]$,
+\[
+  \frac{u_-^2}{\lambda - d_-} - \frac{u_+^2}{\lambda - d_+} \;=\; \frac{\frac{1 - 2p}{p(1 - p)}(\lambda - 1)}{(\lambda - d_-)(\lambda - d_+)} \;\ge\; 0.
+\]
+Thus the Schur complement of $\lambda_* I - M_{S_k^+, S_k^-}^{(p)}$ satisfies $\lambda_* - |S_k^+|\frac{u_+^2}{\lambda_* - d_+} - |S_k^-|\frac{u_-^2}{\lambda_* - d_-} \ge \lambda_* - n\frac{u_-^2}{\lambda_* - d_-} = 0$, proving $\lambda_* I - M_{S_k^+, S_k^-}^{(p)} \succeq 0$.
+
+(c) Under $y^{(p)}_S := p^{|S|}$ ($|S| \le c + 1$), conditioning on $x_i = 1$ ($i \in I$) and $x_j = 0$ ($j \in J$) for disjoint $|I| + |J| \le c$ evaluates the Sherali--Adams expression to $p^{|I|}(1 - p)^{|J|} g_\ell(\mathbf{w}^{(I, J)}) \ge 0$ at $\mathbf{w}^{(I, J)} \in W_p(|I| + |J|) \subseteq P$, so $\mathbf{p} \in \mathrm{SA}_c(P)$ and $\operatorname{BCC}, \operatorname{LS}, \operatorname{SA-rank}(P) \ge c + 1$. For $\mathrm{LS}_+$: for each $t \in [c]$ and $\mathbf{x} \in W_p(t - 1)$, $Y(\mathbf{x}) := \binom{1}{\mathbf{x}}\binom{1}{\mathbf{x}}^\top + \operatorname{diag}(0, x_1(1 - x_1), \dots, x_n(1 - x_n)) \succeq 0$ maps every coordinate $x_i = p$ to $\frac{1}{p}Y\mathbf{e}_i = (1, \mathbf{x}^{(i\to 1)})^\top$ and $\frac{1}{1 - p}Y(\mathbf{e}_0 - \mathbf{e}_i) = (1, \mathbf{x}^{(i\to 0)})^\top$ in $\{1\} \times W_p(t)$, placing $\mathbf{p} \in N_+^{(c)}(P)$ and giving $\operatorname{LS_+-rank}(P) \ge c + 1$. Fixing $x_0 = 1$ deterministically lifts all four bounds identically to $Q(P)$.
+\end{proof}
+
+In words, Lemma~\ref{lem:biased-kraw-compress} shows that the biased Bernoulli moments $y^{(p)}$ keep $\mathbf{p} = (p, \dots, p)$ inside $\mathrm{Las}_r(P)$ whenever $c$ clears the corresponding biased Krawtchouk threshold: exact to the single integer at level $r = 1$ (via arrowhead dominance), governed by a single signed threshold $\kappa^+_{n, r+1}(p)$ or $\kappa^-_{n, r+1}(p)$ when all facet coefficients share a sign, and by their sum $\kappa^+_{n, r+1}(p) + \kappa^-_{n, r+1}(p)$ for arbitrary mixed-sign facets. Conversely, an explicit $(\le 2n + 3)$-facet biased dual-BCH polytope $P_{\mathrm{bias}}(n, p)$ excludes $\mathbf{1/2}$ entirely while still separating $\operatorname{Las-rank} = 1$ from $\Omega(\sqrt{pn})$ in $\mathrm{LS}_+$ and $\mathrm{SA}$.
+
+Specifically, for $m \ge 3$ ($n = 2^m - 1 \ge 7$) and $p \in (0, \tfrac{1}{2})$ with $np \ge 4$, let $\mathcal{D}_{\mathrm{BCH}}(n, 1)$ be the exact pairwise-independent distribution on $\{-1, +1\}^n$ of support size $2^m = n + 1$ generated by the $m \times n$ binary matrix whose columns are the $n$ distinct nonzero vectors of $\F_2^m \setminus \{\mathbf{0}\}$, set
+\[
+  c_1(n, p) \;:=\; \left\lceil \frac{\sqrt{p^2(1 - 2p)^2 + 4np(1 - p)^3} - p(1 - 2p)}{2(1 - p)^2} \right\rceil - 1,
+\]
+define $a_i(\boldsymbol{\sigma}) := \frac{1}{1 - p}$ if $\sigma_i = +1$ and $-\frac{1}{p}$ if $\sigma_i = -1$, put $L_{\boldsymbol{\sigma}}(\mathbf{x}) := \sum_{i=1}^n a_i(\boldsymbol{\sigma})(x_i - p)$, and define the \emph{asymmetric biased dual-BCH polytope} (at most $2n + 3$ non-box facets, since $\boldsymbol{\sigma} = \mathbf{1}$ duplicates $\sum_{i=1}^n x_i \le c + (n - c)p$)
+\begin{equation}\label{eq:Pbias-def}
+  \begin{split}
+    P_{\mathrm{bias}}(n, p) \;:=\; \Bigl\{\,\mathbf{x} \in [0, 1]^n \;:\;\;
+    &(n - c)p \le \sum_{i=1}^n x_i \le c + (n - c)p, \\
+    &-\frac{1 - p}{p}c \le L_{\boldsymbol{\sigma}}(\mathbf{x}) \le c \quad \forall\,\boldsymbol{\sigma} \in \operatorname{supp}(\mathcal{D}_{\mathrm{BCH}}(n, 1))\,\Bigr\}
+  \end{split}
+\end{equation}
+with $c := c_1(n, p)$, and its non-empty cone $Q_{\mathrm{bias}}(n, p) := Q(P_{\mathrm{bias}}(n, p))$.
+
+\begin{theorem}[Biased $W_p(c)$ Lasserre barriers and strictly asymmetric separations]\label{thm:biased-kraw}
+Fix $n \ge 2$, $1 \le r \le n - 1$, and $p \in (0, 1)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+  \item \emph{Universal arbitrary-facet biased $W_p(c)$ barriers:} Let $P = \{\mathbf{x} \in [0, 1]^n : d_\ell - \mathbf{a}_\ell^\top \mathbf{x} \ge 0\}$ contain $W_p(c)$. Then $y^{(p)}$ certifies $\mathbf{p} \in \mathrm{Las}_r(P)$ (hence $\operatorname{Las-rank}(P) \ge r + 1$ when $P_I = \emptyset$) in each of three regimes:
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item \emph{Level $r = 1$ (arbitrary facets):} $c \ge \kappa^{\max}_{n, 2}(p)$ (exact to the single integer for $y^{(p)}$);
+    \item \emph{General $1 \le r \le n - 1$ (monotone facets):} all non-box facets satisfy $\mathbf{a}_\ell \ge \mathbf{0}$ (resp.\ $\mathbf{a}_\ell \le \mathbf{0}$) and $c \ge \kappa^+_{n, r+1}(p)$ (resp.\ $c \ge \kappa^-_{n, r+1}(p)$);
+    \item \emph{General $1 \le r \le n - 1$ (mixed-sign facets):} $c \ge \kappa^+_{n, r+1}(p) + \kappa^-_{n, r+1}(p)$.
+  \end{itemize}
+  \item \emph{Strictly asymmetric ($\le 2n + 3$ non-box facets) separation with $\mathbf{1/2} \notin P_{\mathrm{bias}}(n, p)$:} For every $n = 2^m - 1 \ge 7$ and $p \in (0, \tfrac{1}{2})$ with $np \ge 4$, $P_{\mathrm{bias}}(n, p)$ and $Q_{\mathrm{bias}}(n, p)$ satisfy $(P_{\mathrm{bias}}(n, p))_I = \emptyset$, $(Q_{\mathrm{bias}}(n, p))_I = \{(0, \mathbf{0})\}$, $W_p(c_1(n, p)) \subseteq P_{\mathrm{bias}}(n, p)$, $\mathbf{1/2} \notin P_{\mathrm{bias}}(n, p)$ whenever $n \ge \frac{4p(1 - p)}{(1 - 2p)^2}$,
+  \[
+    \operatorname{Las-rank}\bigl(P_{\mathrm{bias}}(n, p)\bigr) \;=\; \operatorname{Las-rank}\bigl(Q_{\mathrm{bias}}(n, p)\bigr) \;=\; 1,
+  \]
+  and
+  \begin{multline*}
+    \mathrm{LS}_+\text{-},\; \mathrm{SA}\text{-},\; \mathrm{LS}\text{-},\; \operatorname{BCC-rank}\bigl(P_{\mathrm{bias}}(n, p)\bigr) \\
+    \;\ge\; c_1(n, p) + 1 \;>\; \sqrt{\frac{p}{1 - p}\, n} - \frac{p(1 - 2p)}{2(1 - p)^2} \;=\; \Omega(\sqrt{pn}),
+  \end{multline*}
+  with the identical lower bound on $Q_{\mathrm{bias}}(n, p)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Under $y^{(p)}_S = p^{|S|}$, $M_{r+1}(y^{(p)}) = I \succ 0$ and the box localizing matrices are direct sums of $(p)$, $(1 - p)$, and PSD $2 \times 2$ blocks $\bigl(\begin{smallmatrix} p & \sqrt{p(1-p)} \\ \sqrt{p(1-p)} & 1-p \end{smallmatrix}\bigr)$ and $\bigl(\begin{smallmatrix} 1-p & -\sqrt{p(1-p)} \\ -\sqrt{p(1-p)} & p \end{smallmatrix}\bigr)$. For any non-box facet $g(\mathbf{x}) = \gamma - \sum_{i=1}^n a_i(x_i - p) \ge 0$ ($\gamma := d - p\sum_i a_i$), set $b_i := (1 - p)a_i$ if $a_i \ge 0$ and $b_i := p|a_i|$ if $a_i < 0$. Evaluating $g \ge 0$ on $W_p(c)$ gives $\gamma \ge \|\mathbf{b}\|_{(c)} = \sum_{k=1}^n \beta_k \min(k, c)$ via the Ky Fan conical decomposition $\mathbf{b} = \sum_{k=1}^n \beta_k \mathbf{1}_{S_k}$ ($\beta_k = b_{(k)} - b_{(k+1)} \ge 0$). Whenever $\beta_k > 0$, $a_i \neq 0$ for all $i \in S_k$, partitioning $S_k = S_k^+ \sqcup S_k^-$ by sign and giving $\sum_i a_i B_i^{(p)} = \sum_{k=1}^n \beta_k M_{S_k^+, S_k^-}^{(p)}$. At $r = 1$, Lemma~\ref{lem:biased-kraw-compress}(b) gives $\lambda_{\max}(M_{S_k^+, S_k^-}^{(p)}) \le \min(k, \kappa^{\max}_{n, 2}(p)) \le \min(k, c)$ (sharpness for $y^{(p)}$ is witnessed at $p \le \tfrac{1}{2}$ by the valid $W_p(c)$-facet $\sum_i x_i \ge (n - c)p$, whose localizing matrix $cpI + \sum_i B_i^{(p)}$ has minimum eigenvalue $p(c - \kappa^-_{n, 2}(p)) < 0$ when $c < \kappa^{\max}_{n, 2}(p)$). For general $r \ge 1$, each $B_i^{(p)}$ has eigenvalues $\{1 - p, -p, 0\}$ (so $\lambda_{\max}(M_{S_k^+, S_k^-}^{(p)}) \le k$), while on each block indexed by $T \subseteq [n] \setminus S_k^+$ (writing $A = T \sqcup A'$ with $A' \subseteq S_k^+$) the diagonal entries of $\sum_{i \in S_k^+} B_i^{(p)}$ depend only on $|A'|$, embedding each block as a principal submatrix of $\sum_{i=1}^n B_i^{(p)}$. Lemma~\ref{lem:biased-kraw-compress}(a) plus Cauchy interlacing bound $\lambda_{\max}(\frac{1}{1 - p}\sum_{S_k^+} B_i^{(p)}) \le \kappa^+_{n, r+1}(p)$ and $\lambda_{\max}(-\frac{1}{p}\sum_{S_k^-} B_i^{(p)}) \le \kappa^-_{n, r+1}(p)$, yielding the monotone and mixed-sign bounds via Weyl's inequality. Thus $M_r(g \cdot y^{(p)}) = \gamma I - \sum_i a_i B_i^{(p)} \succeq 0$.
+
+(b) Put $c := c_1(n, p)$. Since $np \ge 4$ and $p < \tfrac{1}{2}$, $(1 - p)^2 + p(1 - 2p) < 1 < np(1 - p)$, so $1 \le c < \sqrt{\frac{p}{1 - p}n} < n - 1$; when $n \ge \frac{4p(1 - p)}{(1 - 2p)^2}$, $c < \frac{1 - 2p}{2(1 - p)}n$ gives $c + (n - c)p < \frac{n}{2}$, so $\mathbf{1/2} \notin P_{\mathrm{bias}}(n, p)$. Every $\mathbf{w} \in W_p(c)$ satisfies $(n - c)p \le \sum w_i \le c + (n - c)p$ and $a_i(\boldsymbol{\sigma})(w_i - p) \in [-\frac{1 - p}{p}, 1]$ on its $\le c$ integral coordinates ($0$ elsewhere), so $W_p(c) \subseteq P_{\mathrm{bias}}(n, p)$, giving the lower bounds by Lemma~\ref{lem:biased-kraw-compress}(c).
+
+For $\operatorname{Las-rank} = 1$: set $c_+ := c$, $c_- := \frac{1 - p}{p}c$, and $S := \sum_{i=1}^n (x_i - p)$. The degree-$3$ identity
+\[
+  (c_+ - L_{\boldsymbol{\sigma}})(c_- + L_{\boldsymbol{\sigma}}) \;=\; \frac{p}{c}\Bigl[(c_+ - L_{\boldsymbol{\sigma}})(c_- + L_{\boldsymbol{\sigma}})^2 + (c_- + L_{\boldsymbol{\sigma}})(c_+ - L_{\boldsymbol{\sigma}})^2\Bigr]
+\]
+implies $\widetilde{\mathbb{E}}_y[L_{\boldsymbol{\sigma}}^2 + (c_- - c_+)L_{\boldsymbol{\sigma}}] \le c_+ c_-$ for any $y \in \mathrm{Las}_1(P_{\mathrm{bias}}(n, p))$. Under pairwise-independent $\boldsymbol{\sigma} \sim \mathcal{D}_{\mathrm{BCH}}(n, 1)$, $\mu := \mathbb{E}[a_i] = -\frac{1 - 2p}{2p(1 - p)}$ and $\operatorname{Var}(a_i) = \frac{1}{4p^2(1 - p)^2}$, so $\mathbb{E}_{\boldsymbol{\sigma}}[L_{\boldsymbol{\sigma}}^2] = \mu^2 S^2 + \operatorname{Var}(a_i)\sum_{i=1}^n (x_i - p)^2$. Averaging $\widetilde{\mathbb{E}}_y[L_{\boldsymbol{\sigma}}^2 + (c_- - c_+)L_{\boldsymbol{\sigma}}] \le c_+ c_-$, multiplying through by $4p^2(1 - p)^2$, completing the square in $S$ via $4p(1 - p) + (1 - 2p)^2 = 1$, and reducing $(x_i - p)^2 \equiv (1 - 2p)x_i + p^2 \pmod{\langle x_i^2 - x_i \rangle}$ yields
+\[
+  \widetilde{\mathbb{E}}_y\!\left[(1 - 2p)^2\bigl(S - (1 - p)c\bigr)^2 + (1 - 2p)\sum_{i=1}^n x_i + np^2\right] \;\le\; (1 - p)^2 c^2.
+\]
+Combining with $\widetilde{\mathbb{E}}_y[(1 - 2p)(\sum_{i=1}^n x_i - (n - c)p)] \ge 0$ and $\widetilde{\mathbb{E}}_y[(S - (1 - p)c)^2] \ge 0$ forces $np(1 - p) - cp(1 - 2p) \le (1 - p)^2 c^2$, contradicting the definition of $c_1(n, p)$. Thus $\mathrm{Las}_1(P_{\mathrm{bias}}(n, p)) = \emptyset$. On $Q_{\mathrm{bias}}(n, p)$, homogenizing by $x_0$ (with $\tilde{S} := \sum_{i=1}^n (x_i - p x_0)$) and using $x_0(x_i - p x_0)^2 \equiv (1 - 2p)x_0 x_i + p^2 x_0$---noting that $M_1(x_0 \cdot y) \succeq 0$ certifies $\widetilde{\mathbb{E}}_y[x_0(\tilde{S} - (1 - p)c x_0)^2] \ge 0$ and multiplying $\sum_{i=1}^n x_i - (n - c)p x_0 \ge 0$ by $x_0^2$ gives $\widetilde{\mathbb{E}}_y[\sum_{i=1}^n x_0 x_i] \ge (n - c)p y_{\{0\}}$---similarly forces $x_0 = 0$, so $\operatorname{Las-rank}(Q_{\mathrm{bias}}(n, p)) = 1$.
+\end{proof}
+
+\subsection{Lower bounds for multi-split cuts and for convex-cover branching}\label{subsec:crossd-sp}
+
+For any integer $d \ge 1$, recall the \emph{$d$-dimensional cross-split (or $d$-branch split) closure}~\cite{LR08,DDG12,DDGNS14,DD21}:
+\[
+  \mathrm{Cross}_d(P) \;:=\; \bigcap_{\substack{\boldsymbol{\pi}_1, \dots, \boldsymbol{\pi}_d \in \Z^n \setminus \{\mathbf{0}\} \\ \pi_{1, 0}, \dots, \pi_{d, 0} \in \Z}} \operatorname{conv}\!\left(P \;\cap\; \bigcap_{j = 1}^d D(\boldsymbol{\pi}_j, \pi_{j, 0})\right),
+\]
+so $\mathrm{Cross}_1 = \mathrm{SC}$ and $\mathrm{Cross}_2$ is the cross-cut closure of Dash, Dey, and G\"unl\"uk~\cite{DDG12}, with $\mathrm{Cross}_d\text{-rank}(P) := \min\{t \ge 0 : \mathrm{Cross}_d^t(P) = P_I\}$. Dash and Dubey~\cite[Theorems~2--4 and Corollary~3]{DD21} proved that every $P \subseteq [0, 1]^n$ has $\mathrm{Cross}_d\text{-rank}(P) \le \lceil n/d \rceil$ and that $\mathrm{Cross}_d\text{-rank}(Q_{n, 1/2}) = \lceil n/d \rceil$. The proof of Part~(a) below follows Dash and Dubey~\cite[Theorem~3]{DD21}, applied to every polytope containing $W_0(c)$ (and its cone lift $Q(P)$), yielding new separations between Lasserre and $\mathrm{Cross}_d$ on our few-facet polytopes $P_H(n)$ and $P_{\mathrm{Kraw}}(n, r)$.
+
+For hyperplane-branching proof systems such as Stabbing Planes ($\mathrm{SP}$)~\cite{BFIKPPR18,DT20,FGI+21}, Dadush and Tiwari~\cite[Theorem~1.5]{DT20} proved that branching proofs of the cropped hypercube $Q_{n, 1}$ require length at least $2^n / n$ (and likewise on an $O(n)$-constraint lift for mixed-integer branching proofs that branch only on the original $n$ variables~\cite[Corollary~1.6]{DT20}), and Dey, Dubey, and Molinaro~\cite[Proposition~3]{DDM23} proved that every branch-and-bound (or $\mathrm{SP}$) tree for $Q_{n, 1/2}$ requires at least $2^{n+1} - 1$ nodes ($2^n$ leaves). More generally, for every polytope $P \supseteq W_0(c)$ (denoted $\mathrm{Half}_{n-c}$ in~\cite[Lemma~11]{DDM23}), combining~\cite[Lemma~12 and Proof of Theorem~2]{DDM23} yields the Sauer--Shelah convex-cover lower bound $S \ge 2^n / \sum_{i=0}^{n-c-1}\binom{n}{i}$, which is exponential for $c > (\tfrac{1}{2} + \varepsilon)n$ and stronger than~\eqref{eq:hbh-bound} for $c/n \gtrsim 0.93$ (reaching $2^n$ at $c = n - 1$), but never gives more than $S \ge 2 + o(1)$ for $c \le n/2$, and applies only at $p = \tfrac{1}{2}$. Part~(b) below proves a universal biased-$p$ exponential lower bound for arbitrary \emph{convex covers} of $\{0, 1\}^n$ disjoint from $P$---subsuming every unrestricted $\mathrm{SP}$ or $\mathrm{Cross}_d$-$\mathrm{SP}$ refutation---that applies across the full range $1 \le c \le n - 1$ (crucially $c \le n/2$, such as $P_{\mathrm{Kraw}}(n, r)$ with $c = \Theta(\sqrt{rn})$, and improving~\cite[Lemma~12]{DDM23} across $\tfrac{1}{2} < c/n \lesssim 0.926$) as well as for arbitrary biased layers $W_p(c)$ ($p \in (0, 1)$, including strictly asymmetric polytopes with $\mathbf{1/2} \notin P$). Moreover, its leading constant $\tfrac{1}{2}$ is asymptotically exact for convex covers of $\operatorname{conv}(W_0(c))$ when $p = \tfrac{1}{2}$, $c = o(n)$, and $c^2 / (n \log n) \to \infty$ (it is not exact at $c = n - 1$, where~\eqref{eq:hbh-bound} gives $\exp((n - 1)^2 / (2n)) \approx 1.65^n$, weaker than the $2^n$ bound of~\cite{DDM23}).
+
+\begin{theorem}[Multi-split $\mathrm{Cross}_d$ lower bound and biased convex-cover lower bound]\label{thm:cross-d}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+  \item \emph{Universal $W_0(c)$ $\mathrm{Cross}_d$-rank lower bound (extending~\cite{DD21}):} For every integer $d \ge 1$ and every $0$--$1$ polytope $P \subset [0, 1]^n$ with $P_I = \emptyset$ and $W_0(c) \subseteq P$ ($1 \le c \le n - 1$),
+  \[
+    \mathrm{Cross}_d\text{-rank}(P) \;\ge\; \left\lfloor \frac{c}{d} \right\rfloor + 1 \;=\; \left\lceil \frac{c + 1}{d} \right\rceil,
+  \]
+  and identically on $Q(P)$. For $c = n - 1$, this recovers Dash and Dubey's $\mathrm{Cross}_d\text{-rank}(Q_{n, 1/2}) = \lceil n / d \rceil$~\cite[Theorem~2 and Corollary~3]{DD21}; on $P_H(n)$, it yields $\operatorname{Las-rank} = 1$ versus $\mathrm{Cross}_d\text{-rank} \ge \lceil \lceil\sqrt{n}\rceil / d \rceil$; and on $P_{\mathrm{Kraw}}(n, r)$ ($n = 2^m - 1$, $\le 2(n + 1)^r$ facets), it yields $\operatorname{Las-rank} \le r$ versus $\mathrm{Cross}_d\text{-rank} \ge \lceil \kappa_{n, r+1} / d \rceil = \Omega(\sqrt{rn} / d)$.
+  \item \emph{Biased clipped Hahn--Banach--Hoeffding convex-cover lower bound:} Let $p \in (0, 1)$, $1 \le c \le n - 1$, and $P \subset [0, 1]^n$ with $P_I = \emptyset$ and $W_p(c) \subseteq P$. For every convex set $C \subseteq \R^n$ with $C \cap P = \emptyset$,
+  \[
+    \Pr_{\mathbf{v} \sim \mathrm{Bern}(p)^{\otimes n}}[\mathbf{v} \in C] \;\le\; \exp\!\left(-\frac{2\min(p, 1 - p)^2\, c^2}{n}\right).
+  \]
+  Consequently, every finite convex cover $\{C_1, \dots, C_S\}$ of $\{0, 1\}^n$ with $C_\ell \cap P = \emptyset$ (subsuming every unrestricted unbounded-coefficient Stabbing Planes ($\mathrm{SP}$) or $\mathrm{Cross}_d$-$\mathrm{SP}$ refutation of $P$) requires
+  \begin{equation}\label{eq:hbh-bound}
+    S \;\ge\; \exp\!\left(\frac{2\min(p, 1 - p)^2\, c^2}{n}\right)
+    \qquad \Bigl(\text{at } p = \tfrac{1}{2}:\;\; S \ge \exp\!\Bigl(\frac{c^2}{2n}\Bigr)\Bigr).
+  \end{equation}
+  At $p = \tfrac{1}{2}$, for convex covers of $\operatorname{conv}(W_0(c))$ with $c = o(n)$ and $c^2 / (n \log n) \to \infty$, the leading constant $\tfrac{1}{2}$ in~\eqref{eq:hbh-bound} is asymptotically exact (we claim no matching upper bound for Stabbing Planes trees): for $n \ge 24$ and $1 \le c \le n/2 - 3$, the halfspace $H_c := \{\mathbf{x} \in [0, 1]^n : \sum_{i=1}^n (2x_i - 1) > c\}$ is disjoint from $\operatorname{conv}(W_0(c))$ with $\mu := |H_c \cap \{0, 1\}^n|/2^n \ge \frac{1}{n + 1}\exp\!\bigl(-\frac{(c + 3)(c + 5)}{2n} - \frac{4(c + 3)^4}{9n^3}\bigr)$, and there exists a convex cover of $\{0, 1\}^n$ disjoint from $\operatorname{conv}(W_0(c))$ of size $S \le \lfloor n / \mu \rfloor + 1$.
+  \item \emph{Asymmetric exponential $\mathrm{SP}$ and two-way Lasserre versus $\mathrm{SP}$ separation:} For $n \ge 9$, the asymmetric polytope $Q^{\mathrm{asym}}_{n, 1/4} := \{\mathbf{x} \in [0, 1]^n : \sum_{i \in I}(1 - x_i) + \sum_{i \notin I} x_i \ge \tfrac{1}{4}\;(\forall I),\; \sum_{i=1}^n x_i \le \tfrac{n}{3}\}$ satisfies $\mathbf{1/2} \notin Q^{\mathrm{asym}}_{n, 1/4}$ yet $W_{1/4}(\lfloor n/9 \rfloor) \subseteq Q^{\mathrm{asym}}_{n, 1/4}$, forcing $S \ge \exp(\lfloor n/9 \rfloor^2 / (8n)) = 2^{\Omega(n)}$ in unrestricted $\mathrm{SP}$. On $P_{\mathrm{Kraw}}(n, r)$ ($n = 2^m - 1 \ge 63$, $16 \le r \le (n - 1)/2$), $\operatorname{Las-rank} \le r$ while unrestricted $\mathrm{SP}$ requires $S \ge \exp(r / 5)$ (and $S \ge \exp(r / 4)$ for $r \le n / 4$); conversely, on $P_{\mathrm{odd}}(n) := \{\mathbf{x} \in [0, 1]^n : \sum_{i=1}^n x_i = \frac{n}{2}\}$ ($n$ odd), unary $\mathrm{SP}$ refutes in $1$ query ($S = 2$ leaves) while $\operatorname{Las-rank}(P_{\mathrm{odd}}(n)) = \lfloor n / 2 \rfloor$~\cite{Gri01k,Lau03}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Following Dash and Dubey~\cite[Theorem~3]{DD21}, we prove by induction on $s \ge 0$ ($sd \le c$) that $W_0(c - sd) \subseteq \mathrm{Cross}_d^s(P)$. Base $s = 0$ is $W_0(c) \subseteq P$. For $s - 1 \to s$, put $t := c - (s - 1)d \ge d$, so $\operatorname{conv}(W_0(t)) \subseteq \mathrm{Cross}_d^{s-1}(P)$. Fix any $\mathbf{x} \in W_0(t - d)$ and any $d$ integer splits $D_j = D(\boldsymbol{\pi}_j, \pi_{j, 0})$. Let $F := \{i \in [n] : x_i = \tfrac{1}{2}\}$ and define $M \in \F_2^{d \times |F|}$ by $M_{j, i} := \pi_{j, i} \bmod 2$. Since $\mathbf{r} := M\mathbf{1}_F \in \operatorname{colspan}_{\F_2}(M)$ and $\operatorname{rk}_{\F_2}(M) \le d$, there exists $S \subseteq F$ of size $|S| \le d$ such that $\sum_{i \in S} M_{\cdot, i} = \mathbf{r}$ in $\F_2^d$, so $M\mathbf{1}_{F \setminus S} = \mathbf{0}$ and $\sum_{i \in F \setminus S} \pi_{j, i}$ is even for every $j \in [d]$. For each $\boldsymbol{\eta} \in \{0, 1\}^S$, set $y_i^{(\boldsymbol{\eta})} := \eta_i$ ($i \in S$) and $y_i^{(\boldsymbol{\eta})} := x_i$ ($i \notin S$). Each $\mathbf{y}^{(\boldsymbol{\eta})}$ fixes at most $(t - d) + |S| \le t$ coordinates, so $\mathbf{y}^{(\boldsymbol{\eta})} \in W_0(t)$, and satisfies $\boldsymbol{\pi}_j^\top \mathbf{y}^{(\boldsymbol{\eta})} = \sum_{i \notin F} \pi_{j, i} x_i + \sum_{i \in S} \pi_{j, i}\eta_i + \frac{1}{2}\sum_{i \in F \setminus S} \pi_{j, i} \in \Z$, hence $\mathbf{y}^{(\boldsymbol{\eta})} \in \bigcap_{j=1}^d D_j$. Since $\mathbf{x} = 2^{-|S|}\sum_{\boldsymbol{\eta}} \mathbf{y}^{(\boldsymbol{\eta})}$, we get $\mathbf{x} \in \mathrm{Cross}_d^s(P)$. At $s = \lfloor c/d \rfloor$, $\mathbf{1/2} \in \mathrm{Cross}_d^s(P) \neq \emptyset$. On $Q(P)$, $x_0 = 1$ is integral ($0 \notin F$), preserving parity identically. On $Q_{n, 1/2}$, fixing $d$ coordinates per round gives the matching upper bound $\lceil n / d \rceil$~\cite[Theorem~2]{DD21}. The $P_H(n)$ and $P_{\mathrm{Kraw}}(n, r)$ consequences follow directly from Theorem~\ref{thm:kraw-barrier}(b, c).
+
+(b) Fix convex $C$ disjoint from $P$ and let $V := C \cap \{0, 1\}^n$ (if $V = \emptyset$, trivial). Since $\operatorname{conv}(V) \subseteq C$ and $\operatorname{conv}(W_p(c)) \subseteq P$ are disjoint compact convex sets, the strict separating hyperplane theorem gives $\mathbf{a} \in \R^n \setminus \{\mathbf{0}\}$ and $\theta \in \R$ with $\mathbf{a}^\top(\mathbf{v} - p\mathbf{1}) \ge \theta$ ($\forall \mathbf{v} \in V$) and $\mathbf{a}^\top(\mathbf{w} - p\mathbf{1}) < \theta$ ($\forall \mathbf{w} \in W_p(c)$). Put $a_i^\pm := \max(\pm a_i, 0)$ and $M_i := \max_{w_i \in \{0, 1\}} a_i(w_i - p) = a_i^+(1 - p) + a_i^- p \ge 0$ (so $|a_i| \le M_i / \min(p, 1 - p)$), and sort $M_{\pi(1)} \ge \dots \ge M_{\pi(n)} \ge 0$. Evaluating on $W_p(c)$ gives $\theta > \sum_{i=1}^c M_{\pi(i)}$. For $\mathbf{v} \sim \mathrm{Bern}(p)^{\otimes n}$, set $X_i := a_{\pi(i)}(v_{\pi(i)} - p)$ (independent, zero-mean, $M_{\pi(i)} - X_i \ge 0$). Every $\mathbf{v} \in V$ obeys $\sum_{i=c+1}^n X_i > \sum_{i=1}^c (M_{\pi(i)} - X_i)$, forcing $M_{\pi(c)} > 0$ (otherwise $M_{\pi(i)} = 0 \implies X_i = 0$ for all $i > c$, contradicting $0 > \sum_{i=1}^c(M_{\pi(i)} - X_i) \ge 0$). Setting $\rho_i := M_{\pi(c)} / M_{\pi(i)} \in (0, 1]$ ($i \le c$) and $\widetilde{X}_i := \rho_i X_i$ ($i \le c$), $\widetilde{X}_i := X_i$ ($i > c$), every $\mathbf{v} \in V$ obeys
+\[
+  \sum_{i=1}^c (M_{\pi(c)} - \widetilde{X}_i) \;=\; \sum_{i=1}^c \rho_i(M_{\pi(i)} - X_i) \;\le\; \sum_{i=1}^c (M_{\pi(i)} - X_i) \;<\; \sum_{i=c+1}^n \widetilde{X}_i,
+\]
+i.e., $\sum_{i=1}^n \widetilde{X}_i > c M_{\pi(c)}$, while $\operatorname{span}(\widetilde{X}_i) \le M_{\pi(c)} / \min(p, 1 - p)$ for every $i \in [n]$. Hoeffding's inequality~\cite[Theorem~2]{Hoe63} gives
+\[
+  \Pr_{\mathbf{v} \sim \mathrm{Bern}(p)^{\otimes n}}[\mathbf{v} \in C] \;\le\; \Pr\!\left[\sum_{i=1}^n \widetilde{X}_i > c M_{\pi(c)}\right] \;\le\; \exp\!\left(-\frac{2\min(p, 1 - p)^2 c^2}{n}\right).
+\]
+Summing over $\{C_1, \dots, C_S\}$ proves~\eqref{eq:hbh-bound}.
+
+For sharpness of convex covers at $p = \tfrac{1}{2}$: put $n_0 := \lfloor n/2 \rfloor$, $k := \lfloor (n + c)/2 \rfloor + 1$, $\Delta := k - n_0 \le (c + 3)/2$, and $t_j := 2(j + 1)/n \le \tfrac{1}{2}$ ($0 \le j \le \Delta - 1$). Using $\ln\frac{1 - t}{1 + t} \ge -2t - \frac{8}{9}t^3$ on $[0, \tfrac{1}{2}]$, $\sum_{j=1}^\Delta j^3 \le \Delta^4 \le (c + 3)^4/16$, and $\binom{n}{n_0}2^{-n} \ge \frac{1}{n + 1}$ yields
+\[
+  \mu \;:=\; \frac{|H_c \cap \{0, 1\}^n|}{2^n} \;\ge\; \frac{\binom{n}{n_0 + \Delta}}{2^n} \;\ge\; \frac{1}{n + 1}\prod_{j=0}^{\Delta-1}\frac{1 - t_j}{1 + t_j} \;\ge\; \frac{1}{n + 1}\exp\!\left(-\frac{(c + 3)(c + 5)}{2n} - \frac{4(c + 3)^4}{9n^3}\right).
+\]
+Coordinate flips ($x_i \mapsto 1 - x_i$ on an arbitrary subset of coordinates) preserve $\operatorname{conv}(W_0(c))$, so each flipped copy of $H_c$ is convex and disjoint from $\operatorname{conv}(W_0(c))$. Under a uniform random coordinate flip, every fixed $\mathbf{v} \in \{0, 1\}^n$ lands in the flipped copy with probability $\mu$; hence $\mathbf{v}$ lies outside $N := \lfloor n / \mu \rfloor + 1$ independent random copies with probability $(1 - \mu)^N \le e^{-\mu N} < e^{-n} < 2^{-n}$. A union bound over $\{0, 1\}^n$ shows that some $S \le \lfloor n / \mu \rfloor + 1 \le (n + 1)/\mu$ flipped copies form a convex cover of $\{0, 1\}^n$ disjoint from $\operatorname{conv}(W_0(c))$. Substituting the lower bound on $\mu$ gives
+\[
+  1 \;\le\; \frac{\ln S}{c^2 / (2n)} \;\le\; \frac{4n \ln(n + 1)}{c^2} + \frac{(c + 3)(c + 5)}{c^2} + \frac{8(c + 3)^4}{9 c^2 n^2} \;\longrightarrow\; 1
+\]
+whenever $c = o(n)$ and $c^2 / (n \log n) \to \infty$.
+
+(c) Every $\mathbf{w} \in W_{1/4}(\lfloor n/9 \rfloor)$ has at least one coordinate equal to $\tfrac{1}{4}$ and $\sum w_i \le \frac{n}{4} + \frac{3}{4}\lfloor n/9 \rfloor \le \frac{n}{3}$, while $\mathbf{1/2}$ violates $\sum x_i \le \frac{n}{3}$; applying~\eqref{eq:hbh-bound} at $p = \tfrac{1}{4}$ gives $S \ge \exp(\lfloor n/9 \rfloor^2 / (8n))$. On $P_{\mathrm{Kraw}}(n, r)$ ($n \ge 63$, $16 \le r \le (n - 1)/2$), Theorem~\ref{thm:kraw-barrier} gives $c^*(n, r) \ge \sqrt{r(n - r + 1)} - 1 > \frac{15}{16}\sqrt{rn / 2}$, so~\eqref{eq:hbh-bound} at $p = \tfrac{1}{2}$ yields $S > \exp(\frac{225}{1024}r) > \exp(r/5)$ (and $S > \exp(\frac{675}{2048}r) > \exp(r/4)$ for $r \le n/4$). On $P_{\mathrm{odd}}(n)$, branching on $\sum_{i=1}^n x_i \le \lfloor n/2 \rfloor$ versus $\sum_{i=1}^n x_i \ge \lfloor n/2 \rfloor + 1$ refutes in $1$ unary query ($S = 2$ convex leaves), while $\operatorname{Las-rank}(P_{\mathrm{odd}}(n)) = \lfloor n/2 \rfloor$~\cite{Gri01k,Lau03}.
+\end{proof}

@@ -1,0 +1,100 @@
+\section{Sum-of-Squares Rates and Barriers on Compact Homogeneous Manifolds}\label{sec:exp-manifolds}
+
+Quantitative convergence rates for Lasserre's lower and upper sum-of-squares hierarchies~\cite{Las01,Las11} have been developed on the unit sphere by de Klerk and Laurent~\cite{dKL19} and Fang and Fawzi~\cite{FF21}, on general compact convex sets by Slot and Laurent~\cite{SL22c} (surveyed in Laurent and Slot~\cite{LS26}), on Cartesian products of spheres, balls, simplices, and hypercubes by Magron~\cite[Corollary~12]{Mag26}, and on compact K\"ahler manifolds and smooth complex projective varieties via geometric quantization and coherent-state Husimi distributions by Rao~\cite{Rao24}. Building on this program, we derive explicit non-asymptotic $\mathrm{SoS}$ convergence rates from closed-form smoothing kernels---re-deriving the Grassmannian Berezin eigenvalue~\cite{Zha98,LPZ26} and the circular-Jacobi $\mathrm{U}(d)$ expectation~\cite{BF98,FW08,BNR09} elementarily, and explicitly evaluating the coherent-state dimension ratio~\cite{CKMR07,KM09} in closed rational form on multi-step exceptional flags---together with linear-degree $\Omega(\eta m)$ lower-hierarchy $\mathrm{SoS}$ barriers on expander polynomials (via Lemma~\ref{lem:boolean-tseitin-sos}) across three families of compact homogeneous manifolds: (i)~complex Grassmannians $\mathrm{Gr}_{\C}(k, d)^m$; (ii)~the non-K\"ahler compact unitary groups $\mathrm{U}(d)^m$ (with $\Omega(\eta m)$ barriers on Stiefel $V_k(\C^d)^m$); and (iii)~three multi-step exceptional flag manifolds $F_4/P_{2,3,4}$, $E_6/P_{1,2,6}$, and $E_7/P_{2,6}$.
+
+\subsection{Complex Grassmannians \texorpdfstring{$\mathrm{Gr}_{\C}(k, d)^m$}{Gr\_C(k,d)\^{}m} and Pl\"ucker--Berezin kernels}\label{subsec:grassmann-sos}
+
+Realize $\mathrm{Gr}_{\C}(k, d) := \{P \in \Herm_d(\C) : P^2 = P,\; \Tr(P) = k\}$ ($d \ge 2$, $1 \le k \le d - 1$) with its $\mathrm{U}(d)$-invariant Haar probability measure $\mu$ and Frobenius norm $\|A\|_F^2 = \Tr(A^* A)$. Write $f_{\mathrm{SoS}_{2R}} := \sup\{\lambda : f - \lambda \in \mathrm{SoS}_{2R}(\mathrm{Gr}_{\C}(k, d)^m)\}$ and $f_{\mathrm{ub}, 2R} := \inf\{\int f \sigma \, d\mu^{\otimes m} : \sigma \in \mathrm{SoS}_{2R},\; \int \sigma \, d\mu^{\otimes m} = 1\}$ (obeying $f_{\mathrm{SoS}_{2R}} \le f_{\min} \le f_{\mathrm{ub}, 2R}$).
+
+\begin{theorem}[Pl\"ucker--Berezin $\mathrm{SoS}_{2R}$ rates and $\Omega(\eta m)$ lower bounds on $\mathrm{Gr}_{\C}(k, d)^m$]\label{thm:grassmann-sos}
+Fix integers $d \ge 2$, $1 \le k \le d - 1$, and $m \ge 1$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+  \item \emph{Exact Pl\"ucker--Berezin eigenvalue and $\mathrm{SoS}_{2R}$ rates:} For $r \ge 0$, the kernel $K_r(P, Q) := Z_r^{-1}(\det(W^* P W))^{2r}$ ($Q = W W^*$, $Z_r := \prod_{j=0}^{k-1}\frac{(2r + j)!(d - k + j)!}{j!(2r + d - k + j)!}$) induces the $\mathrm{U}(d)$-equivariant positive smoothing operator $(T_{K_r} g)(P) := \int K_r(P, Q)g(Q)\,d\mu(Q)$ into $\mathrm{SoS}_{2kr}(\mathrm{Gr}_{\C}(k, d))$ and probability measure $\nu_{r, P}(dQ) := K_r(P, Q)\,d\mu(Q)$, with exact $k$-independent traceless degree-$1$ eigenvalue $\lambda_1(T_{K_r}) = \frac{2r}{d + 2r}$ (the first nontrivial Berezin transform eigenvalue at level~$2r$~\cite[Theorem~A]{Zha98}; see also~\cite[Theorem~8.2]{LPZ26}) and chordal variance $\mathbb{E}_{Q \sim \nu_{r, P}}[\|P - Q\|_F^2] = \frac{2k(d - k)}{d + 2r}$. Consequently, for $R \ge mk$ and $r := \lfloor R/(mk) \rfloor \ge 1$:
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item for every pure cross-site bilinear form $f(\mathbf{P}) = \sum_{1 \le a < b \le m} \langle M_{ab}, (P_a - \frac{k}{d}I_d) \otimes (P_b - \frac{k}{d}I_d) \rangle$ on $\mathbf{P} = (P_1, \dots, P_m) \in \mathrm{Gr}_{\C}(k, d)^m$, $0 \le f_{\min} - f_{\mathrm{SoS}_{2R}} \le (\frac{d}{r} + \frac{d^2}{4r^2})|f_{\min}|$;
+    \item for every $C^2$ function $f$ on $\operatorname{conv}(\mathrm{Gr}_{\C}(k, d)^m)$ obeying $\max_{a, \mathbf{P}}\|\nabla_a f(\mathbf{P})\|_F \le L_1^{\max}$ on $\mathrm{Gr}_{\C}(k, d)^m$ and Hessian bound $\sup_{\operatorname{conv}}\|\nabla^2 f\|_{\mathrm{op}} \le L_2$,
+    \[
+      0 \;\le\; f_{\mathrm{ub}, 2R} - f_{\min} \;\le\; \bigl\|T_{K_r}^{\otimes m} f - f\bigr\|_\infty \;\le\; \frac{m}{d + 2r}\Bigl(\sqrt{dk(d - k)}\,L_1^{\max} + k(d - k)\,L_2\Bigr).
+    \]
+  \end{itemize}
+  \item \emph{Linear-degree $\Omega(\eta m)$ $\mathrm{SoS}$ lower bound:} On a connected simple $3$-regular $\eta$-expander $G = (V, E)$ (even $|V| \ge 4$, $m = \frac{3}{2}|V|$) with odd charge $\sigma : V \to \{\pm 1\}$ ($\prod_{v \in V} \sigma(v) = -1$), orthogonal rank-$k'$ projectors $P_0, P_1$ ($k' := \min(k, d - k)$), and $s(P) := \frac{1}{k'}\Tr((P_0 - P_1)\widetilde{P})$ ($\widetilde{P} := P$ if $2k \le d$, else $I_d - P$), the $3$-local polynomial $F_{\mathrm{Gr}}(\mathbf{P}) := \sum_{v \in V}(1 - \sigma_v\prod_{e \ni v} s(P_e)) + 2\sum_{e \in E}(1 - s(P_e)^2)$ satisfies $\min F_{\mathrm{Gr}} = 2$ yet $(F_{\mathrm{Gr}})_{\mathrm{SoS}_{2r}} \le 0$ for every $0 \le r < \frac{\eta}{9}m$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) At $P_0 = V_0 V_0^*$ ($V_0 = [e_1, \dots, e_k]$) and Haar-random $Q \sim \mu$, $Y_1 := \|Q e_1\|^2 \sim \mathrm{Beta}(k, d - k)$; conditional on $Y_1$, $U_1 := \operatorname{im}(Q) \cap e_1^\perp$ is Haar-random in $\mathrm{Gr}_{\C}(k - 1, d - 1)$ and independent of $Y_1$ (by $\{1\} \times \mathrm{U}(d - 1)$ invariance). Inducting on $k$ via the Gram base-times-height identity yields $\det(V_0^* Q V_0) \stackrel{d}{=} \prod_{j=1}^k Y_j$ with independent $Y_j \sim \mathrm{Beta}(k - j + 1, d - k)$, giving $Z_r$ identically. Because $K_r(P, Q)$ is a real square of degree $2kr$, Carath\'eodory's theorem places $T_{K_r}^{\otimes m}(g) \in \mathrm{SoS}_{2R}$ for every $g \ge 0$. By Schur's lemma on irreducible $\Herm_d^0(\C)$, $\mathbb{E}_{Q \sim \nu_{r, P_0}}[\Tr(P_0 Q)] = k\frac{\mathbb{E}[Y_1^{2r + 1}]}{\mathbb{E}[Y_1^{2r}]} = k\frac{k + 2r}{d + 2r}$ yields $\lambda_1(T_{K_r}) = \frac{2r}{d + 2r}$, $\mathbb{E}[\|P_0 - Q\|_F^2] = \frac{2k(d - k)}{d + 2r}$, and $\mathbb{E}[Q - P] = -\frac{d}{d + 2r}(P - \frac{k}{d}I_d)$. For cross-site bilinear $f$ ($f_{\min} \le 0$), $T_{K_r}^{\otimes m}(f - f_{\min}) = \lambda_1^2 f - f_{\min} \in \mathrm{SoS}_{2R}$ gives $f_{\min} - f_{\mathrm{SoS}_{2R}} \le (\lambda_1^{-2} - 1)|f_{\min}|$. For $C^2$ functions $f$, second-order Taylor expansion at $P$ and evaluating the $\mathrm{SoS}_{2R}$ density $\sigma_{P^*}(Q) = \prod_a K_r(P_a^*, Q_a)$ at a minimizer $P^*$ prove the upper-hierarchy rate.
+
+(b) Assuming $2k \le d$ via $P \mapsto I_d - P$, writing $s_e = s(P_e) \in [-1, 1]$, $\delta_e = 1 - |s_e|$, and $\hat{s}_e = \operatorname{sgn}(s_e)$ gives $\sigma_v\prod_{e \ni v} s_e \le \sigma_v\prod_{e \ni v}\hat{s}_e + \sum_{e \ni v}\delta_e$; since $1 - s_e^2 \ge \delta_e$ and $\prod_v \sigma_v = -1$, $F_{\mathrm{Gr}}(\mathbf{P}) \ge 2$ everywhere (attained on $\{P_0, P_1\}^m$). Pulling back any degree-$2r$ $\mathrm{SoS}$ certificate along $P_e(x_e) := \frac{1 + x_e}{2}P_0 + \frac{1 - x_e}{2}P_1$ ($x_e \in \{\pm 1\}$) and applying Lemma~\ref{lem:boolean-tseitin-sos}(b) proves $(F_{\mathrm{Gr}})_{\mathrm{SoS}_{2r}} \le 0$ for all $0 \le r < \frac{\eta}{9}m$.
+\end{proof}
+
+\subsection{Compact unitary groups \texorpdfstring{$\mathrm{U}(d)^m$}{U(d)\^{}m} and complex Stiefel manifolds \texorpdfstring{$V_k(\C^d)^m$}{V\_k(C\^{}d)\^{}m}}\label{subsec:unitary-stiefel}
+
+Let $V_k(\C^d) := \{U \in \C^{d \times k} : U^* U = I_k\}$ ($d \ge 1$, $1 \le k \le d$, with $V_d(\C^d) = \mathrm{U}(d)$) with Haar measure $dU$ and Lasserre upper and lower hierarchies $f_{\mathrm{SoS}_{2R}} \le f_{\min} \le f_{\mathrm{ub}, 2R}$.
+
+\begin{theorem}[$\mathrm{U}(d)$ integration-by-parts $\mathrm{SoS}$ law and $\Omega(\eta m)$ Stiefel lower bounds]\label{thm:unitary-stiefel}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+  \item \emph{Circular-Jacobi $\mathrm{U}(d)$ $\mathrm{SoS}$ density and convergence rates:} For every $d \ge 1$ and $r \ge 0$, the Hua--Pickrell / circular Jacobi unitary density~\cite{BNR09} $K_r(U) := Z_{d, r}^{-1}|\det(I_d + U)|^{2r}$ lies in $\mathrm{SoS}_{2dr}(\mathrm{U}(d))$ (as a sum of two real squares) and satisfies
+  \[
+    \mathbb{E}_{K_r}[U] \;=\; \frac{r}{r + d}\,I_d,
+    \qquad
+    \mathbb{E}_{K_r}\bigl[\|U - I_d\|_F^2\bigr] \;=\; \frac{2 d^2}{r + d}
+  \]
+  (here $\mathbb{E}_{K_r}[\Tr(U)] = \frac{dr}{r + d}$ is the $\lambda = (1), \gamma = 1, a = b = r$ case of the Baker--Forrester Jack-polynomial Morris integral~\cite{BF98}, cf.~\cite[p.~20]{FW08}, proved elementarily below by $\mathfrak{u}(d)$ integration by parts).
+  Consequently, for every $m \ge 1$ and real polynomial $f : \mathrm{U}(d)^m \to \R$: if $f$ is $L$-Lipschitz (product Frobenius), $0 \le f_{\mathrm{ub}, 2mdr} - f_{\min} \le \frac{\sqrt{2m}\,dL}{\sqrt{r + d}}$; if $f$ is ambient $\beta$-Frobenius-smooth on $\operatorname{conv}(\mathrm{U}(d)^m)$ with ambient full product Frobenius gradient norm $\|\nabla f\|_F \le G$, $0 \le f_{\mathrm{ub}, 2mdr} - f_{\min} \le \frac{\sqrt{m}\,d^{3/2}G + \beta m d^2}{r + d}$.
+  \item \emph{Linear-degree $\Omega(\eta m)$ $\mathrm{SoS}$ lower bound on $V_k(\C^d)^m$:} For $d \ge 2$, $1 \le k \le d$, $I_{d, k} := \binom{I_k}{0} \in V_k(\C^d)$ (the first $k$ columns of $I_d$), and a connected simple $3$-regular $\eta$-expander $G = (V, E)$ (even $|V| \ge 4$, $m = \frac{3}{2}|V|$) with odd charge $\sigma : V \to \{\pm 1\}$ ($\prod_{v \in V} \sigma(v) = -1$), setting $t(U) := \frac{1}{k}\operatorname{Re}\Tr(I_{d, k}^* U)$ and $F_{d, k}(\mathbf{U}) := \sum_{e \in E}(1 - t(U_e)^2) + \sum_{v \in V}(1 - \sigma(v)\prod_{e \ni v} t(U_e))^2$ gives $\min F_{d, k} \ge 1$ yet $(F_{d, k})_{\mathrm{SoS}_{2r}} \le 0$ for every $0 \le r < \frac{\eta}{9}m$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) At $r = 0$, $\int_{\mathrm{U}(d)} U\,dU = 0$ by $U \mapsto -U$. For $r \ge 1$, set $F(U) := |\det(I_d + U)|^{2r} = \det(I_d + U)^r \det(I_d + U^{-1})^r$. For skew-Hermitian $X \in \mathfrak{u}(d)$ with $(L_X h)(U) := \frac{d}{dt}|_{t=0} h(e^{tX}U)$, left-invariance of Haar measure gives $\int L_X h\,dU = 0$ and $(L_X F)(U) = r F(U)\Tr((U - I_d)(I_d + U)^{-1}X)$ on $\{\det(I_d + U) \neq 0\}$. Extending $\C$-linearly to matrix units $E_{c, a} = Y_1 + i Y_2$ ($Y_1 = \frac{1}{2}(E_{c, a} - E_{a, c})$, $Y_2 = -\frac{i}{2}(E_{c, a} + E_{a, c}) \in \mathfrak{u}(d)$) and summing $L_{E_{c, a}}((I_d + U)_{c, a} F(U))$ over $a, c \in [d]$ gives
+\[
+  \sum_{a, c = 1}^d L_{E_{c, a}}\!\bigl((I_d + U)_{c, a} F(U)\bigr) \;=\; \bigl((r + d)\Tr(U) - rd\bigr) F(U).
+\]
+Integrating over $\mathrm{U}(d)$ gives $\frac{1}{d}\mathbb{E}_{K_r}[\Tr(U)] = \frac{r}{r + d}$, and conjugation invariance + Schur's lemma force $\mathbb{E}_{K_r}[U] = \frac{r}{r + d}I_d$ and $\mathbb{E}_{K_r}[\|U - I_d\|_F^2] = \frac{2d^2}{r + d}$. Testing $\sigma(\mathbf{U}) := \prod_{a=1}^m K_r(\widehat{U}_a^* U_a) \in \mathrm{SoS}_{2mdr}$ at a minimizer $\widehat{\mathbf{U}} = (\widehat{U}_1, \dots, \widehat{U}_m)$ via $U_a = \widehat{U}_a W_a$ yields both upper-hierarchy rates by Jensen and Cauchy--Schwarz.
+
+(b) $|t(U)| \le 1$, so if any $t(U_e) = 0$ then $F_{d, k} \ge 1$; otherwise odd $\prod_v \sigma(v) = -1$ forces some vertex $v^*$ to have $\sigma(v^*)\prod_{e \ni v^*} t(U_e) < 0$, giving $F_{d, k} > 1$. Pulling back along $\Phi(\mathbf{x})_e := x_e I_{d, k}$ ($x_e \in \{\pm 1\}$) yields $F_{d, k}(\Phi(\mathbf{x})) \equiv 2 F_G(\mathbf{x}) \pmod{\langle x_e^2 - 1 \rangle}$, so invoking Lemma~\ref{lem:boolean-tseitin-sos}(b) proves $(F_{d, k})_{\mathrm{SoS}_{2r}} \le 0$ for all $0 \le r < \frac{\eta}{9}m$.
+\end{proof}
+
+\subsection{Multi-step exceptional flag manifolds \texorpdfstring{$F_4/P_{2,3,4}$}{F4/P2,3,4}, \texorpdfstring{$E_6/P_{1,2,6}$}{E6/P1,2,6}, and \texorpdfstring{$E_7/P_{2,6}$}{E7/P2,6}}\label{subsec:exceptional-flags}
+
+For a compact simply connected simple Lie group $G$ and dominant weight $\varpi$, let $X = \{g P_0 g^* : g \in G\} \subset \Herm(V_\varpi^G)$ ($P_0 = |v_\varpi\rangle\langle v_\varpi|$) be the generalized flag manifold~\cite{Hel78} with Perelomov coherent-state kernel $K_r^X(P) := \dim(V_{r\varpi}^G)(\Tr(P_0 P))^r = \dim(V_{r\varpi}^G)(\|P_0 P\|_F^2)^r \in \mathrm{SoS}_{2r}(X)$~\cite{Per72} ($r \ge 0$). In plain terms, $\lambda_0^X(r) := \mathbb{E}_{K_r^X}[\Tr(P_0 P)] \in (0, 1)$ measures how sharply the degree-$2r$ sum-of-squares density $K_r^X$ concentrates around the basepoint $P_0$: its deficit $\delta_X(r) := 1 - \lambda_0^X(r) = \frac{1}{2}\mathbb{E}_{K_r^X}[\|P - P_0\|_F^2]$ decays as $\dim_{\C}(X)/r$ and directly controls the upper-hierarchy convergence error on products $X^{m_{\mathrm{exp}}}$. By Schur's lemma on $V_{r\varpi}^G$ and Weyl's dimension formula~\cite{Wey39}---recovering the $\lambda = \mu + \nu$ ($\mu = \varpi, \nu = r\varpi$) coherent-state de Finetti fidelity ratio of Christandl, K\"onig, Mitchison, and Renner~\cite[Theorem~II.2]{CKMR07} and K\"onig and Mitchison~\cite[Theorem~III.3 and Corollary~V.1]{KM09}---
+\begin{equation}\label{eq:perelomov-weyl}
+  \lambda_0^X(r) \;:=\; \mathbb{E}_{K_r^X}[\Tr(P_0 P)] \;=\; \frac{\dim V_{r\varpi}^G}{\dim V_{(r+1)\varpi}^G} \;=\; \prod_{\substack{\alpha \in \Phi^+ \\ \langle\alpha^\vee, \varpi\rangle > 0}} \frac{r\langle\alpha^\vee, \varpi\rangle + \langle\alpha^\vee, \rho\rangle}{(r + 1)\langle\alpha^\vee, \varpi\rangle + \langle\alpha^\vee, \rho\rangle}.
+\end{equation}
+
+\begin{theorem}[Exact coherent-state $\mathrm{SoS}$ laws on multi-step exceptional flags]\label{thm:exceptional-flags}
+Setting $\delta_X(r) := 1 - \lambda_0^X(r)$ for every $r \ge 0$ (Bourbaki root numbering):
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
+  \item On three-step $F_4/P_{2, 3, 4}$ ($\varpi = \varpi_2 + \varpi_3 + \varpi_4$, $\dim_{\C} = 23$, $\dim V_{\varpi}^{F_4} = 1{,}118{,}208$),
+  \begin{align*}
+    \lambda_0^{F_4/P_{2,3,4}}(r) \;=\;
+    &\frac{(r{+}1)^9(2r{+}3)^2(3r{+}4)^3(3r{+}5)(4r{+}5)^2}{(r{+}2)^8(r{+}3)(2r{+}5)^2(3r{+}7)^3(3r{+}8)(4r{+}9)^2} \\
+    &\times \frac{(5r{+}6)(5r{+}7)(6r{+}7)(7r{+}9)(9r{+}11)}{(5r{+}11)(5r{+}12)(6r{+}13)(7r{+}16)(9r{+}20)},
+  \end{align*}
+  with $\delta_{F_4/P_{2,3,4}}(r) \sim 23/r$.
+  \item On three-step $E_6/P_{1, 2, 6}$ ($\varpi = \varpi_1 + \varpi_2 + \varpi_6$, $\dim_{\C} = 30$, $\dim V_{\varpi}^{E_6} = 34{,}749$),
+  \[
+    \lambda_0^{E_6/P_{1,2,6}}(r) \;=\; \frac{(r{+}1)^3(r{+}2)^3(r{+}3)(2r{+}5)^3(3r{+}7)(3r{+}8)^2(4r{+}11)}{(r{+}4)^4(r{+}5)^2(r{+}6)(2r{+}7)(2r{+}9)^2(3r{+}11)^2(3r{+}13)(4r{+}15)},
+  \]
+  with $\delta_{E_6/P_{1,2,6}}(r) \sim 30/r$.
+  \item On two-step $E_7/P_{2, 6}$ ($\varpi = \varpi_2 + \varpi_6$, $\dim_{\C} = 52$, $\dim V_{\varpi}^{E_7} = 861{,}840$),
+  \begin{align*}
+    \lambda_0^{E_7/P_{2,6}}(r) \;=\;
+    &\frac{(r{+}1)^2(r{+}2)^2(r{+}3)^4(r{+}4)^3(2r{+}5)^2(2r{+}7)^3}{(r{+}5)^5(r{+}6)^4(r{+}7)(r{+}8)(2r{+}9)^2(2r{+}11)^2(2r{+}13)} \\
+    &\times \frac{(3r{+}10)(3r{+}11)^2(4r{+}13)(4r{+}15)}{(3r{+}14)^2(3r{+}16)(4r{+}19)(4r{+}21)},
+  \end{align*}
+  with $\delta_{E_7/P_{2,6}}(r) \sim 52/r$.
+  \item For every $X \in \{F_4/P_{2,3,4}, E_6/P_{1,2,6}, E_7/P_{2,6}\}$, $m_{\mathrm{exp}} \ge 1$, and $k \ge 1$: $\mathbb{E}_{K_k^X}[\|P - P_0\|_F^2] = 2\delta_X(k)$ yields level-$(2 m_{\mathrm{exp}} k)$ Lasserre upper rates $O(L\sqrt{m_{\mathrm{exp}}/k})$ for every $L$-Lipschitz polynomial $f$ on $X^{m_{\mathrm{exp}}}$ and $O_{X, m_{\mathrm{exp}}, f}(1/k)$ for every ambient $C^2$ function $f$. Moreover, on any connected simple $3$-regular $\eta$-edge-expander $\Gamma = (V_\Gamma, E_\Gamma)$ ($|V_\Gamma| \ge 4$ even, $m_{\mathrm{exp}} = |E_\Gamma| = \frac{3}{2}|V_\Gamma|$) with odd charge $\sigma : V_\Gamma \to \Z/2\Z$, the degree-$3$ expander polynomial $F_X(\mathbf{P}) := \sum_{v \in V_\Gamma}(1 - (-1)^{\sigma(v)}\prod_{e \ni v}(2\Tr(P_0 P_e) - 1))$ satisfies $\min F_X = 2$ yet $(F_X)_{\mathrm{SoS}_{2r}} \le 0$ for all $0 \le r < \frac{\eta}{9}m_{\mathrm{exp}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We apply~\eqref{eq:perelomov-weyl}, grouping active positive coroots $\alpha^\vee$ by $a := \langle\alpha^\vee, \varpi\rangle \ge 1$ and $b := \langle\alpha^\vee, \rho\rangle$ and telescoping arithmetic progressions of stride $a$ in $b$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \emph{$F_4/P_{2, 3, 4}$:} $\varpi = (\frac{9}{2}, \frac{3}{2}, \frac{3}{2}, \frac{1}{2})$, $\rho = (\frac{11}{2}, \frac{5}{2}, \frac{3}{2}, \frac{1}{2})$ in $\R^4$. Removing the single inactive $A_1^{\mathrm{long}}$-Levi coroot $e_2 - e_3$ leaves $23$ active coroots: $a = 1$ ($b \in \{1^3, 2\}$), $a = 2$ ($b \in \{2^2, 3\}$), $a = 3$ ($b \in \{3^2, 4^2, 5\}$), $a = 4$ ($b \in \{4, 5, 6\}$), $a = 5$ ($b \in \{5, 6, 7\}$), $a = 6$ ($b \in \{7, 8\}$), $a = 7$ ($b = 9$), $a = 8$ ($b = 10$), $a = 9$ ($b = 11$). Canceling common factors gives~(a).
+  \item \emph{$E_6/P_{1, 2, 6}$:} Simply laced; removing the $6$ inactive $A_3$-Levi roots on $\{3, 4, 5\}$ leaves $30$ active roots with $a = c_1 + c_2 + c_6$, $b = \operatorname{ht}(\alpha)$: $a = 1$ ($14$ roots, heights $\{1,\dots,5\} \sqcup \{1,\dots,4\}^2 \sqcup \{3\}$), $a = 2$ ($9$ roots, $\{4, 6\}^2 \sqcup \{5, 7\}^2 \sqcup \{5\}$), $a = 3$ ($6$ roots, $\{6, 9\} \sqcup \{7, 10\} \sqcup \{8\}^2$), $a = 4$ ($b = 11$). Telescoping gives~(b).
+  \item \emph{$E_7/P_{2, 6}$:} $\varpi = (\frac{1}{2}, \frac{1}{2}, \frac{1}{2}, \frac{1}{2}, \frac{3}{2}, \frac{3}{2}, -2, 2)$, $\rho = (0, 1, 2, 3, 4, 5, -\frac{17}{2}, \frac{17}{2})$. Removing the $11$ inactive $(A_4 \times A_1)$-Levi roots leaves $52$ active roots: $a = 1$ ($20$ roots, $\{1,\dots,7\} \sqcup \{1,\dots,6\} \sqcup \{2,\dots,5\} \sqcup \{3,\dots,5\}$), $a = 2$ ($20$ roots, even $\{4, 6, 8, 10\} \sqcup \{6, 8, 10\} \sqcup \{6, 8\} \sqcup \{8\}$, odd $\{5, 7, 9, 11\} \sqcup \{5, 7, 9\} \sqcup \{7, 9\} \sqcup \{7\}$), $a = 3$ ($7$ roots, $\{9, 12\} \sqcup \{12\} \sqcup \{10, 13\} \sqcup \{11\}^2$), $a = 4$ ($5$ roots, $\{13,\dots,17\}$). Telescoping gives~(c).
+\end{itemize}
+In~(d), $\mathbb{E}_{K_k^X}[\|P - P_0\|_F^2] = 2 - 2\lambda_0^X(k) = 2\delta_X(k)$, and maximal-torus $T$-invariance of $K_k^X$ forces the off-diagonal block $P_0 \mathbb{E}_{K_k^X}[P](I - P_0) = 0$ because the highest weight $\varpi$ has multiplicity~$1$, leaving a positive semidefinite block $B$ on $P_0^\perp$ with $\Tr(B) = \delta_X(k)$ and $\|B\|_F \le \Tr(B)$, whence $\|\mathbb{E}_{K_k^X}[P - P_0]\|_F = \sqrt{\delta_X(k)^2 + \|B\|_F^2} \le \sqrt{2}\,\delta_X(k)$. Testing the level-$(2 m_{\mathrm{exp}} k)$ $\mathrm{SoS}$ density $\rho_{\mathbf{P}^*}(\mathbf{P}) = \prod_{e=1}^{m_{\mathrm{exp}}} K_k^X(g_e^* P_e g_e)$ at a minimizer $\mathbf{P}^* = (g_e P_0 g_e^*)_e$ yields both upper-hierarchy rates. For the lower bound, multilinearity of $F_X$ in $s_e := 2\Tr(P_0 P_e) - 1 \in [-1, 1]$ shows $\min F_X$ is attained on $\{\pm 1\}^{E_\Gamma}$ (giving $\min F_X = 2$ by odd $\sum_{v \in V_\Gamma} \sigma(v)$), while taking the longest Weyl element $w_0$ ($P_\perp := w_0 P_0 w_0^* \in X$ satisfies $P_0 P_\perp = 0$) and pulling back along $P_e(z_e) := \frac{1 + z_e}{2}P_0 + \frac{1 - z_e}{2}P_\perp$ reduces directly to Lemma~\ref{lem:boolean-tseitin-sos}(b).
+\end{proof}
