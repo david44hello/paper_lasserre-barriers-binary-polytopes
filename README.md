@@ -4,10 +4,14 @@ Author: Dave Goel
 
 Copyright (C) Dave Goel 2026--now. All rights reserved.
 
-## Papers (Zenodo)
+## Papers
 
-- Focused paper (v1.40): https://doi.org/10.5281/zenodo.24717371 (version 1.40: https://doi.org/10.5281/zenodo.24717372)
-- Expanded companion (v1.50): https://doi.org/10.5281/zenodo.24717367 (version 1.50: https://doi.org/10.5281/zenodo.24717368)
+- **Focused paper (v1.40):**
+  - Hexagon: https://hexagonmath.org/2612.00144
+  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24717371 (version 1.40: https://doi.org/10.5281/zenodo.24717372)
+- **Expanded companion (v1.50):**
+  - Hexagon: https://hexagonmath.org/2612.00145
+  - Zenodo (all versions): https://doi.org/10.5281/zenodo.24717367 (version 1.50: https://doi.org/10.5281/zenodo.24717368)
 
 ## Contents
 
