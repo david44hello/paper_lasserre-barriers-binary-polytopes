@@ -4,6 +4,11 @@ Author: Dave Goel
 
 Copyright (C) Dave Goel 2026--now. All rights reserved.
 
+## Papers (Zenodo)
+
+- Focused paper (v1.40): https://doi.org/10.5281/zenodo.24717371 (version 1.40: https://doi.org/10.5281/zenodo.24717372)
+- Expanded companion (v1.50): https://doi.org/10.5281/zenodo.24717367 (version 1.50: https://doi.org/10.5281/zenodo.24717368)
+
 ## Contents
 
 - `paper/` — frozen PDFs of the focused paper (`Goel_Exact_Lasserre_Barriers_Seven_Hierarchy.pdf`, v1.40) and expanded companion (`Goel_Exact_Lasserre_Barriers_Seven_Hierarchy_Expanded.pdf`, v1.50).
