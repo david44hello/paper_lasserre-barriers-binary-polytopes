@@ -1,6 +1,6 @@
 \section{The Lasserre Barrier and the Polytopes That Attain It}\label{sec:krawtchouk}
 
-This section establishes the exact integer threshold governing when level~$r$ of Lasserre's sum-of-squares hierarchy can certify integer infeasibility on a $0$--$1$ polytope containing the half-integral layer $W_0(c)$, and attains this barrier constructively on explicit few-facet polytopes (Sylvester--Hadamard at level~$1$ for every $n \ge 2$, and dual-BCH at levels $1 \le r \le (n - 1)/2$ for $n = 2^m - 1$).
+This section establishes the exact integer threshold governing when level~$r$ of Lasserre's sum-of-squares hierarchy can certify integer infeasibility on a $0$--$1$ polytope containing the half-integral layer $W_0(c)$, and attains this barrier constructively on explicit few-facet polytopes (Sylvester--Hadamard at level~$1$ for every $n \ge 2$, and dual-BCH at levels $1 \le r \le (n - 1)/2$ for $n = 2^m - 1$, $m \ge 3$).
 
 \subsection{Hierarchy conventions and symmetric Krawtchouk compression}\label{subsec:hier-conv}
 
@@ -45,9 +45,9 @@ Fix integers $n \ge 2$ and $1 \le r \le n - 1$.
   \]
   satisfying the universal closed-form sandwich
   \begin{equation}\label{eq:kappa-sandwich}
-    \sqrt{r(n - r + 1)} \le \kappa_{n, r+1} < n \;\;(\forall\, 1 \le r \le n - 1),
-    \quad
-    \kappa_{n, r+1} < 2\sqrt{r(n - r + 1)} \;\;(\forall\, 1 \le r \le \tfrac{n + 1}{2}),
+    \sqrt{r(n - r + 1)} \le \kappa_{n, r+1} < n \;(\forall\, 1 \le r \le n - 1),
+    \;\;
+    \kappa_{n, r+1} < 2\sqrt{r(n - r + 1)} \;(\forall\, 1 \le r \le \tfrac{n + 1}{2}),
   \end{equation}
   with exact small-$r$ values
   \[
@@ -67,7 +67,7 @@ Fix integers $n \ge 2$ and $1 \le r \le n - 1$.
 \end{lemma}
 
 \begin{proof}
-(a) Put $F(z) := (1 - z)^w(1 + z)^{n - w} = \sum_{s=0}^n K_s^{(n)}(w) z^s$. Logarithmic differentiation yields $(1 - z^2) F'(z) = ((n - 2w) - nz) F(z)$. Comparing coefficients of $z^s$ gives the three-term recurrence
+(a) Put $F(z) := (1 - z)^w(1 + z)^{n - w} = \sum_{s=0}^\infty K_s^{(n)}(w) z^s$ as a formal power series in $z$ (with $K_s^{(n)}(w) := [z^s]F(z)$ for all $w \in \R$ and $s \ge 0$). Logarithmic differentiation yields $(1 - z^2) F'(z) = ((n - 2w) - nz) F(z)$. Comparing coefficients of $z^s$ for $0 \le s \le n - 1$ gives the three-term recurrence
 \[
   (s + 1)K_{s+1}^{(n)}(w) + (n - s + 1)K_{s-1}^{(n)}(w) \;=\; (n - 2w)K_s^{(n)}(w)
 \]
@@ -98,7 +98,7 @@ Set $c_{\mathrm{opt}}(n, r) := \lceil \kappa_{n, r + 1} \rceil - 1 \in \{1, \dot
 \begin{equation}\label{eq:Pkraw-def}
   P_{\mathrm{Kraw}}(n, r) \;:=\; \Bigl\{\,\mathbf{x} \in [0, 1]^n \;:\; \mathbf{a}^\top (2\mathbf{x} - \mathbf{1}) \le c_{\mathrm{opt}}(n, r) \quad \forall\,\mathbf{a} \in \operatorname{supp}\bigl(\mathcal{D}_{\mathrm{BCH}}^+(n, r)\bigr)\,\Bigr\},
 \end{equation}
-with $Q_{\mathrm{Kraw}}(n, r) := Q(P_{\mathrm{Kraw}}(n, r))$. Recall the symmetric $2^n$-facet cropped hypercube $Q_{n, \rho} := \{\mathbf{x} \in [0, 1]^n : \sum_{i \in I}(1 - x_i) + \sum_{i \notin I} x_i \ge \rho \;\forall I \subseteq [n]\}$ (so $Q_{n, 1/2}$ is the standard cropped hypercube). Replacing $\mathcal{D}_{\mathrm{BCH}}^+(n, r)$ by $\mathcal{D}_{\mathrm{all}} := \mathrm{Unif}(\{-1, +1\}^n)$ defines $P_{\mathrm{sym}}(n, r)$ for arbitrary integers $n \ge 2$ and $1 \le r \le n - 1$; note that $P_{\mathrm{sym}}(n, r)$ is the cropped hypercube $Q_{n, \rho}$ with $\rho = (n - c_{\mathrm{opt}})/2$. For $0 < \rho < 1$, Cornu\'ejols, Patil, and Wei~\cite[Theorem~2 and Lemma~8]{CPW26} determine the Lasserre rank of $Q_{n, \rho}$ by this same Krawtchouk criterion; below we extend the criterion to every integer $c$ and, as a universal barrier, to every polytope containing $W_0(c)$.
+with $Q_{\mathrm{Kraw}}(n, r) := Q(P_{\mathrm{Kraw}}(n, r))$. Recall the symmetric $2^n$-inequality cropped hypercube $Q_{n, \rho} := \{\mathbf{x} \in [0, 1]^n : \sum_{i \in I}(1 - x_i) + \sum_{i \notin I} x_i \ge \rho \;\forall I \subseteq [n]\}$ (so $Q_{n, 1/2}$ is the standard cropped hypercube). Replacing $\mathcal{D}_{\mathrm{BCH}}^+(n, r)$ by $\mathcal{D}_{\mathrm{all}} := \mathrm{Unif}(\{-1, +1\}^n)$ defines $P_{\mathrm{sym}}(n, r)$ for arbitrary integers $n \ge 2$ and $1 \le r \le n - 1$; note that $P_{\mathrm{sym}}(n, r)$ is the cropped hypercube $Q_{n, \rho}$ with $\rho = (n - c_{\mathrm{opt}})/2$. For $0 < \rho < 1$, Cornu\'ejols, Patil, and Wei~\cite[Theorem~2 and Lemma~8]{CPW26} determine the Lasserre rank of $Q_{n, \rho}$ by this same Krawtchouk criterion; below we extend the criterion to every integer $c$ and, as a universal barrier, to every polytope containing $W_0(c)$.
 
 At $r = 1$, for \emph{every} integer $n \ge 2$, taking $N := 2^{\lceil \log_2 n \rceil} \in [n, 2n - 2]$, $R := \lceil \sqrt{n} \rceil - 1$, and rows $\mathbf{a}_1^\top, \dots, \mathbf{a}_N^\top \in \{-1, +1\}^n$ of the first $n$ columns of the Sylvester Hadamard matrix $H_N$ ($\sum_{k=1}^N \mathbf{a}_k \mathbf{a}_k^\top = N I_n$) yields the explicit $(2N \le 4n - 4)$-non-box-facet \emph{Sylvester--Hadamard polytope}
 \begin{equation}\label{eq:PH-def}
@@ -161,6 +161,6 @@ Applying the pseudo-expectation $\widetilde{\mathbb{E}}_y$ of any $y \in \mathrm
 (c) For $P_H(n)$ ($R = \lceil \sqrt{n} \rceil - 1$, $R^2 \le n - 1 < n$), $W_0(R) \subseteq P_H(n)$ gives all six lower bounds $\ge R + 1 = \lceil \sqrt{n} \rceil$ by Lemma~\ref{lem:kraw-compress}(b). Conversely, using $(R - t)(R + t)^2 + (R + t)(R - t)^2 = 2R(R^2 - t^2)$ with $t = \mathbf{a}_k^\top \boldsymbol{\chi}$ and $\sum_{k=1}^N (\mathbf{a}_k^\top \boldsymbol{\chi})^2 = N\sum_{i=1}^n \chi_i^2 \equiv Nn \pmod{\langle \chi_i^2 - 1\rangle}$, any $y \in \mathrm{Las}_1(P_H(n))$ satisfies $0 \le 2RN(R^2 - n) < 0$, giving $\mathrm{Las}_1(P_H(n)) = \emptyset$ and $\operatorname{Las-rank}(P_H(n)) = 1$ (since $\mathbf{1/2} \in P_H(n)$). Homogenizing with $x_0$ and using $x_0(2x_i - x_0)^2 \equiv x_0$ yields $0 \le 2RN(R^2 - n)x_0 \implies x_0 = 0$, proving $\operatorname{Las-rank}(Q_H(n)) = 1$.
 \end{proof}
 
-Figure~\ref{fig:krawtchouk-barrier} displays the resulting exact phase diagram of the universal $W_0(c)$ Krawtchouk--Lasserre barrier across levels $r = 1, \dots, 6$.
+Figure~\ref{fig:krawtchouk-barrier} displays the large-$n$ phase diagram $\lim_{n \to \infty} \kappa_{n, r+1}/\sqrt{n}$ of the universal $W_0(c)$ Krawtchouk--Lasserre barrier across levels $r = 1, \dots, 6$ (the largest eigenvalue of the limiting $(r + 1) \times (r + 1)$ symmetric tridiagonal matrix with off-diagonal entries $\sqrt{s + 1}$, i.e., the largest root of the probabilists' Hermite polynomial $\mathrm{He}_{r+1}$).
 
 \input{figures/fig2_krawtchouk_barrier}

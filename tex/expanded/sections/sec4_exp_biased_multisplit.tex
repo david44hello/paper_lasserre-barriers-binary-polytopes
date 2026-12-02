@@ -39,7 +39,7 @@ Fix integers $n \ge 2$, $1 \le r \le n - 1$, and $p \in (0, 1)$.
 \end{lemma}
 
 \begin{proof}
-(a) Put $F(z) := (1 - (1 - p)z)^w(1 + pz)^{n - w} = \sum_{s=0}^n K_s^{(n,p)}(w) z^s$. Logarithmic differentiation yields $(1 - (1 - 2p)z - p(1 - p)z^2) F'(z) = ((np - w) - np(1 - p)z) F(z)$. Comparing coefficients of $z^s$ gives
+(a) Put $F(z) := (1 - (1 - p)z)^w(1 + pz)^{n - w} = \sum_{s=0}^\infty K_s^{(n,p)}(w) z^s$ as a formal power series in $z$ (with $K_s^{(n,p)}(w) := [z^s]F(z)$ for all $w \in \R$ and $s \ge 0$). Logarithmic differentiation yields $(1 - (1 - 2p)z - p(1 - p)z^2) F'(z) = ((np - w) - np(1 - p)z) F(z)$. Comparing coefficients of $z^s$ for $0 \le s \le n - 1$ gives
 \[
   (s + 1)K_{s+1}^{(n,p)}(w) - s(1 - 2p)K_s^{(n,p)}(w) + p(1 - p)(n - s + 1)K_{s-1}^{(n,p)}(w) \;=\; (np - w)K_s^{(n,p)}(w)
 \]
@@ -132,7 +132,7 @@ For hyperplane-branching proof systems such as Stabbing Planes ($\mathrm{SP}$)~\
   \[
     \mathrm{Cross}_d\text{-rank}(P) \;\ge\; \left\lfloor \frac{c}{d} \right\rfloor + 1 \;=\; \left\lceil \frac{c + 1}{d} \right\rceil,
   \]
-  and identically on $Q(P)$. For $c = n - 1$, this recovers Dash and Dubey's $\mathrm{Cross}_d\text{-rank}(Q_{n, 1/2}) = \lceil n / d \rceil$~\cite[Theorem~2 and Corollary~3]{DD21}; on $P_H(n)$, it yields $\operatorname{Las-rank} = 1$ versus $\mathrm{Cross}_d\text{-rank} \ge \lceil \lceil\sqrt{n}\rceil / d \rceil$; and on $P_{\mathrm{Kraw}}(n, r)$ ($n = 2^m - 1$, $\le 2(n + 1)^r$ facets), it yields $\operatorname{Las-rank} \le r$ versus $\mathrm{Cross}_d\text{-rank} \ge \lceil \kappa_{n, r+1} / d \rceil = \Omega(\sqrt{rn} / d)$.
+  and identically on $Q(P)$. For $c = n - 1$, this recovers Dash and Dubey's $\mathrm{Cross}_d\text{-rank}(Q_{n, 1/2}) = \lceil n / d \rceil$~\cite[Theorem~2 and Corollary~3]{DD21}; on $P_H(n)$, it yields $\operatorname{Las-rank} = 1$ versus $\mathrm{Cross}_d\text{-rank} \ge \lceil \lceil\sqrt{n}\rceil / d \rceil$; and on $P_{\mathrm{Kraw}}(n, r)$ ($n = 2^m - 1$, $m \ge 3$, $1 \le r \le (n - 1)/2$, $\le 2(n + 1)^r$ facets), it yields $\operatorname{Las-rank} \le r$ versus $\mathrm{Cross}_d\text{-rank} \ge \lceil \kappa_{n, r+1} / d \rceil = \Omega(\sqrt{rn} / d)$.
   \item \emph{Biased clipped Hahn--Banach--Hoeffding convex-cover lower bound:} Let $p \in (0, 1)$, $1 \le c \le n - 1$, and $P \subset [0, 1]^n$ with $P_I = \emptyset$ and $W_p(c) \subseteq P$. For every convex set $C \subseteq \R^n$ with $C \cap P = \emptyset$,
   \[
     \Pr_{\mathbf{v} \sim \mathrm{Bern}(p)^{\otimes n}}[\mathbf{v} \in C] \;\le\; \exp\!\left(-\frac{2\min(p, 1 - p)^2\, c^2}{n}\right).
