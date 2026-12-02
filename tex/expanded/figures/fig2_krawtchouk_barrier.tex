@@ -5,10 +5,13 @@
   \draw[-{Stealth[length=2.2mm]}, thick] (0,0) -- (10.4,0) node[right] {Lasserre level $r$};
   \draw[-{Stealth[length=2.2mm]}, thick] (0,0) -- (0,6.25) node[above] {Fixed-coordinate protection $c / \sqrt{n}$};
 
-  \fill[failredfill, opacity=0.75]
+  \fill[failredfill, opacity=0.85]
     (1.5, 1.10) -- (3.0, 1.905) -- (4.5, 2.567) -- (6.0, 3.143) -- (7.5, 3.656) -- (9.0, 4.125)
     -- (9.0, 5.90) -- (1.5, 5.90) -- cycle;
-  \fill[okgreenfill, opacity=0.75]
+  \path[pattern=north east lines, pattern color=failred!55]
+    (1.5, 1.10) -- (3.0, 1.905) -- (4.5, 2.567) -- (6.0, 3.143) -- (7.5, 3.656) -- (9.0, 4.125)
+    -- (9.0, 5.90) -- (1.5, 5.90) -- cycle;
+  \fill[okgreenfill, opacity=0.88]
     (1.5, 0) -- (9.0, 0) -- (9.0, 4.125) -- (7.5, 3.656) -- (6.0, 3.143) -- (4.5, 2.567) -- (3.0, 1.905) -- (1.5, 1.10) -- cycle;
 
   \draw[accentblue, thick, dashed]
@@ -25,7 +28,7 @@
 
   \foreach \x/\y/\lbl in {1.5/1.10/{$1.00$}, 3.0/1.905/{$1.73$}, 4.5/2.567/{$2.33$}, 6.0/3.143/{$2.86$}, 7.5/3.656/{$3.32$}, 9.0/4.125/{$3.75$}}{
     \fill[black] (\x,\y) circle (2.2pt);
-    \node[font=\tiny, anchor=south east, fill=white, inner sep=1pt, fill opacity=0.88, text opacity=1] at (\x-0.08,\y+0.09) {\lbl};
+    \node[font=\tiny, anchor=south east, fill=white, inner sep=1pt, fill opacity=0.92, text opacity=1] at (\x-0.08,\y+0.09) {\lbl};
   }
 
   \foreach \r in {1,2,3,4,5,6}{
@@ -35,12 +38,12 @@
     \draw (0.08, 1.1*\v) -- (-0.08, 1.1*\v) node[left] {$\v$};
   }
 
-  \node[failred!85!black, font=\scriptsize\bfseries, align=center, fill=failredfill!90, draw=failred!45, rounded corners=2pt, inner sep=3pt] at (4.65, 5.42)
+  \node[failred!90!black, font=\scriptsize\bfseries, align=center, fill=white, draw=failred!75, thick, rounded corners=2pt, inner sep=3.5pt] at (4.65, 5.42)
     {LIMITING OBSTRUCTED REGIME (Thm.~\ref*{thm:kraw-barrier}(a))\\[-1pt]\normalfont\scriptsize $\mathbf{1/2} \in \mathrm{Las}_r(P)$ whenever $c \ge \kappa_{n, r+1}$};
-  \node[okgreen!85!black, font=\scriptsize\bfseries, align=center, fill=okgreenfill!90, draw=okgreen!45, rounded corners=2pt, inner sep=3pt] at (6.10, 0.56)
-    {LIMITING ACHIEVABLE REGIME (Thm.~\ref*{thm:kraw-barrier}(b,c))\\[-1pt]\normalfont\scriptsize $P_H(n)$ ($r=1$, $n \ge 2$) and dual-BCH $P_{\mathrm{Kraw}}(n,r)$ ($n = 2^m{-}1$, $m \ge 3$, $\le 2(n{+}1)^r$)};
+  \node[okgreen!85!black, font=\scriptsize\bfseries, align=center, fill=white, draw=okgreen!75, thick, rounded corners=2pt, inner sep=3.5pt] at (6.05, 0.62)
+    {LIMITING ACHIEVABLE REGIME (Thm.~\ref*{thm:kraw-barrier}(b,c))\\[-1pt]\normalfont\scriptsize Attained by $P_H(n)$ ($r=1$) and dual-BCH $P_{\mathrm{Kraw}}(n,r)$};
 \end{tikzpicture}%
 }
-\caption{Large-$n$ phase diagram of the universal $W_0(c)$ Krawtchouk--Lasserre barrier (Theorem~\ref{thm:kraw-barrier}) in the scaling $c / \sqrt{n}$ for Lasserre levels $r = 1, \dots, 6$. The black curve and marked values ($1.00, 1.73, 2.33, 2.86, 3.32, 3.75$) plot the limiting eigenvalues $\lim_{n\to\infty}\kappa_{n, r+1}/\sqrt{n}$ (the largest eigenvalue of the limiting $(r + 1) \times (r + 1)$ tridiagonal matrix with off-diagonal entries $\sqrt{s + 1}$, i.e., the largest root of the probabilists' Hermite polynomial $\mathrm{He}_{r+1}$, rounded to two decimals; for finite $n$, $\kappa_{n, r+1}/\sqrt{n}$ lies strictly below this limit for $r \ge 2$). The red and green shaded regions show the limiting obstructed and achievable regimes above and below this asymptotic curve, respectively. In finite dimension $n$, no $W_0(c)$-protected $0$--$1$ polytope---regardless of facet count or asymmetry---can be refuted at Lasserre level $r$ whenever $c \ge \kappa_{n, r+1}$ (including equality $c = \kappa_{n, r+1}$). Conversely, at $c = c^*(n, r) = \lceil\kappa_{n, r+1}\rceil - 1$ (and hence for every integer $c \le c^*(n, r)$ by nestedness $W_0(c) \subseteq W_0(c^*(n, r))$), the explicit polynomial-facet dual-BCH polytopes $P_{\mathrm{Kraw}}(n, r)$ (for $n = 2^m - 1$, $m \ge 3$, $1 \le r \le (n - 1)/2$) and $< 4n$-non-box-facet Sylvester--Hadamard polytopes $P_H(n)$ (for every $n \ge 2$ at $r = 1$) achieve $\operatorname{Las-rank} \le r$ while forcing $\mathrm{LS}_+, \mathrm{SA}, \mathrm{LS}, \mathrm{BCC}, \mathrm{Split}, \mathrm{CG} \ge c + 1$.}
+\caption{Large-$n$ phase diagram of the universal $W_0(c)$ Krawtchouk--Lasserre barrier (Theorem~\ref{thm:kraw-barrier}) in the scaling $c / \sqrt{n}$ for levels $r = 1, \dots, 6$. The solid curve plots the limiting Hermite-root values $\lim_{n\to\infty}\kappa_{n, r+1}/\sqrt{n}$ (strictly above finite-$n$ values for $r \ge 2$), separating the limiting obstructed (hatched red) and achievable (green) regimes and bracketed by the $\sqrt{r}$ lower and $2\sqrt{r}$ Gershgorin upper curves. In finite dimension~$n$, no $W_0(c)$-protected $0$--$1$ polytope can be refuted at level~$r$ whenever $c \ge \kappa_{n, r+1}$ (including equality), whereas explicit few-facet polytopes ($P_H(n)$ at $r = 1$, $n \ge 2$; dual-BCH $P_{\mathrm{Kraw}}(n, r)$ for $n = 2^m - 1$, $m \ge 3$) attain the exact ceiling $c^*(n, r) = \lceil\kappa_{n, r+1}\rceil - 1$.}
 \label{fig:krawtchouk-barrier}
 \end{figure}

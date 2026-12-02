@@ -1,11 +1,16 @@
-\section{Discussion and Open Directions}\label{sec:discussion}
+\section{Discussion and Open Problems}\label{sec:discussion}
 
-The theorems in Sections~\ref{sec:krawtchouk} and~\ref{sec:seven-atlas} determine the exact spectral limit for $W_0(c)$-protected $0$--$1$ polytopes and organize the seven classical relaxation hierarchies into a five-tier combinatorial atlas. Beyond these boundaries lie natural directions for further work:
-\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-  \item \emph{Breaking $\Theta(\sqrt{rn})$ for Lasserre versus $\mathrm{LS}_+$ beyond $W_0(c)$:} Theorem~\ref{thm:kraw-barrier}(a) proves that within the class of $W_0(c)$-protected $0$--$1$ polytopes, Lasserre level~$1$ can never surpass $c^*(n, 1) = \lceil\sqrt{n}\rceil - 1$, and the $< 4n$-facet Sylvester--Hadamard polytope $P_H(n)$ attains this exact ceiling. Determining whether a polynomial-facet $0$--$1$ polytope with genuinely correlated (non-$W_0(c)$) protection can achieve $\operatorname{Las-rank} = O(1)$ alongside $\operatorname{LS_+-rank} = \omega(\sqrt{n})$---for instance $\Omega(n^{2/3})$ or $\Omega(n)$---is an inviting next step.
-  \item \emph{Closing the Lasserre constant gaps on $R_k$ and $P_{\mathrm{MP}}$:} Theorem~\ref{thm:seven-cliffs} establishes simultaneous dimension-linear ranks across all seven hierarchies, pinning down $\operatorname{CG-rank}$ and $\operatorname{split-rank}$ exactly while bracketing Lasserre rank in $[\max(1, \lfloor \frac{4}{5}k\rfloor), k]$ on $R_k$ and $[\lfloor \frac{d^2}{4(2d+1)}\rfloor + 1, 2d]$ on $P_{\mathrm{MP}}(M_d, \mathcal{P}_d)$. Pinning down the exact Lasserre rank constants on both combinatorial families is a natural problem for which we know of no resolution.
-\end{itemize}
-Further extensions---covering asymmetric biased-$W_p(c)$ Lasserre barriers, $d$-dimensional cross-split ($\mathrm{Cross}_d$) and convex-cover / Stabbing Planes lower bounds, tight noncommutative quantum Navascu\'es--Pironio--Ac\'in ($\mathrm{NPA}_r$) thresholds on frustrated $d$-level toric codes, planar-grid linear constraint system games, and Heisenberg hyperbooks, and convergence rates on complex Grassmannians, unitary groups, and multi-step exceptional flag manifolds, with linear-degree lower bounds on these and on Stiefel manifolds---are developed in Sections~4--6 of the companion expanded version~\cite{Goel2026Expanded}.
+Sections~\ref{sec:krawtchouk} and~\ref{sec:seven-atlas} determine the exact spectral limit of Lasserre's hierarchy on $W_0(c)$-protected $0$--$1$ polytopes and organize the seven classical hierarchies into a five-tier combinatorial atlas. These bounds point naturally to sharper questions beyond symmetric half-integral protection and on the exact Lasserre constants:
+
+\paragraph{Open Problem 4.1 (Breaking $\Theta(\sqrt{rn})$ beyond $W_0(c)$).}
+Theorem~\ref{thm:kraw-barrier}(a) shows that within the class of $W_0(c)$-protected $0$--$1$ polytopes, Lasserre level~$1$ can never surpass $c^*(n, 1) = \lceil\sqrt{n}\rceil - 1$, and the $< 4n$-facet Sylvester--Hadamard polytope $P_H(n)$ attains this ceiling. Whether a polynomial-facet $0$--$1$ polytope with genuinely correlated (non-$W_0(c)$) protection can achieve $\operatorname{Las-rank} = O(1)$ alongside $\operatorname{LS_+-rank} = \omega(\sqrt{n})$---for instance $\Omega(n^{2/3})$ or $\Omega(n)$---remains open.
+
+\needspace{7\baselineskip}
+\paragraph{Open Problem 4.2 (Exact Lasserre rank constants on $R_k$ and $P_{\mathrm{MP}}$).}
+Theorem~\ref{thm:seven-cliffs} determines $\operatorname{CG-rank}$ and $\operatorname{split-rank}$ exactly on two-way bisubmodular intersection $R_k$ and linear matroid parity $P_{\mathrm{MP}}(M_d, \mathcal{P}_d)$, while bracketing Lasserre rank in $[\max(1, \lfloor \frac{4}{5}k\rfloor), k]$ on $R_k$ and $[\lfloor \frac{d^2}{4(2d+1)}\rfloor + 1, 2d]$ on $P_{\mathrm{MP}}(M_d, \mathcal{P}_d)$. Pinning down the exact Lasserre rank constants on both families remains open.
+
+\medskip\noindent
+Extensions to asymmetric biased-$W_p(c)$ barriers, multi-split and convex-cover/Stabbing Planes bounds, quantum $\mathrm{NPA}_r$ thresholds, and compact-manifold sum-of-squares rates are developed in the companion expanded edition~\cite{Goel2026Expanded}.
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.

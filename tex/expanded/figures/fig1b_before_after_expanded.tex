@@ -5,22 +5,22 @@
   font=\small,
   panel/.style={draw=black!35, rounded corners=5pt, fill=white, inner sep=0pt},
   hdr/.style={font=\small\bfseries, anchor=west},
-  beforebox/.style={draw=opengrey, fill=opengreyfill, rounded corners=3pt, inner sep=6pt, align=left, font=\footnotesize},
-  afterbox/.style={draw=okgreen, fill=okgreenfill, rounded corners=3pt, inner sep=6pt, align=left, font=\footnotesize},
-  failpill/.style={draw=failred, fill=failredfill, rounded corners=2.5pt, inner sep=3.5pt, font=\scriptsize\bfseries, text=failred!85!black},
-  okpill/.style={draw=okgreen, fill=okgreenfill, rounded corners=2.5pt, inner sep=3.5pt, font=\scriptsize\bfseries, text=okgreen!85!black},
+  beforebox/.style={draw=opengrey, fill=opengreyfill, densely dashed, thick, rounded corners=3pt, inner sep=6pt, align=left, font=\footnotesize},
+  afterbox/.style={draw=okgreen, fill=okgreenfill, thick, rounded corners=3pt, inner sep=6pt, align=left, font=\footnotesize},
+  failpill/.style={draw=deepblue, fill=deepbluefill, very thick, rounded corners=2.5pt, inner sep=3.5pt, font=\scriptsize\bfseries, text=deepblue!95!black},
+  okpill/.style={draw=okgreen, fill=okgreenfill, thick, rounded corners=2.5pt, inner sep=3.5pt, font=\scriptsize\bfseries, text=okgreen!85!black},
   arr/.style={-{Stealth[length=2.8mm]}, very thick, accentblue}
 ]
 
 \draw[panel] (0.0, 0.0) rectangle (10.6, 11.45);
 \node[hdr] at (0.38, 10.98) {(a) Quantum $\mathrm{NPA}_r$ Thresholds (Sec.~\ref{sec:exp-npa})};
 
-\node[anchor=west, font=\footnotesize\bfseries, text=black!75] at (0.38, 10.30) {BEFORE (Prior work~\cite{NPA08,PNA10,KLM26,ABRB26,KN26,PRSS23,FKMPRSZ25}):};
-\node[beforebox, text width=9.35cm, anchor=north] at (5.30, 10.04) {\raggedright
-  Pauli Krawtchouk rates~\cite{KLM26,ABRB26}, constant-gap $\Omega(n)$ $k$-local Pauli $\mathrm{ncSoS}$ gaps~\cite{KN26}, and exact planar LCS criteria~\cite{Ark12,CM14,CLS17,PRSS23} known; two-sided $\Theta(\sqrt{m})$ $d$-level toric / non-tracial planar-LCS and $2$-local-edge hyperbook thresholds not known to us.
+\node[anchor=west, font=\footnotesize\bfseries, text=black!75] at (0.38, 10.30) {BEFORE:};
+\node[beforebox, text width=9.35cm, anchor=north] (beforeA) at (5.30, 10.04) {\raggedright
+  Pauli Krawtchouk rates~\cite{KLM26,ABRB26}, $\Omega(n)$ $k$-local Pauli $\mathrm{ncSoS}$ gaps~\cite{KN26}, and planar LCS criteria~\cite{Ark12,CM14,PRSS23} known; tight $\Theta(\sqrt{m})$ toric / non-tracial LCS and $2$-local hyperbook \mbox{thresholds} open.
 };
 
-\draw[arr] (5.30, 7.66) -- (5.30, 7.14);
+\draw[arr] ($(beforeA.south)+(0,-0.24)$) -- (5.30, 7.18);
 
 \node[anchor=west, font=\footnotesize\bfseries, text=okgreen!80!black] at (0.38, 6.84) {AFTER (Theorems~\ref{thm:toric-npa}--\ref{thm:hyperbook-npa}):};
 \node[okpill] at (2.82, 6.14) {Toric $d \ge 2$: $\Theta(\sqrt{m})$ ($4\times$)};
@@ -29,37 +29,37 @@
 
 \node[afterbox, text width=9.35cm, anchor=north] at (5.30, 4.86) {\raggedright
   \begin{itemize}[leftmargin=1.3em,itemsep=3pt,topsep=2pt]
-    \item \textbf{Toric codes ($d \ge 2$):} $\mathrm{NPA}_r = 0$ ($2 \le r \le \lfloor(L{-}1)/2\rfloor$) vs.\ $> 0$ ($r = 2L{+}2$), plus $\Omega_d(m)$ product-state gap;
-    \item \textbf{Planar LCS games:} non-tracial $\mathrm{NPA}_r = 0$ vs.\ quantitative Arkhipov soundness at $r = L{+}1$;
-    \item \textbf{Heisenberg hyperbooks:} $2$-local edge gadgets, $3k$-square $\mathrm{NPA}_1$ edge certificate, $\Omega(\alpha M)$ product gap, and $\Theta(M)$ threshold.
+    \item \textbf{Toric codes ($d \ge 2$):} tight $\Theta(\sqrt{m})$ $\mathrm{NPA}_r$ threshold ($4\times$) + $\Omega_d(m)$ product-state gap;
+    \item \textbf{Planar LCS games:} non-tracial $\Theta(\sqrt{m})$ threshold ($2\times$) + quantitative Arkhipov soundness;
+    \item \textbf{Heisenberg hyperbooks:} $2$-local edge gadgets, $3k$-square $\mathrm{NPA}_1$ edge certificate, and $\Theta(M)$ linear threshold.
   \end{itemize}
 };
 
 \draw[panel] (11.1, 0.0) rectangle (21.7, 11.45);
 \node[hdr] at (11.48, 10.98) {(b) Compact-Manifold $\mathrm{SoS}$ Rates \& Barriers (Sec.~\ref{sec:exp-manifolds})};
 
-\node[anchor=west, font=\footnotesize\bfseries, text=black!75] at (11.48, 10.30) {BEFORE (Prior work~\cite{dKL19,FF21,SL22c,Rao24,Mag26,Zha98,BF98,CKMR07,KM09}):};
-\node[beforebox, text width=9.35cm, anchor=north] at (16.40, 10.04) {\raggedright
-  Lasserre rates on spheres~\cite{dKL19,FF21}, convex bodies~\cite{SL22c}, sphere/ball/simplex/cube products~\cite{Mag26}, K\"ahler quantization~\cite{Rao24}; kernel identities~\cite{Zha98,BF98,CKMR07,KM09} known. Explicit $\mathrm{SoS}$ rates from these kernels, exceptional-flag rational laws, and $\Omega(m)$ barriers on the three families below not known to us.
+\node[anchor=west, font=\footnotesize\bfseries, text=black!75] at (11.48, 10.30) {BEFORE:};
+\node[beforebox, text width=9.35cm, anchor=north] (beforeB) at (16.40, 10.04) {\raggedright
+  Lasserre rates on spheres, convex sets, and products \mbox{\cite{dKL19,FF21,SL22c,Mag26}}; Berezin, circular-Jacobi, and coherent-state laws known \mbox{\cite{Zha98,BF98,CKMR07,KM09}}. Explicit $\mathrm{SoS}$ rates, exceptional-flag laws, and $\Omega(m)$ barriers open.
 };
 
-\draw[arr] (16.40, 7.16) -- (16.40, 6.72);
+\draw[arr] ($(beforeB.south)+(0,-0.24)$) -- (16.40, 7.18);
 
-\node[anchor=west, font=\footnotesize\bfseries, text=okgreen!80!black] at (11.48, 6.46) {AFTER (Theorems~\ref{thm:grassmann-sos}--\ref{thm:exceptional-flags}):};
-\node[okpill, inner sep=2.5pt, anchor=west] at (11.52, 5.84) {Gr$_{\C}(k,d)^m$: $O(1/r)$ SoS rates};
-\node[okpill, inner sep=2.5pt, anchor=east] at (21.28, 5.84) {U$(d)^m$: $O(1/\sqrt{r}), O(1/r)$ SoS rates};
-\node[failpill] at (16.40, 5.22) {All 3 families: $\Omega(\eta m)$ degree lower bounds (via Lemma~\ref{lem:boolean-tseitin-sos})};
+\node[anchor=west, font=\footnotesize\bfseries, text=okgreen!80!black] at (11.48, 6.84) {AFTER (Theorems~\ref{thm:grassmann-sos}--\ref{thm:exceptional-flags}):};
+\node[okpill, inner sep=2.5pt, anchor=west] at (11.52, 6.14) {$\mathrm{Gr}_{\C}(k,d)^m$: $O(1/r)$ SoS rates};
+\node[okpill, inner sep=2.5pt, anchor=east] at (21.28, 6.14) {$\mathrm{U}(d)^m$: $O(1/\sqrt{r}), O(1/r)$ rates};
+\node[failpill] at (16.40, 5.40) {All 3 families + Stiefel: $\Omega(\eta m)$ degree barriers (Lemma~\ref{lem:boolean-tseitin-sos})};
 
-\node[afterbox, text width=9.35cm, anchor=north] at (16.40, 4.70) {\raggedright
+\node[afterbox, text width=9.35cm, anchor=north] at (16.40, 4.86) {\raggedright
   \begin{itemize}[leftmargin=1.3em,itemsep=3pt,topsep=2pt]
     \item \textbf{Grassmannians $\mathrm{Gr}_{\C}(k,d)^m$:} Pl\"ucker--Berezin $O(1/r)$ upper \& bilinear $\mathrm{SoS}$ rates + $\Omega(\eta m)$ barrier;
-    \item \textbf{Unitary $\mathrm{U}(d)^m$ \& Stiefel $V_k(\C^d)^m$:} circular-Jacobi $O(1/\sqrt{r})$/$O(1/r)$ $\mathrm{SoS}$ rates on $\mathrm{U}(d)^m$ (elem.\ $\mathfrak{u}(d)$ IBP) + $\Omega(\eta m)$ barrier on both;
-    \item \textbf{Exceptional flags ($F_4/P_{2,3,4}, E_6/P_{1,2,6}, E_7/P_{2,6}$):} closed rational Perelomov--Weyl laws $\delta_X(r) \sim \dim_{\C}(X)/r$ + $\Omega(\eta m)$ barrier.
+    \item \textbf{Unitary $\mathrm{U}(d)^m$ \& Stiefel $V_k(\C^d)^m$:} circular-Jacobi $O(1/\sqrt{r})$/$O(1/r)$ rates on $\mathrm{U}(d)^m$ + $\Omega(\eta m)$ barrier on both;
+    \item \textbf{Exceptional flags ($F_4/P_{2,3,4}, E_6/P_{1,2,6}, E_7/P_{2,6}$):} closed Perelomov--Weyl laws $\delta_X(r) \sim \dim_{\C}(X)/r$ + $\Omega(\eta m)$ barrier.
   \end{itemize}
 };
 
 \end{tikzpicture}%
 }
-\caption{\textbf{Before-and-after overview: noncommutative quantum $\mathrm{NPA}_r$ thresholds and compact homogeneous-manifold $\mathrm{SoS}$ extensions (Sections~\ref{sec:exp-npa} and~\ref{sec:exp-manifolds}).} Both sections are unified via the self-contained Boolean expander Tseitin $\mathrm{SoS}$ barrier (Lemma~\ref{lem:boolean-tseitin-sos}).}
+\caption{\textbf{Before-and-after overview: noncommutative quantum $\mathrm{NPA}_r$ thresholds and compact homogeneous-manifold $\mathrm{SoS}$ extensions (Sections~\ref{sec:exp-npa} and~\ref{sec:exp-manifolds}).} Both extensions are unified via the Boolean expander Tseitin $\mathrm{SoS}$ barrier (Lemma~\ref{lem:boolean-tseitin-sos}).}
 \label{fig:before-after-ext}
 \end{figure}

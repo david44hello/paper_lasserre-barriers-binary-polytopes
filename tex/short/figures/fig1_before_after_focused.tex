@@ -5,19 +5,19 @@
   font=\small,
   panel/.style={draw=black!35, rounded corners=5pt, fill=white, inner sep=0pt},
   hdr/.style={font=\small\bfseries, anchor=west},
-  beforebox/.style={draw=opengrey, fill=opengreyfill, rounded corners=3pt, inner sep=6pt, align=left, font=\footnotesize},
-  afterbox/.style={draw=okgreen, fill=okgreenfill, rounded corners=3pt, inner sep=6pt, align=left, font=\footnotesize},
+  beforebox/.style={draw=opengrey, fill=opengreyfill, densely dashed, thick, rounded corners=3pt, inner sep=6pt, align=left, font=\footnotesize},
+  afterbox/.style={draw=okgreen, fill=okgreenfill, thick, rounded corners=3pt, inner sep=6pt, align=left, font=\footnotesize},
   arr/.style={-{Stealth[length=2.8mm]}, very thick, accentblue}
 ]
 
 \draw[panel] (0.0, 0.0) rectangle (10.6, 10.25);
 \node[hdr] at (0.38, 9.78) {(a) Universal $W_0(c)$ Lasserre Barrier (Sec.~\ref{sec:krawtchouk})};
 
-\node[anchor=west, font=\footnotesize\bfseries, text=black!75] at (0.38, 9.10) {BEFORE (Prior benchmarks~\cite{CD01,Lau03,Kur19,CPW26}):};
+\node[anchor=west, font=\footnotesize\bfseries, text=black!75] at (0.38, 9.10) {BEFORE:};
 \draw[fill=okgreenfill, draw=okgreen, thick] (0.42, 7.98) rectangle (3.55, 8.80);
 \node[font=\footnotesize\bfseries, align=center, text=okgreen!85!black] at (1.985, 8.39) {gap $\le 2\times$\\(cropped cube)};
 \draw[fill=opengreyfill, draw=opengrey, thick, densely dashed] (3.55, 7.98) rectangle (10.18, 8.80);
-\node[font=\footnotesize, align=center, text=black!80] at (6.865, 8.39) {Universal $W_0(c)$ ceiling \& few-facet\\optima not known to us};
+\node[font=\footnotesize\bfseries, align=center, text=black!80] at (6.865, 8.39) {Universal $W_0(c)$ ceiling \& few-facet\\optima open~\cite{CD01,Lau03,Kur19,CPW26}};
 
 \draw[arr] (5.30, 7.80) -- (5.30, 7.26);
 
@@ -25,18 +25,19 @@
 \draw[fill=okgreenfill, draw=okgreen, thick] (0.42, 5.82) rectangle (5.92, 6.64);
 \node[font=\footnotesize\bfseries, align=center, text=okgreen!85!black] at (3.17, 6.23) {$c \le c^*(n, r) = \lceil\kappa_{n,r+1}\rceil - 1$\\attained constructively};
 \draw[fill=failredfill, draw=failred, thick] (5.92, 5.82) rectangle (10.18, 6.64);
-\node[font=\footnotesize\bfseries, align=center, text=failred!85!black] at (8.05, 6.23) {$c \ge \kappa_{n,r+1}$:\\IMPOSSIBLE};
+\path[pattern=north east lines, pattern color=failred!55] (5.92, 5.82) rectangle (10.18, 6.64);
+\node[font=\footnotesize\bfseries, align=center, text=failred!90!black, fill=failredfill!92, inner sep=1.5pt, rounded corners=1.5pt] at (8.05, 6.23) {$c \ge \kappa_{n,r+1}$:\\IMPOSSIBLE};
 \draw[very thick, black] (5.92, 5.66) -- (5.92, 6.80);
 \node[font=\footnotesize\bfseries, anchor=north] at (5.92, 5.60) {exact integer threshold (zero gap)};
 
 \node[afterbox, text width=9.35cm, anchor=north] at (5.30, 4.92) {\raggedright
-  \textbf{Universal integer ceiling (every $P \supseteq W_0(c)$):}\\[2pt]
-  $c^*(n, r) = \lceil n - 2 w_{\min}(K_{r+1}^{(n)})\rceil - 1$ (extending~\cite{CPW26}).\\[5pt]
+  \textbf{Universal Krawtchouk threshold (every $P \supseteq W_0(c)$):}\\[2pt]
+  $\kappa_{n, r+1} = n - 2 w_{\min}(K_{r+1}^{(n)})$ (extending~\cite{CPW26} to all $P$).\\[5pt]
   \textbf{Explicit few-facet attainment:}
   \begin{itemize}[leftmargin=1.3em,itemsep=4pt,topsep=3pt]
     \item $P_H(n)$ ($< 4n$ facets, every $n \ge 2$):\\
           $\mathrm{Las} = \mathbf{1}$ vs.\ $\mathrm{LS}_+, \dots, \mathrm{CG} \ge \lceil\sqrt{n}\rceil$;
-    \item $P_{\mathrm{Kraw}}(n,r)$ ($\le 2(n{+}1)^r$ facets, $n = 2^m{-}1$, $m \ge 3$):\\
+    \item $P_{\mathrm{Kraw}}(n,r)$ ($\le 2(n{+}1)^r$ facets, $n = 2^m{-}1$, $m \ge 3$, $1 \le r \le \tfrac{n-1}{2}$):\\
           $\mathrm{Las} \le r$ vs.\ $\mathrm{LS}_+, \dots, \mathrm{CG} \ge \lceil\kappa_{n,r+1}\rceil$.
   \end{itemize}
 };
@@ -45,21 +46,21 @@
 \node[hdr] at (11.48, 9.78) {(b) Five-Tier Combinatorial Atlas (Sec.~\ref{sec:seven-atlas})};
 
 \node[anchor=west, font=\footnotesize\bfseries, text=black!75] at (11.48, 9.10) {BEFORE:};
-\node[beforebox, text width=9.35cm, anchor=north] at (16.40, 8.84) {\raggedright
-  Linear rank in all~$7$ known for $Q_{n,1/2}$~\cite{CL02,Lau03,CPW26} and Tseitin~\cite{Gri01,BGHMP06,Sch08,DD21}; isolated clique/matching~\cite{LS91,Edm65,ST99,MS09,AT11}. Combinatorial bisubmodular/matroid-parity linear rank \& $3$-regime polytopes not known to us.
+\node[beforebox, text width=9.35cm, anchor=north] (beforeB) at (16.40, 8.84) {\raggedright
+  Linear rank in all~$7$ known for $Q_{n,1/2}$~\cite{CL02,Lau03,CPW26} and Tseitin~\cite{Gri01,BGHMP06,Sch08,DD21}; clique/matching gaps~\cite{LS91,Edm65,ST99,MS09,AT11}. Bisubmodular/matroid-parity \& \mbox{$3$-regime} gaps open.
 };
 
-\draw[arr] (16.40, 6.72) -- (16.40, 6.20);
+\draw[arr] ($(beforeB.south)+(0,-0.24)$) -- (16.40, 6.26);
 
 \node[anchor=west, font=\footnotesize\bfseries, text=okgreen!80!black] at (11.48, 5.90) {AFTER (Theorems~\ref{thm:seven-cliffs} and~\ref{thm:multi-tier}):};
-\draw[fill=okgreenfill!80, draw=okgreen, thick, rounded corners=2.5pt] (11.48, 4.34) rectangle (14.24, 5.62);
-\node[font=\scriptsize\bfseries, align=center, text=okgreen!85!black] at (12.86, 4.98) {Constant $O(1)$\\[2pt]$\mathrm{Las}(\mathcal{K}_n) = 1$\\$\mathrm{LS}_+(P_{n,q}) = q{-}1$};
+\draw[fill=okgreenfill, draw=okgreen, thick, rounded corners=2.5pt] (11.48, 4.34) rectangle (14.08, 5.62);
+\node[font=\scriptsize\bfseries, align=center, text=okgreen!85!black] at (12.78, 4.98) {Constant $O(1)$\\[2pt]$\mathrm{Las}(\mathcal{K}_n) = 1$\\$\mathrm{LS}_+(P_{n,q}) = q{-}1$};
 
-\draw[fill=accenttealfill, draw=accentteal, thick, rounded corners=2.5pt] (14.40, 4.34) rectangle (18.42, 5.62);
-\node[font=\scriptsize\bfseries, align=center, text=accentteal!90!black] at (16.41, 4.98) {Mid-Tier\\[2pt]$\mathrm{Split}(P_{n,q}) = \Theta_q(\log n)$\\$\mathrm{LS}_+(\mathcal{K}_n) \in [\lceil n^{1/4}\rceil,\lceil\sqrt{n}\rceil{+}1]$};
+\draw[fill=accentbluefill, draw=accentblue, thick, densely dashed, rounded corners=2.5pt] (14.24, 4.34) rectangle (18.56, 5.62);
+\node[font=\scriptsize\bfseries, align=center, text=accentblue!90!black] at (16.40, 4.98) {Mid-Tier\\[2pt]$\mathrm{Split}(P_{n,q}) = \Theta_q(\log n)$\\$\mathrm{LS}_+(\mathcal{K}_n) \in [\lceil n^{1/4}\rceil,\lceil\sqrt{n}\rceil{+}1]$};
 
-\draw[fill=failredfill, draw=failred, thick, rounded corners=2.5pt] (18.58, 4.34) rectangle (21.32, 5.62);
-\node[font=\scriptsize\bfseries, align=center, text=failred!85!black] at (19.95, 4.98) {Linear $\Omega(n)$\\[2pt]$\mathrm{SA}(P_{n,q}) \ge n{-}q$\\All 7 on $R_k, P_{\mathrm{MP}}$};
+\draw[fill=deepbluefill, draw=deepblue, very thick, rounded corners=2.5pt] (18.72, 4.34) rectangle (21.32, 5.62);
+\node[font=\scriptsize\bfseries, align=center, text=deepblue!95!black] at (20.02, 4.98) {Linear $\Omega(n)$\\[2pt]$\mathrm{SA}(P_{n,q}) \ge n{-}q$\\All 7 on $R_k, P_{\mathrm{MP}}$};
 
 \node[afterbox, text width=9.35cm, anchor=north] at (16.40, 4.08) {\raggedright
   \textbf{Five explicit combinatorial families ($5$ rank tiers):}
@@ -73,6 +74,6 @@
 
 \end{tikzpicture}%
 }
-\caption{\textbf{Before-and-after overview of our two main groups of results.} Each panel contrasts the prior state (grey) against our new theorems (green: attained constructively; red: proved impossible or linear lower bound; teal: intermediate logarithmic/sublinear tiers; facet counts exclude box constraints $0 \le x_i \le 1$). Panel~(a): exact universal $W_0(c)$ Krawtchouk--Lasserre barrier $c^*(n, r) = \lceil\kappa_{n, r+1}\rceil - 1$, $< 4n$-facet Sylvester--Hadamard optima for every $n \ge 2$, and polynomial-facet dual-BCH optima for $n = 2^m - 1$ ($m \ge 3$; Section~\ref{sec:krawtchouk}). Panel~(b): simultaneous linear rank across all seven classical hierarchies on bisubmodular intersection ($R_k$) and linear matroid parity ($P_{\mathrm{MP}}$), plus a five-tier separation atlas across $P_{n, q}$, $Q^{\mathrm{card}}_{n, 1}$, and $\mathcal{K}_n$ (Section~\ref{sec:seven-atlas}).}
+\caption{\textbf{Before-and-after overview of our main results.} Panel~(a) contrasts prior benchmarks (grey, dashed) against the exact universal $W_0(c)$ Krawtchouk--Lasserre barrier: constructively attained up to $c^*(n, r)$ (green) and proved impossible at or above $\kappa_{n, r+1}$ (hatched red; Theorem~\ref{thm:kraw-barrier}). Panel~(b) maps our combinatorial separation atlas across constant (green), logarithmic/sublinear (dashed blue), and linear (deep blue) rank tiers (Theorems~\ref{thm:seven-cliffs}--\ref{thm:multi-tier}). Facet counts exclude box constraints $0 \le x_i \le 1$.}
 \label{fig:before-after}
 \end{figure}

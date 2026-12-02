@@ -21,22 +21,25 @@
 \usepackage{array}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,patterns}
 \usepackage{hyperref}
 
 \definecolor{linkblue}{RGB}{0,70,170}
-\definecolor{okgreen}{RGB}{27,120,55}
-\definecolor{okgreenfill}{RGB}{217,240,211}
-\definecolor{failred}{RGB}{190,30,45}
-\definecolor{failredfill}{RGB}{252,216,216}
-\definecolor{opengrey}{RGB}{120,120,125}
-\definecolor{opengreyfill}{RGB}{232,232,235}
-\definecolor{accentblue}{RGB}{30,90,160}
-\definecolor{accentbluefill}{RGB}{220,235,250}
-\definecolor{accentteal}{RGB}{15,118,110}
-\definecolor{accenttealfill}{RGB}{204,238,234}
-\definecolor{accentpurple}{RGB}{110,55,155}
-\definecolor{accentpurplefill}{RGB}{236,225,250}
+\definecolor{okgreen}{RGB}{24,115,52}
+\definecolor{okgreenfill}{RGB}{230,246,227}
+\definecolor{failred}{RGB}{175,28,42}
+\definecolor{failredfill}{RGB}{236,184,188}
+\definecolor{opengrey}{RGB}{115,115,120}
+\definecolor{opengreyfill}{RGB}{238,238,240}
+\definecolor{accentblue}{RGB}{26,84,154}
+\definecolor{accentbluefill}{RGB}{210,228,248}
+\definecolor{logbluefill}{RGB}{178,206,242}
+\definecolor{accentteal}{RGB}{14,110,102}
+\definecolor{accenttealfill}{RGB}{186,228,224}
+\definecolor{accentpurple}{RGB}{102,48,148}
+\definecolor{accentpurplefill}{RGB}{218,204,238}
+\definecolor{deepblue}{RGB}{20,58,118}
+\definecolor{deepbluefill}{RGB}{172,200,234}
 
 \hypersetup{
   colorlinks=true,
@@ -73,7 +76,7 @@
 
 \title{\Large\bfseries Expanded Version of ``Exact Lasserre Barriers and\\ Seven-Hierarchy Separations for Binary Polytopes''}
 \author{Dave Goel}
-\date{\small First version: December 1, 2026. This version (2.00): December 2, 2026.}
+\date{\small First version: December 1, 2026. This version (2.11): December 2, 2026.}
 
 \begin{document}
 \maketitle
@@ -84,11 +87,11 @@
 \medskip
 
 \begin{abstract}
-Relaxation hierarchies tighten a continuous relaxation of an optimization problem level by level; for a $0$--$1$ polytope, the rank is the number of levels needed to reach the convex hull of its integer points. This expanded edition contains in full the core binary-polytope results and proofs of the companion focused article~\cite{Goel2026Focused} (Sections~\ref{sec:krawtchouk} and~\ref{sec:seven-atlas}) and develops three further self-contained technical sections: asymmetric biased-layer barriers, multi-split cuts ($\mathrm{Cross}_d$), and convex-cover / Stabbing Planes bounds (Section~\ref{sec:exp-biased-multisplit}); noncommutative quantum optimization thresholds ($\mathrm{NPA}_r$; Section~\ref{sec:exp-npa}); and compact homogeneous-manifold Sum-of-Squares ($\mathrm{SoS}$) rates and linear-degree lower bounds (Section~\ref{sec:exp-manifolds}).
+This expanded edition includes in full the core binary-polytope results and proofs of the companion focused article~\cite{Goel2026Focused} and develops three self-contained extensions to asymmetric cutting-plane and branching systems, noncommutative quantum hierarchies, and compact homogeneous manifolds.
 
-Sections~\ref{sec:krawtchouk} and~\ref{sec:seven-atlas} determine the exact universal integer ceiling $c^*(n, r) = \lceil n - 2 w_{\min}(K_{r+1}^{(n)})\rceil - 1$ for level-$r$ Lasserre refutability across every $W_0(c)$-protected $0$--$1$ polytope (extending Cornu\'ejols, Patil, and Wei's cropped-hypercube criterion), attain it with explicit polytopes with few facets (Sylvester--Hadamard with $< 4n$ non-box facets for every $n \ge 2$ at $r = 1$, giving $\operatorname{Las-rank} = 1$ vs.\ $\operatorname{LS_+-rank} \ge \lceil\sqrt{n}\rceil$; dual-BCH with $\le 2(n + 1)^r$ non-box facets for $n = 2^m - 1$ ($m \ge 3$) and $1 \le r \le (n - 1)/2$), and construct a combinatorial atlas exhibiting simultaneous linear rank across all seven hierarchies on bisubmodular intersection and linear matroid parity alongside families separating five groups among the seven hierarchies.
+On the binary-polytope side, we determine the exact universal integer ceiling governing when level~$r$ of Lasserre's sum-of-squares hierarchy can certify integer infeasibility on a $0$--$1$ polytope containing a symmetric half-integral protection layer, and attain this ceiling constructively on explicit few-facet Sylvester--Hadamard and dual-BCH polytopes. We also build a unified seven-hierarchy atlas exhibiting simultaneous dimension-linear rank on two classical combinatorial relaxations alongside strict five-tier separations across constant, logarithmic, sublinear, and linear regimes.
 
-Section~\ref{sec:exp-biased-multisplit} proves universal biased $W_p(c)$ Lasserre barriers and strictly asymmetric separations ($\mathbf{1/2} \notin P_{\mathrm{bias}}$), extends Dash and Dubey's $\mathrm{Cross}_d$ parity argument to every $W_0(c)$-protected polytope, and establishes a universal biased exponential lower bound for convex-cover (hence Stabbing Planes) refutations---complementing bounds of Dadush and Tiwari and of Dey, Dubey, and Molinaro---with, for $p = \tfrac{1}{2}$, $c = o(n)$, and $c^2 / (n \log n) \to \infty$, an upper bound with the same leading constant for convex covers of $\operatorname{conv}(W_0(c))$. Sections~\ref{sec:exp-npa} and~\ref{sec:exp-manifolds}, unified via a self-contained Boolean expander Tseitin $\mathrm{SoS}$ barrier (Lemma~\ref{lem:boolean-tseitin-sos}), establish two-sided $\Theta(\sqrt{m})$ $\mathrm{NPA}_r$ thresholds on frustrated $d$-level toric codes and non-tracial planar-grid linear constraint system (LCS) games, two-sided $\Theta(M)$ thresholds on $2$-local-edge Heisenberg hyperbooks, and explicit non-asymptotic $\mathrm{SoS}$ convergence rates (from Pl\"ucker--Berezin, circular-Jacobi, and Perelomov--Weyl smoothing kernels) on complex Grassmannians $\mathrm{Gr}_{\C}(k, d)^m$, unitary groups $\mathrm{U}(d)^m$, and multi-step exceptional flag manifolds $F_4/P_{2, 3, 4}$, $E_6/P_{1, 2, 6}$, and $E_7/P_{2, 6}$, alongside linear-degree $\Omega(\eta m)$ lower-hierarchy $\mathrm{SoS}$ barriers on all of these and on complex Stiefel manifolds $V_k(\C^d)^m$. The core results on exact Lasserre barriers and seven-hierarchy separations are verified in Lean.\footnote{Lemma~2.1 and Theorems~2.2, 3.1, and~3.2 are proved in Lean~4 from Lean's three standard axioms alone, and checked with lake comparator using nanoda~0.4.32: \url{https://github.com/david44hello/paper_lasserre-barriers-binary-polytopes/tree/v2.00/lean}}
+Beyond the symmetric binary setting, we establish biased-layer Lasserre barriers with strictly asymmetric separations, universal multi-split and exponential convex-cover (Stabbing Planes) lower bounds, and tight two-sided quantum $\mathrm{NPA}_r$ thresholds on frustrated toric codes, planar linear constraint system games, and $2$-local Heisenberg hyperbooks. Finally, we derive explicit non-asymptotic sum-of-squares convergence rates alongside linear-degree lower bounds on complex Grassmannians, unitary and Stiefel manifolds, and multi-step exceptional flag manifolds. The core results on exact Lasserre barriers and seven-hierarchy separations are verified in Lean.\footnote{Lemma~2.1 and Theorems~2.2, 3.1, and~3.2 are proved in Lean~4 from Lean's three standard axioms alone, and checked with lake comparator using nanoda~0.4.32: \url{https://github.com/david44hello/paper_lasserre-barriers-binary-polytopes/tree/v2.00/lean}}
 \end{abstract}
 
 \input{figures/fig1_before_after_expanded}

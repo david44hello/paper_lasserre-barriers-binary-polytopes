@@ -18,22 +18,25 @@
 \usepackage{array}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,patterns}
 \usepackage{hyperref}
 
 \definecolor{linkblue}{RGB}{0,70,170}
-\definecolor{okgreen}{RGB}{27,120,55}
-\definecolor{okgreenfill}{RGB}{217,240,211}
-\definecolor{failred}{RGB}{190,30,45}
-\definecolor{failredfill}{RGB}{252,216,216}
-\definecolor{opengrey}{RGB}{120,120,125}
-\definecolor{opengreyfill}{RGB}{232,232,235}
-\definecolor{accentblue}{RGB}{30,90,160}
-\definecolor{accentbluefill}{RGB}{220,235,250}
-\definecolor{accentteal}{RGB}{15,118,110}
-\definecolor{accenttealfill}{RGB}{204,238,234}
-\definecolor{accentpurple}{RGB}{110,55,155}
-\definecolor{accentpurplefill}{RGB}{236,225,250}
+\definecolor{okgreen}{RGB}{24,115,52}
+\definecolor{okgreenfill}{RGB}{230,246,227}
+\definecolor{failred}{RGB}{175,28,42}
+\definecolor{failredfill}{RGB}{236,184,188}
+\definecolor{opengrey}{RGB}{115,115,120}
+\definecolor{opengreyfill}{RGB}{238,238,240}
+\definecolor{accentblue}{RGB}{26,84,154}
+\definecolor{accentbluefill}{RGB}{210,228,248}
+\definecolor{logbluefill}{RGB}{178,206,242}
+\definecolor{accentteal}{RGB}{14,110,102}
+\definecolor{accenttealfill}{RGB}{186,228,224}
+\definecolor{accentpurple}{RGB}{102,48,148}
+\definecolor{accentpurplefill}{RGB}{218,204,238}
+\definecolor{deepblue}{RGB}{20,58,118}
+\definecolor{deepbluefill}{RGB}{172,200,234}
 
 \hypersetup{
   colorlinks=true,
@@ -68,17 +71,15 @@
 
 \title{\Large\bfseries Exact Lasserre Barriers and Seven-Hierarchy\\ Separations for Binary Polytopes}
 \author{Dave Goel}
-\date{\small First version: December 1, 2026. This version (2.00): December 2, 2026.}
+\date{\small First version: December 1, 2026. This version (2.11): December 2, 2026.}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Relaxation hierarchies tighten a linear relaxation of a $0$--$1$ integer problem level by level; the rank of a polytope is the number of levels needed to reach the convex hull of its integer points. We study seven classical hierarchies---Chv\'atal--Gomory ($\mathrm{CG}$), split cuts ($\mathrm{SC}$), Balas--Ceria--Cornu\'ejols ($\mathrm{BCC}$), Lov\'asz--Schrijver ($\mathrm{LS}$ and $\mathrm{LS}_+$), Sherali--Adams ($\mathrm{SA}$), and Lasserre's sum-of-squares hierarchy ($\mathrm{Las}$).\footnote{Expanded version, with biased-layer, multi-split, convex-cover/Stabbing Planes, quantum $\mathrm{NPA}_r$, and compact-manifold extensions~\cite{Goel2026Expanded}: \url{https://hexagonmath.org/2612.00145}}
+How much stronger is Lasserre's sum-of-squares hierarchy than classical cutting-plane and lift-and-project hierarchies on $0$--$1$ polytopes? We answer this question in two complementary ways across seven classical hierarchies: Chv\'atal--Gomory, split cuts, Balas--Ceria--Cornu\'ejols, Lov\'asz--Schrijver (linear and semidefinite), Sherali--Adams, and Lasserre.\footnote{Expanded version, with biased-layer, multi-split, convex-cover/Stabbing Planes, quantum $\mathrm{NPA}_r$, and compact-manifold extensions~\cite{Goel2026Expanded}: \url{https://hexagonmath.org/2612.00145}}
 
-First, consider polytopes in $[0, 1]^n$ that contain every point with at most $c$ coordinates equal to $0$ or $1$ and all remaining coordinates equal to $\tfrac{1}{2}$ (the layer $W_0(c)$). We determine the largest integer $c^*(n, r)$ at which level~$r$ of Lasserre's hierarchy can still prove that such a polytope has no integer point. This exact integer ceiling is governed by the smallest root of the binary Krawtchouk polynomial $K_{r+1}^{(n)}$---the same criterion that Cornu\'ejols, Patil, and Wei proved for the symmetric cropped hypercube; we show that it bounds every polytope containing $W_0(c)$ across all integers~$c$. We attain it with explicit polytopes with few facets: at level $r = 1$ in every dimension $n \ge 2$ (Sylvester--Hadamard polytopes, fewer than $4n$ non-box facets, giving Lasserre rank~$1$ versus Lov\'asz--Schrijver $\mathrm{LS}_+$ rank at least $\lceil\sqrt{n}\rceil$), and at levels $1 \le r \le (n - 1)/2$ in dimensions $n = 2^m - 1$ ($m \ge 3$; dual-BCH polytopes, at most $2(n + 1)^r$ non-box facets).
-
-Second, we build a unified combinatorial atlas across the seven hierarchies: two classical combinatorial relaxations---two-way bisubmodular intersection and linear matroid parity---require a linear number of levels in all seven hierarchies simultaneously, while three further explicit families separate five distinct rank tiers among the seven hierarchies across constant, logarithmic, sublinear polynomial, and linear regimes. These results are verified in Lean.\footnote{Lemma~2.1 and Theorems~2.2, 3.1, and~3.2 are proved in Lean~4 from Lean's three standard axioms alone, and checked with lake comparator using nanoda~0.4.32: \url{https://github.com/david44hello/paper_lasserre-barriers-binary-polytopes/tree/v2.00/lean}}
+First, for any $0$--$1$ polytope containing a symmetric half-integral protection layer, we determine the exact integer threshold governing when level~$r$ of Lasserre's hierarchy can certify integer infeasibility. Controlled by the smallest root of a binary Krawtchouk polynomial, this universal ceiling extends Cornu\'ejols, Patil, and Wei's cropped-hypercube criterion to arbitrary, possibly asymmetric polytopes, and is attained constructively by explicit few-facet Sylvester--Hadamard and dual-BCH polytopes. Second, we build a unified combinatorial separation atlas: two canonical combinatorial relaxations---two-way bisubmodular intersection and linear matroid parity---require dimension-linear rank in all seven hierarchies simultaneously, while three explicit polytope families separate five distinct rank tiers across constant, logarithmic, sublinear, and linear regimes. These results are verified in Lean.\footnote{Lemma~2.1 and Theorems~2.2, 3.1, and~3.2 are proved in Lean~4 from Lean's three standard axioms alone, and checked with lake comparator using nanoda~0.4.32: \url{https://github.com/david44hello/paper_lasserre-barriers-binary-polytopes/tree/v2.00/lean}}
 \end{abstract}
 
 \input{figures/fig1_before_after_focused}
