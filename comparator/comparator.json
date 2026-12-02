@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Hierarchies.Paper.Challenge",
+  "solution_module": "Hierarchies",
+  "theorem_names": [
+    "Hierarchies.Paper.thm_las_zero",
+    "Hierarchies.Paper.thm_las_subset_lsplus_and_sa",
+    "Hierarchies.Paper.thm_hierarchy_inclusions",
+    "Hierarchies.Paper.thm_rank_monotonicity",
+    "Hierarchies.Paper.thm_cone_lift_int_hull",
+    "Hierarchies.Paper.lem_kraw_compress_a_roots",
+    "Hierarchies.Paper.lem_kraw_compress_a_opnorm",
+    "Hierarchies.Paper.lem_kraw_compress_a_sandwich",
+    "Hierarchies.Paper.lem_kraw_compress_a_small_r",
+    "Hierarchies.Paper.lem_kraw_compress_b",
+    "Hierarchies.Paper.lem_bch_indep",
+    "Hierarchies.Paper.lem_sylvester_hadamard",
+    "Hierarchies.Paper.lem_psym_cropped_cube",
+    "Hierarchies.Paper.thm_kraw_barrier_a",
+    "Hierarchies.Paper.thm_kraw_barrier_b",
+    "Hierarchies.Paper.thm_kraw_barrier_c",
+    "Hierarchies.Paper.lem_par_opp_facets",
+    "Hierarchies.Paper.lem_matroid_parity_rank_and_lp",
+    "Hierarchies.Paper.thm_seven_cliffs_a",
+    "Hierarchies.Paper.thm_seven_cliffs_b",
+    "Hierarchies.Paper.lem_product_rank",
+    "Hierarchies.Paper.step_lsplus_face_projection",
+    "Hierarchies.Paper.thm_multi_tier_a",
+    "Hierarchies.Paper.thm_multi_tier_b",
+    "Hierarchies.Paper.thm_multi_tier_c"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
