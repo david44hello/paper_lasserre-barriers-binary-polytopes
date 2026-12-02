@@ -1,6 +1,11 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import Hierarchies.Proofs.Krawtchouk
-import Hierarchies.Proofs.LasserreBarrier
+module
+
+public import Hierarchies.Proofs.Krawtchouk
+public import Hierarchies.Proofs.LasserreBarrier
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Sylvester--Hadamard Orthogonality & Facet Irredundancy, and Theorem 2.2 (C12, C14, C15, C16)

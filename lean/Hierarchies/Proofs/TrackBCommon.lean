@@ -1,5 +1,10 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import Hierarchies.Defs.PolytopeFamilies
+module
+
+public import Hierarchies.Defs.PolytopeFamilies
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Shared Combinatorial and Hierarchy Helpers

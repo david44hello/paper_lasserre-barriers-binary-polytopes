@@ -1,5 +1,10 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import Hierarchies.Defs.Operators
+module
+
+public import Hierarchies.Defs.Operators
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Binary Krawtchouk Polynomials, Tridiagonal Matrices, and Truncated Hypercube Operators

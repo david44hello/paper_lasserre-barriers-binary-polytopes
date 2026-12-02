@@ -1,5 +1,10 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import Hierarchies.Proofs.TrackBCommon
+module
+
+public import Hierarchies.Proofs.TrackBCommon
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Two-Way Bisubmodular Intersection Proofs (Section 3.1, Theorem 3.1(a))

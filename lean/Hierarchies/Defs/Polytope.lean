@@ -1,5 +1,10 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import Mathlib
+module
+
+public import Mathlib
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Binary Linear Relaxations, Half-Integral Layers, and Polytope Constructions
@@ -16,6 +21,8 @@ open scoped BigOperators
 noncomputable section
 
 namespace Hierarchies
+
+instance (priority := high) instAtLeastTwoTwo : Nat.AtLeastTwo 2 := ⟨Nat.le_refl 2⟩
 
 /-- An affine linear functional `g(x) = d - ∑ i, a_i x_i`. -/
 structure AffineIneq (n : ℕ) where

@@ -1,6 +1,11 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import Hierarchies.Defs.PolytopeFamilies
-import Hierarchies.Proofs.HierarchyProps
+module
+
+public import Hierarchies.Defs.PolytopeFamilies
+public import Hierarchies.Proofs.HierarchyProps
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Dual-BCH Independence, Cropped Hypercube Equivalence, and Universal Lasserre Barrier Core

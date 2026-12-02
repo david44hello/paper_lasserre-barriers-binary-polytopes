@@ -1,5 +1,10 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import Hierarchies.Proofs.TrackBCommon
+module
+
+public import Hierarchies.Proofs.TrackBCommon
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Product Rank Identity Across All Seven Hierarchies (Section 3.2, Claim `C21`)

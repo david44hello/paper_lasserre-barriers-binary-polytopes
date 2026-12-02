@@ -1,5 +1,10 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import Hierarchies.Defs.Polytope
+module
+
+public import Hierarchies.Defs.Polytope
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # The Seven Classical 0--1 Relaxation Hierarchies

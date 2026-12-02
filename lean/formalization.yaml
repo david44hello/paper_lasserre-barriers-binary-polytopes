@@ -1,0 +1,186 @@
+version: v0.4
+project:
+  name: Exact Lasserre Barriers and Seven-Hierarchy Separations for Binary Polytopes
+  description: >-
+    This formalization proves unconditionally in Lean 4 from Lean's three standard axioms alone
+    (propext, Classical.choice, Quot.sound) with zero custom axioms and zero sorry all 25
+    declarations of the focused v2.11 paper covering Section 2.1, Lemma 2.1, and Theorems 2.2,
+    3.1, and 3.2: (1) symmetric binary Krawtchouk spectral compression
+    ||A_1(Q_n^{<= r})||_op = lambda_max(K_{n,r}) = kappa_{n,r+1}, universal closed-form sandwich,
+    exact small-r formulas (r = 1, 2, 3), and unified W_0(c) six-hierarchy protection for P and
+    Q(P); (2) the exact universal W_0(c) Lasserre barrier c*(n, r) = ceil(kappa_{n,r+1}) - 1
+    across all 0-1 polytopes, constructive polynomial-facet attainment via dual-BCH P_Kraw(n, r)
+    and Q_Kraw(n, r), and level-1 attainment on < 4n facets via Sylvester-Hadamard P_H(n) and
+    Q_H(n); (3) simultaneous seven-hierarchy linear rank on two-way bisubmodular intersection R_k
+    and Lovasz's linear matroid parity relaxation P_MP(M_d, P_d); and (4) exact multi-tier
+    separations across five rank tiers via P_{n,q}, the two-inequality switch Q^{card}_{n,1}, and
+    the three-regime product K_n = Q_H(ceil(sqrt n)) x FRAC(K_n).
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.OC
+  - math.CO
+  - cs.CC
+  msc2020:
+  - 90C10
+  - 90C22
+  - 52B05
+sources:
+- title: Exact Lasserre Barriers and Seven-Hierarchy Separations for Binary Polytopes
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24752296
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24752296
+  relationship: formalizes
+- title: 'Expanded Version of "Exact Lasserre Barriers and Seven-Hierarchy Separations for Binary Polytopes"'
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24752295
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24752295
+  relationship: background
+status:
+  scope: >-
+    Formalizes the Focused v2.11 paper (10.5281/zenodo.24752296, 16 pp.; a pure exposition and figure
+    revision of v2.00 with zero mathematical theorem-statement changes, carrying over the unchanged
+    v2.00 Lean proof tree) in Lean 4.35.0: all 25
+    declarations in Hierarchies.Paper.Statements (covering all four numbered results — Lemma 2.1
+    and Theorems 2.2, 3.1, and 3.2 — plus Section 2.1 conventions, supporting lemmas, and proof
+    steps) are proved unconditionally from Lean's three standard axioms alone (propext,
+    Classical.choice, Quot.sound) with zero sorry anywhere in the proof library, zero custom
+    axioms, zero external mathematical hypotheses, and zero computer checks. The self-contained
+    Mathlib-only Palomar challenge (RegistryChallenge.lean) compares all 13 headline declarations
+    covering Lemma 2.1(a)-(b), Theorem 2.2(a)-(c), Theorem 3.1(a)-(b), and Theorem 3.2(a)-(c);
+    all 12 remaining supporting lemmas, Section 2.1 inclusions, and proof steps in
+    Hierarchies.Paper.Statements are also proved unconditionally and checked by the 25-target
+    paper comparator. Explicitly NOT formalized in Lean (as recorded in lean/CLAIM_MAP.tsv and
+    lean/AUDIT_NOTES.md): the illustrative large-n Hermite-limit asymptote in Figure 2 (row C26),
+    the geometric 2^n-facet irredundancy count of P_sym(n, r) (row C27; feasible-set equality
+    with the cropped hypercube is proved in C13), background literature comparison remarks
+    (L01-L06), expository roadmap text and Section 4 open directions, and the additional Sections
+    4-6 of the background Expanded companion (10.5281/zenodo.24752295, 35 pp.). Posted v2.11
+    editions: Focused 16-page PDF (10.5281/zenodo.24752296, concept 10.5281/zenodo.24717371,
+    Hexagon 2612.00144, PDF MD5 b71e828d74c05826af1e2a93173790d5) and Expanded 35-page PDF
+    (10.5281/zenodo.24752295, concept 10.5281/zenodo.24717367, Hexagon 2612.00145, PDF MD5
+    77f577133c63afb95f66087fcc8e0ff8).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: AI agents wrote Lean and carried out machine checks under the author's direction.
+fidelity:
+  divergences: >-
+    None on any formalized statement of the Focused v2.11 paper (10.5281/zenodo.24752296). As
+    documented in lean/AUDIT_NOTES.md, two internal proof routes differ from the printed sketches
+    while proving identical formal statements: (1) Lemma 2.1(a) extends the three-term Krawtchouk
+    recurrence from the n + 1 integer grid points to all real w via polynomial interpolation
+    (avoiding formal power-series logarithmic differentiation at noninteger w) and derives the
+    lower sandwich bound directly from a two-coordinate Rayleigh quotient; and (2) Theorem 2.2(a)
+    bounds the signed weighted adjacency quadratic form entrywise via |s_j| <= 1 and |v|
+    (avoiding diagonal sign conjugation over T subseteq S_k^c).
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    The independent reviewer matched all 13 compared headline declarations (Lemma 2.1 and
+    Theorems 2.2, 3.1, and 3.2) against the posted Focused v2.11 Zenodo PDF
+    (10.5281/zenodo.24752296, MD5 b71e828d74c05826af1e2a93173790d5; zero theorem-statement
+    changes from v2.00), verified that the only
+    library edits relative to tag v2.00 are Lean 4.35 module-mode headers, a single shared
+    Nat.AtLeastTwo 2 instance in Polytope.lean (preventing per-module _proof_1 divergence on
+    literal 2 : R), and a proof-irrelevant by-omega to pure-Nat term rewrite of m != 0 in
+    lem_bch_indep and thm_kraw_barrier_b (zero change of mathematical meaning across all
+    library files), cold-built the Lean 4.35.0 module-mode project, ran the
+    25/25 axiom and source-policy audit, and ran the 13-target Palomar registry comparator
+    (standard, nanoda 0.4.32, 6-kernel paranoid, and negative changed-definition control). The
+    25-target paper comparator (6-kernel paranoid) and whole-library kernel replay (leanchecker,
+    leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron) ran during packaging on the
+    byte-identical Lean tree; the reviewer checked their input hashes and log records.
+alignment:
+  namespace: Hierarchies.Paper
+  statements:
+  - source: Lemma 2.1(a) Krawtchouk generating function, recurrence, simple roots, and K_{n,r} spectrum (p. 5)
+    lean: Hierarchies.Paper.lem_kraw_compress_a_roots
+    module: RegistryChallenge
+    status: proved
+    note: Proves integer generating-function bridge, real 3-term recurrence, r + 1 distinct simple
+      roots in (0, n), exact spectrum of K_{n,r}, and kappa_{n,r+1} in (0, n).
+  - source: Lemma 2.1(a) truncated hypercube operator norm identity (p. 5)
+    lean: Hierarchies.Paper.lem_kraw_compress_a_opnorm
+    module: RegistryChallenge
+    status: proved
+    note: Proves ||A_1(Q_n^{<= r})||_op = lambda_max(K_{n,r}) = kappa_{n,r+1}.
+  - source: Lemma 2.1(a) universal closed-form sandwich for kappa_{n,r+1} (p. 5)
+    lean: Hierarchies.Paper.lem_kraw_compress_a_sandwich
+    module: RegistryChallenge
+    status: proved
+    note: Proves sqrt(r(n - r + 1)) <= kappa_{n,r+1} < n and < 2 sqrt(r(n - r + 1)) for 2r <= n + 1.
+  - source: Lemma 2.1(a) exact small-r values kappa_{n,2}, kappa_{n,3}, kappa_{n,4} (p. 5)
+    lean: Hierarchies.Paper.lem_kraw_compress_a_small_r
+    module: RegistryChallenge
+    status: proved
+    note: Exact closed-form formulas for r = 1 (n >= 2), r = 2 (n >= 3), and r = 3 (n >= 4).
+  - source: Lemma 2.1(b) unified W_0(c) six-hierarchy protection for P and Q(P) (p. 5)
+    lean: Hierarchies.Paper.lem_kraw_compress_b
+    module: RegistryChallenge
+    status: proved
+    note: Proves rank >= c + 1 across LS_+, SA, LS, BCC, Split, and CG for both P and Q(P).
+  - source: Theorem 2.2(a) exact universal W_0(c) Lasserre barrier across all 0-1 polytopes (p. 7)
+    lean: Hierarchies.Paper.thm_kraw_barrier_a
+    module: RegistryChallenge
+    status: proved
+    note: Proves universal lower bound Las-rank(P) >= r + 1 when c >= kappa_{n,r+1}, attainment by
+      P_sym(n, r), and exact characterization c*(n, r) = ceil(kappa_{n,r+1}) - 1.
+  - source: Theorem 2.2(b) constructive polynomial-facet attainment via dual-BCH P_Kraw and Q_Kraw (p. 7)
+    lean: Hierarchies.Paper.thm_kraw_barrier_b
+    module: RegistryChallenge
+    status: proved
+    note: For n = 2^m - 1 (m >= 3, 2r <= n - 1), P_Kraw and Q_Kraw have <= 2(n+1)^r non-box facets,
+      Las-rank <= r, and all six other ranks >= c*(n, r) + 1 = ceil(kappa_{n,r+1}).
+  - source: Theorem 2.2(c) level-1 attainment on < 4n facets via Sylvester-Hadamard P_H and Q_H (p. 8)
+    lean: Hierarchies.Paper.thm_kraw_barrier_c
+    module: RegistryChallenge
+    status: proved
+    note: For every n >= 2, P_H(n) (<= 4n - 4 facets, +-2 coefficients) and Q_H(n) (< 5n facets)
+      have Las-rank = 1 and all six other ranks >= ceil(sqrt n).
+  - source: Theorem 3.1(a) simultaneous seven-hierarchy linear rank on bisubmodular intersection R_k (p. 10)
+    lean: Hierarchies.Paper.thm_seven_cliffs_a
+    module: RegistryChallenge
+    status: proved
+    note: For k >= 1, verifies R_k is the intersection of two integral bisubmodular polyhedra with
+      CG = Split = k, BCC/LS/LS_+/SA >= k, and max(1, floor(4k/5)) <= Las-rank <= k.
+  - source: Theorem 3.1(b) simultaneous seven-hierarchy linear rank on linear matroid parity P_MP (p. 10)
+    lean: Hierarchies.Paper.thm_seven_cliffs_b
+    module: RegistryChallenge
+    status: proved
+    note: For d >= 1, proves CG = Split = d + 1, BCC/LS/LS_+/SA >= d + 1, and
+      floor(d^2 / (4(2d+1))) + 1 <= Las-rank <= 2d on P_MP(M_d, P_d).
+  - source: Theorem 3.2(a) exact three-tier separation on q-uniform independence polytope P_{n,q} (p. 13)
+    lean: Hierarchies.Paper.thm_multi_tier_a
+    module: RegistryChallenge
+    status: proved
+    note: Proves LS_+ = q - 1, Split/CG = Theta_q(log n) (exact ceil(log_2(n-1)) at q = 2), and
+      BCC/LS/SA >= n - q.
+  - source: Theorem 3.2(b) two-inequality cardinality-disjunction switch Q^{card}_{n,1} (p. 13)
+    lean: Hierarchies.Paper.thm_multi_tier_b
+    module: RegistryChallenge
+    status: proved
+    note: Proves 2 non-box facets, rank 1 in all six hierarchies other than CG, and
+      ceil(log_2 n) <= CG-rank <= ceil(log_2(n - 1)) + 2.
+  - source: Theorem 3.2(c) simultaneous strict three-regime separation on K_n = Q_H(ceil(sqrt n)) x FRAC(K_n) (p. 13)
+    lean: Hierarchies.Paper.thm_multi_tier_c
+    module: RegistryChallenge
+    status: proved
+    note: For n >= 16, proves Las-rank = 1, ceil(n^{1/4}) <= LS_+/Split/CG (with LS_+/Split <= ceil(sqrt n) + 1),
+      and BCC/LS/SA >= n - 2.

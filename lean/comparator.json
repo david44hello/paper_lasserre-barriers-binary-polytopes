@@ -1,0 +1,26 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "Hierarchies.Paper.lem_kraw_compress_a_roots",
+    "Hierarchies.Paper.lem_kraw_compress_a_opnorm",
+    "Hierarchies.Paper.lem_kraw_compress_a_sandwich",
+    "Hierarchies.Paper.lem_kraw_compress_a_small_r",
+    "Hierarchies.Paper.lem_kraw_compress_b",
+    "Hierarchies.Paper.thm_kraw_barrier_a",
+    "Hierarchies.Paper.thm_kraw_barrier_b",
+    "Hierarchies.Paper.thm_kraw_barrier_c",
+    "Hierarchies.Paper.thm_seven_cliffs_a",
+    "Hierarchies.Paper.thm_seven_cliffs_b",
+    "Hierarchies.Paper.thm_multi_tier_a",
+    "Hierarchies.Paper.thm_multi_tier_b",
+    "Hierarchies.Paper.thm_multi_tier_c"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

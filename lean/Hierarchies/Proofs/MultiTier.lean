@@ -1,5 +1,10 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import Hierarchies.Proofs.ProductRank
+module
+
+public import Hierarchies.Proofs.ProductRank
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Multi-Tier Separations Across Five Rank Tiers (Section 3.2, Theorem 3.2)

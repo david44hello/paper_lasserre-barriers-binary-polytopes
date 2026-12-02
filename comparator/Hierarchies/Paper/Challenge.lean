@@ -1,5 +1,10 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-import Hierarchies.Defs.PolytopeFamilies
+module
+
+public import Hierarchies.Defs.PolytopeFamilies
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Paper Statements
@@ -124,7 +129,7 @@ theorem lem_kraw_compress_b {n c : ℕ} (P : Relaxation01 n)
 /-- Section 2.2: Extended binary dual-BCH distribution `D_BCH^+(n, r)` has antipodally symmetric
 support of size `≤ 2(n + 1)^r` and is exact `(2r + 1)`-wise independent. -/
 theorem lem_bch_indep (m r : ℕ) (hm : 3 ≤ m) (hr1 : 1 ≤ r) (hr : 2 * r ≤ (2 ^ m - 1) - 1) :
-    have hm0 : m ≠ 0 := by omega
+    have hm0 : m ≠ 0 := Nat.ne_of_gt (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 2) hm)
     (pKraw m r hm0).nonBoxFacetCount ≤ 2 * ((2 ^ m - 1) + 1) ^ r ∧
     (∀ v : BCHParam m r, ∃ v' : BCHParam m r,
       bchSignVec m r hm0 v' = fun i => -bchSignVec m r hm0 v i) ∧
@@ -184,7 +189,7 @@ theorem thm_kraw_barrier_a (n r : ℕ) (hn : 2 ≤ n) (hr1 : 1 ≤ r) (hrn : r �
 /-- Theorem 2.2(b): Constructive polynomial-facet attainment via dual-BCH `P_Kraw(n, r)` and
 `Q_Kraw(n, r)` for `n = 2^m - 1`, `m ≥ 3`, `1 ≤ r ≤ (n - 1) / 2`. -/
 theorem thm_kraw_barrier_b (m r : ℕ) (hm : 3 ≤ m) (hr1 : 1 ≤ r) (hr : 2 * r ≤ (2 ^ m - 1) - 1) :
-    have hm0 : m ≠ 0 := by omega
+    have hm0 : m ≠ 0 := Nat.ne_of_gt (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 2) hm)
     let n := 2 ^ m - 1
     let P := pKraw m r hm0
     let Q := qKraw m r hm0
