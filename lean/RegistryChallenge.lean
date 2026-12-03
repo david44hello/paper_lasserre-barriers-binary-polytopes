@@ -667,9 +667,25 @@ theorem thm_kraw_barrier_c (n : ℕ) (hn : 2 ≤ n) :
     lb ≤ bccRank Q ∧ lb ≤ splitRank Q ∧ lb ≤ cgRank Q := by
   sorry
 
+/-- Section 3.1: Opposite-parity delta-matroid polytope `PAR_{2k}^{(opp)}`: H-description equals
+the convex hull of opposite-parity binary vertices, is the integral bisubmodular polyhedron of
+`parOppBisubmod k`, and for `k ≥ 2` every listed inequality is irredundant (facet-defining). -/
+theorem lem_par_opp_facets (k : ℕ) (hk : 1 ≤ k) :
+    (parOpp k).polytope = convexHull ℝ (parOppVerts k) ∧
+    IsBisubmodular (parOppBisubmod k) ∧
+    (parOpp k).polytope = bisubmodularPolyhedron (parOppBisubmod k) ∧
+    (2 ≤ k →
+      (parOpp k).ineqs.Nodup ∧
+      ∀ g ∈ (parOpp k).ineqs,
+        ∃ x' : Fin (2 * k) → ℝ,
+          (∀ i : Fin (2 * k), 0 < x' i ∧ x' i < 1) ∧
+          g.eval x' < 0 ∧
+          (∀ g' ∈ (parOpp k).ineqs, g' ≠ g → 0 < g'.eval x')) := by
+  sorry
+
 /-- Theorem 3.1(a): Simultaneous seven-hierarchy linear rank on two-way bisubmodular
-intersection `R_k` for every `k ≥ 1`, including explicit verification that `R_k` is the
-intersection of two integral bisubmodular polyhedra. -/
+intersection `R_k` for every `k ≥ 1`; combined with `lem_par_opp_facets`, certifies that `R_k`
+is the intersection of two integral bisubmodular polyhedra. -/
 theorem thm_seven_cliffs_a (k : ℕ) (hk : 1 ≤ k) :
     let R := bisubmodularRk k
     IsBisubmodular (unifBaseBisubmod k) ∧

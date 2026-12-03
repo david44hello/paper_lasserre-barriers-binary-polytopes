@@ -54,9 +54,10 @@ status:
     steps) are proved unconditionally from Lean's three standard axioms alone (propext,
     Classical.choice, Quot.sound) with zero sorry anywhere in the proof library, zero custom
     axioms, zero external mathematical hypotheses, and zero computer checks. The self-contained
-    Mathlib-only Palomar challenge (RegistryChallenge.lean) compares all 13 headline declarations
-    covering Lemma 2.1(a)-(b), Theorem 2.2(a)-(c), Theorem 3.1(a)-(b), and Theorem 3.2(a)-(c);
-    all 12 remaining supporting lemmas, Section 2.1 inclusions, and proof steps in
+    Mathlib-only Palomar challenge (RegistryChallenge.lean) compares 14 headline declarations
+    covering Lemma 2.1(a)-(b), Theorem 2.2(a)-(c), the opposite-parity integral bisubmodular
+    polyhedron characterization (lem_par_opp_facets), Theorem 3.1(a)-(b), and Theorem 3.2(a)-(c);
+    all 11 remaining supporting lemmas, Section 2.1 inclusions, and proof steps in
     Hierarchies.Paper.Statements are also proved unconditionally and checked by the 25-target
     paper comparator. Explicitly NOT formalized in Lean (as recorded in lean/CLAIM_MAP.tsv and
     lean/AUDIT_NOTES.md): the illustrative large-n Hermite-limit asymptote in Figure 2 (row C26),
@@ -93,20 +94,19 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    The independent reviewer matched all 13 compared headline declarations (Lemma 2.1 and
-    Theorems 2.2, 3.1, and 3.2) against the posted Focused v2.11 Zenodo PDF
+    The independent verifier matched all 14 compared declarations (Lemma 2.1, Theorem 2.2,
+    lem_par_opp_facets, Theorem 3.1, and Theorem 3.2) against the posted Focused v2.11 Zenodo PDF
     (10.5281/zenodo.24752296, MD5 b71e828d74c05826af1e2a93173790d5; zero theorem-statement
-    changes from v2.00), verified that the only
+    changes from v2.00), verified that Hierarchies/ is byte-identical to v2.12 (whose only
     library edits relative to tag v2.00 are Lean 4.35 module-mode headers, a single shared
-    Nat.AtLeastTwo 2 instance in Polytope.lean (preventing per-module _proof_1 divergence on
-    literal 2 : R), and a proof-irrelevant by-omega to pure-Nat term rewrite of m != 0 in
-    lem_bch_indep and thm_kraw_barrier_b (zero change of mathematical meaning across all
-    library files), cold-built the Lean 4.35.0 module-mode project, ran the
-    25/25 axiom and source-policy audit, and ran the 13-target Palomar registry comparator
+    Nat.AtLeastTwo 2 instance in Polytope.lean preventing per-module _proof_1 divergence on
+    literal 2 : R, and a proof-irrelevant by-omega to pure-Nat term rewrite of m != 0 in
+    lem_bch_indep and thm_kraw_barrier_b), cold-built the Lean 4.35.0 module-mode project, ran the
+    25/25 axiom and source-policy audit, and ran the 14-target Palomar registry comparator
     (standard, nanoda 0.4.32, 6-kernel paranoid, and negative changed-definition control). The
     25-target paper comparator (6-kernel paranoid) and whole-library kernel replay (leanchecker,
     leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron) ran during packaging on the
-    byte-identical Lean tree; the reviewer checked their input hashes and log records.
+    byte-identical Lean tree; the verifier checked their input hashes and log records.
 alignment:
   namespace: Hierarchies.Paper
   statements:
@@ -154,12 +154,21 @@ alignment:
     status: proved
     note: For every n >= 2, P_H(n) (<= 4n - 4 facets, +-2 coefficients) and Q_H(n) (< 5n facets)
       have Las-rank = 1 and all six other ranks >= ceil(sqrt n).
+  - source: Section 3.1 opposite-parity delta-matroid polytope PAR_{2k}^{(opp)} integrality, bisubmodularity, and facets (p. 10)
+    lean: Hierarchies.Paper.lem_par_opp_facets
+    module: RegistryChallenge
+    status: proved
+    note: Proves (parOpp k).polytope = convexHull R (parOppVerts k) (integrality), IsBisubmodular
+      (parOppBisubmod k), (parOpp k).polytope = bisubmodularPolyhedron (parOppBisubmod k), and
+      facet irredundancy for k >= 2.
   - source: Theorem 3.1(a) simultaneous seven-hierarchy linear rank on bisubmodular intersection R_k (p. 10)
     lean: Hierarchies.Paper.thm_seven_cliffs_a
     module: RegistryChallenge
     status: proved
-    note: For k >= 1, verifies R_k is the intersection of two integral bisubmodular polyhedra with
-      CG = Split = k, BCC/LS/LS_+/SA >= k, and max(1, floor(4k/5)) <= Las-rank <= k.
+    note: For k >= 1, proves IsBisubmodular (unifBaseBisubmod k), integrality of its polyhedron,
+      R_k = bisubmodularPolyhedron (parOppBisubmod k) cap bisubmodularPolyhedron (unifBaseBisubmod k)
+      (together with lem_par_opp_facets establishing bisubmodularity and integrality of both
+      factors), CG = Split = k, BCC/LS/LS_+/SA >= k, and max(1, floor(4k/5)) <= Las-rank <= k.
   - source: Theorem 3.1(b) simultaneous seven-hierarchy linear rank on linear matroid parity P_MP (p. 10)
     lean: Hierarchies.Paper.thm_seven_cliffs_b
     module: RegistryChallenge
