@@ -10,8 +10,8 @@ project:
     exact small-r formulas (r = 1, 2, 3), and unified W_0(c) six-hierarchy protection for P and
     Q(P); (2) the exact universal W_0(c) Lasserre barrier c*(n, r) = ceil(kappa_{n,r+1}) - 1
     across all 0-1 polytopes, constructive polynomial-facet attainment via dual-BCH P_Kraw(n, r)
-    and Q_Kraw(n, r), and level-1 attainment on < 4n facets via Sylvester-Hadamard P_H(n) and
-    Q_H(n); (3) simultaneous seven-hierarchy linear rank on two-way bisubmodular intersection R_k
+    and Q_Kraw(n, r), and level-1 attainment via Sylvester-Hadamard P_H(n) (<= 4n - 4 < 4n non-box
+    inequalities) and its cone lift Q_H(n) (< 5n non-box inequalities); (3) simultaneous seven-hierarchy linear rank on two-way bisubmodular intersection R_k
     and Lovasz's linear matroid parity relaxation P_MP(M_d, P_d); and (4) exact multi-tier
     separations across five rank tiers via P_{n,q}, the two-inequality switch Q^{card}_{n,1}, and
     the three-regime product K_n = Q_H(ceil(sqrt n)) x FRAC(K_n).
@@ -106,7 +106,9 @@ review:
     (standard, nanoda 0.4.32, 6-kernel paranoid, and negative changed-definition control). The
     25-target paper comparator (6-kernel paranoid) and whole-library kernel replay (leanchecker,
     leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron) ran during packaging on the
-    byte-identical Lean tree; the verifier checked their input hashes and log records.
+    byte-identical Lean tree; the verifier checked their input hashes and log records. Tag v2.14
+    updates only lean/formalization.yaml relative to v2.13 (zero Lean or comparator changes),
+    carrying over all verified v2.13 build and multi-kernel comparator receipts by hash identity.
 alignment:
   namespace: Hierarchies.Paper
   statements:
@@ -146,14 +148,17 @@ alignment:
     lean: Hierarchies.Paper.thm_kraw_barrier_b
     module: RegistryChallenge
     status: proved
-    note: For n = 2^m - 1 (m >= 3, 2r <= n - 1), P_Kraw and Q_Kraw have <= 2(n+1)^r non-box facets,
-      Las-rank <= r, and all six other ranks >= c*(n, r) + 1 = ceil(kappa_{n,r+1}).
-  - source: Theorem 2.2(c) level-1 attainment on < 4n facets via Sylvester-Hadamard P_H and Q_H (p. 8)
+    note: For n = 2^m - 1 (m >= 3, 2r <= n - 1), proves P_Kraw has <= 2(n+1)^r non-box inequalities
+      (its cone lift Q_Kraw adds n dominance inequalities by definition, giving <= 2(n+1)^r + n),
+      and both P_Kraw and Q_Kraw have Las-rank <= r and all six other ranks >= c*(n, r) + 1 =
+      ceil(kappa_{n,r+1}).
+  - source: Theorem 2.2(c) level-1 attainment via Sylvester-Hadamard P_H (<= 4n - 4 non-box inequalities) and Q_H (< 5n non-box inequalities) (p. 8)
     lean: Hierarchies.Paper.thm_kraw_barrier_c
     module: RegistryChallenge
     status: proved
-    note: For every n >= 2, P_H(n) (<= 4n - 4 facets, +-2 coefficients) and Q_H(n) (< 5n facets)
-      have Las-rank = 1 and all six other ranks >= ceil(sqrt n).
+    note: For every n >= 2, proves P_H(n) has <= 4n - 4 (< 4n) non-box inequalities with +-2
+      coefficients, its cone lift Q_H(n) has < 5n non-box inequalities, and both have Las-rank = 1
+      and all six other ranks >= ceil(sqrt n).
   - source: Section 3.1 opposite-parity delta-matroid polytope PAR_{2k}^{(opp)} integrality, bisubmodularity, and facets (p. 10)
     lean: Hierarchies.Paper.lem_par_opp_facets
     module: RegistryChallenge
