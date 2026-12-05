@@ -71,7 +71,7 @@
 
 \title{\Large\bfseries Exact Lasserre Barriers and Seven-Hierarchy\\ Separations for Binary Polytopes}
 \author{Dave Goel}
-\date{\small First version: December 1, 2026. This version (2.11): December 2, 2026.}
+\date{\small First version: December 1, 2026. This version (2.12): December 5, 2026.}
 
 \begin{document}
 \maketitle
@@ -79,7 +79,7 @@
 \begin{abstract}
 How much stronger is Lasserre's sum-of-squares hierarchy than classical cutting-plane and lift-and-project hierarchies on $0$--$1$ polytopes? We answer this question in two complementary ways across seven classical hierarchies: Chv\'atal--Gomory, split cuts, Balas--Ceria--Cornu\'ejols, Lov\'asz--Schrijver (linear and semidefinite), Sherali--Adams, and Lasserre.\footnote{Expanded version, with biased-layer, multi-split, convex-cover/Stabbing Planes, quantum $\mathrm{NPA}_r$, and compact-manifold extensions~\cite{Goel2026Expanded}: \url{https://hexagonmath.org/2612.00145}}
 
-First, for any $0$--$1$ polytope containing a symmetric half-integral protection layer, we determine the exact integer threshold governing when level~$r$ of Lasserre's hierarchy can certify integer infeasibility. Controlled by the smallest root of a binary Krawtchouk polynomial, this universal ceiling extends Cornu\'ejols, Patil, and Wei's cropped-hypercube criterion to arbitrary, possibly asymmetric polytopes, and is attained constructively by explicit few-facet Sylvester--Hadamard and dual-BCH polytopes. Second, we build a unified combinatorial separation atlas: two canonical combinatorial relaxations---two-way bisubmodular intersection and linear matroid parity---require dimension-linear rank in all seven hierarchies simultaneously, while three explicit polytope families separate five distinct rank tiers across constant, logarithmic, sublinear, and linear regimes. These results are verified in Lean.\footnote{Lemma~2.1 and Theorems~2.2, 3.1, and~3.2 are proved in Lean~4 from Lean's three standard axioms alone, and checked with lake comparator using nanoda~0.4.32: \url{https://github.com/david44hello/paper_lasserre-barriers-binary-polytopes/tree/v2.00/lean}}
+First, for any $0$--$1$ polytope containing a symmetric half-integral protection layer, we determine the exact integer threshold governing when level~$r$ of Lasserre's hierarchy can certify integer infeasibility. Controlled by the smallest root of a binary Krawtchouk polynomial, this universal ceiling extends Cornu\'ejols, Patil, and Wei's cropped-hypercube criterion to arbitrary, possibly asymmetric polytopes, and is attained constructively by explicit few-facet Sylvester--Hadamard and dual-BCH polytopes. Second, we build a unified combinatorial separation atlas: two canonical combinatorial relaxations---two-way bisubmodular intersection and linear matroid parity---require dimension-linear rank in all seven hierarchies simultaneously, while three explicit polytope families separate five distinct rank tiers across constant, logarithmic, sublinear, and linear regimes. These results are verified in Lean.\footnote{Lemma~2.1 and Theorems~2.2, 3.1, and~3.2 are proved in Lean~4 from Lean's three standard axioms alone, checked with lake comparator using nanoda~0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000086&version=1} with Lean source at \url{https://github.com/david44hello/paper_lasserre-barriers-binary-polytopes/tree/v2.14/lean}}
 \end{abstract}
 
 \input{figures/fig1_before_after_focused}

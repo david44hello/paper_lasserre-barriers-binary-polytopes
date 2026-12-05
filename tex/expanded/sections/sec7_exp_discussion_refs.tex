@@ -5,26 +5,27 @@ Across Sections~\ref{sec:krawtchouk}--\ref{sec:exp-manifolds}, we have establish
 \paragraph{Open Problem 7.1 (Breaking $\Theta(\sqrt{rn})$ beyond $W_p(c)$).}
 Theorem~\ref{thm:kraw-barrier}(a) shows that within $W_0(c)$-protected $0$--$1$ polytopes, Lasserre level~$1$ can never surpass $c^*(n, 1) = \lceil\sqrt{n}\rceil - 1$ (and Theorem~\ref{thm:biased-kraw}(a) extends this level-$1$ $O(\sqrt{n})$ barrier to biased layers $W_p(c)$). Whether a polynomial-facet $0$--$1$ polytope with genuinely correlated non-$W_p(c)$ protection can achieve $\operatorname{Las-rank} = O(1)$ alongside $\operatorname{LS_+-rank} = \omega(\sqrt{n})$ remains open.
 
-\paragraph{Open Problem 7.2 (Exact Lasserre rank constants on $R_k$ and $P_{\mathrm{MP}}$).}
-Closing the constant gaps between the lower and upper Lasserre bounds in Theorem~\ref{thm:seven-cliffs}---$[\max(1, \lfloor\frac{4}{5}k\rfloor), k]$ on $R_k$ and $[\lfloor\frac{d^2}{4(2d+1)}\rfloor + 1, 2d]$ on $P_{\mathrm{MP}}(M_d, \mathcal{P}_d)$---remains open.
+\paragraph{Conjecture 7.2 (Exact Lasserre rank on $R_k$ and $P_{\mathrm{MP}}$).}
+We conjecture that $\operatorname{Las-rank}(R_k) = k$ for every $k \ge 1$ (closing the $[\max(1, \lfloor\frac{4}{5}k\rfloor), k]$ gap in Theorem~\ref{thm:seven-cliffs} to match $\operatorname{SA-rank}(R_k) = k$), while determining the exact constant in $[\lfloor\frac{d^2}{4(2d+1)}\rfloor + 1, 2d]$ on $P_{\mathrm{MP}}(M_d, \mathcal{P}_d)$ remains open.
 
 \paragraph{Open Problem 7.3 (Sharp constants for Stabbing Planes trees and quantum $\mathrm{NPA}_r$ thresholds).}
 Theorem~\ref{thm:cross-d}(b) pins down the exact exponent $\exp(c^2/(2n))$ for general convex covers of $\operatorname{conv}(W_0(c))$ at $p = \tfrac{1}{2}$, leaving open whether actual Stabbing Planes trees achieve a matching upper bound. Likewise, closing the remaining constant factors in our $\Theta(\sqrt{m})$ $\mathrm{NPA}_r$ thresholds for frustrated $d$-level toric codes (factor of~$4$) and planar-grid LCS games (factor of~$2$) remains open.
 
-\paragraph{Open Problem 7.4 (Accelerated $O(1/r^2)$ Lasserre rates on compact homogeneous manifolds).}
-Theorems~\ref{thm:grassmann-sos}--\ref{thm:exceptional-flags} obtain explicit $O(1/r)$ smoothing-kernel rates for smooth functions on complex Grassmannians, unitary groups, and multi-step exceptional flag manifolds (and $O(1/\sqrt{r})$ for Lipschitz functions on the latter two). By contrast, extremal polynomial kernels achieve accelerated $O(1/r^2)$ rates on the sphere and on products of spheres, balls, simplices, and hypercubes~\cite{dKL19,FF21,Mag26}; whether analogous $O(1/r^2)$ rates hold on compact unitary groups and multi-step exceptional flag manifolds remains open.
+\paragraph{Conjecture 7.4 (Accelerated $O(1/r^2)$ Lasserre rates on compact homogeneous manifolds).}
+Theorems~\ref{thm:grassmann-sos}--\ref{thm:exceptional-flags} obtain explicit $O(1/r)$ smoothing-kernel rates for smooth functions on complex Grassmannians, unitary groups, and multi-step exceptional flag manifolds (and $O(1/\sqrt{r})$ for Lipschitz functions on the latter two). Because extremal polynomial kernels achieve accelerated $O(1/r^2)$ rates on the sphere and on products of spheres, balls, simplices, and hypercubes~\cite{dKL19,FF21,Mag26}, we conjecture that accelerated $O(1/r^2)$ sum-of-squares convergence rates also hold for smooth functions on compact unitary groups and multi-step exceptional flag manifolds.
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
 
 {\small
 \begin{thebibliography}{99}
-\setlength{\itemsep}{0.5pt}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
 
 \bibitem{Goel2026Focused}
 D.~Goel,
 \emph{Exact Lasserre Barriers and Seven-Hierarchy Separations for Binary Polytopes},
-preprint, December 2026, \url{https://doi.org/10.5281/zenodo.24717371}
+preprint, December 2026, Hexagon: \url{https://hexagonmath.org/2612.00144} and Zenodo: \url{https://doi.org/10.5281/zenodo.24717371} and Palomar: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000086&version=1}
 
 \bibitem{ABRB26}
 A.~Almasi, D.~Bug\'ar, C.~Rouz\'e, and P.~Brown,
