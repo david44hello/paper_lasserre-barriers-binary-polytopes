@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-20 17:40:23 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `83c25f9574ab06e66e1e1f9e0d7c7d4c39702a7efad084a78a9e431831443a52`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-20 17:40:22 UTC** (signed by DigiCert, serial `0x5BD8BCFB9778CCA63BBA6F53F0DDDEA6`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-20 17:40 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #980959 at 2026-12-20 17:44:32 UTC** (block hash `00000000000000000001cf61ef7b2c03ef8ab5c1ce13712a3af6139b7ef2a23f`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -56,8 +56,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `83c25f9574ab06e66e1e1f9e0d7c7d4c39702a7efad084a78a9e431831443a52`) at **`2026-12-20 17:40:22 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `Goel_Exact_Lasserre_Barriers_Seven_Hierarchy_v3.pdf.tsr` certifies `Goel_Exact_Lasserre_Barriers_Seven_Hierarchy_v3.pdf` (SHA-256 `c1121a10b71d590f73b39ca96b64850a2540efc2aa20e5c35e33081e9e493898`) at **`2026-12-20 17:40:22 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `83c25f9574ab06e66e1e1f9e0d7c7d4c39702a7efad084a78a9e431831443a52`) — **Pending Bitcoin confirmation — submitted 2026-12-20 17:40 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `Goel_Exact_Lasserre_Barriers_Seven_Hierarchy_v3.pdf.ots` certifies `Goel_Exact_Lasserre_Barriers_Seven_Hierarchy_v3.pdf` (SHA-256 `c1121a10b71d590f73b39ca96b64850a2540efc2aa20e5c35e33081e9e493898`) — **Pending Bitcoin confirmation — submitted 2026-12-20 17:40 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `83c25f9574ab06e66e1e1f9e0d7c7d4c39702a7efad084a78a9e431831443a52`) — **Confirmed in Bitcoin block #980959 at `2026-12-20 17:44:32 UTC`** (block `00000000000000000001cf61ef7b2c03ef8ab5c1ce13712a3af6139b7ef2a23f`).
+- **OpenTimestamps (`.ots`):** `Goel_Exact_Lasserre_Barriers_Seven_Hierarchy_v3.pdf.ots` certifies `Goel_Exact_Lasserre_Barriers_Seven_Hierarchy_v3.pdf` (SHA-256 `c1121a10b71d590f73b39ca96b64850a2540efc2aa20e5c35e33081e9e493898`) — **Confirmed in Bitcoin block #980959 at `2026-12-20 17:44:32 UTC`** (block `00000000000000000001cf61ef7b2c03ef8ab5c1ce13712a3af6139b7ef2a23f`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25457731
