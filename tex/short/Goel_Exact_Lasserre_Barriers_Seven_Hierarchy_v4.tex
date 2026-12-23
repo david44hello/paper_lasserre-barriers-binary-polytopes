@@ -1,0 +1,113 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\renewcommand{\floatpagefraction}{0.85}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,patterns}
+\usepackage{hyperref}
+
+\definecolor{linkblue}{RGB}{0,70,170}
+\definecolor{okgreen}{RGB}{24,115,52}
+\definecolor{okgreenfill}{RGB}{230,246,227}
+\definecolor{failred}{RGB}{175,28,42}
+\definecolor{failredfill}{RGB}{236,184,188}
+\definecolor{opengrey}{RGB}{115,115,120}
+\definecolor{opengreyfill}{RGB}{238,238,240}
+\definecolor{accentblue}{RGB}{26,84,154}
+\definecolor{accentbluefill}{RGB}{210,228,248}
+\definecolor{logbluefill}{RGB}{178,206,242}
+\definecolor{accentteal}{RGB}{14,110,102}
+\definecolor{accenttealfill}{RGB}{186,228,224}
+\definecolor{accentpurple}{RGB}{102,48,148}
+\definecolor{accentpurplefill}{RGB}{218,204,238}
+\definecolor{deepblue}{RGB}{20,58,118}
+\definecolor{deepbluefill}{RGB}{172,200,234}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue,
+  pdftitle={Exact Lasserre Barriers and Seven-Hierarchy Separations for Binary Polytopes},
+  pdfauthor={Dave Goel}
+}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+
+\title{\Large\bfseries Exact Lasserre Barriers and Seven-Hierarchy\\ Separations for Binary Polytopes}
+\author{Dave Goel}
+\date{}
+
+\usepackage{xurl}
+\urlstyle{same}
+\dimen\footins=9.2in
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\vspace{0pt}
+\begin{center}
+\small \href{https://doi.org/10.5281/zenodo.24717372}{December 1, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/OFBUN.PUBCP}{mathpreprints.org/OFBUN.PUBCP}
+\end{center}
+
+\begin{abstract}
+How much stronger is Lasserre's sum-of-squares hierarchy than classical cutting-plane and lift-and-project hierarchies on $0$--$1$ polytopes? We answer this question in two complementary ways across seven classical hierarchies: Chv\'atal--Gomory, split cuts, Balas--Ceria--Cornu\'ejols, Lov\'asz--Schrijver (linear and semidefinite), Sherali--Adams, and Lasserre.
+
+First, for any $0$--$1$ polytope containing a symmetric half-integral protection layer, we determine the exact integer threshold governing when level~$r$ of Lasserre's hierarchy can certify integer infeasibility. Controlled by the smallest root of a binary Krawtchouk polynomial, this universal ceiling extends Cornu\'ejols, Patil, and Wei's cropped-hypercube criterion to arbitrary, possibly asymmetric polytopes, and is attained constructively by explicit few-facet Sylvester--Hadamard and dual-BCH polytopes. Second, we build a unified combinatorial separation atlas: two canonical combinatorial relaxations---two-way bisubmodular intersection and linear matroid parity---require dimension-linear rank in all seven hierarchies simultaneously, while three explicit polytope families separate five distinct rank tiers across constant, logarithmic, sublinear, and linear regimes.\footnotemark[2]
+\end{abstract}
+\vspace{16pt}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_lasserre-barriers-binary-polytopes/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-01, 22:41 UTC} --- v1.40: \href{https://doi.org/10.5281/zenodo.24717372}{doi:10.5281/zenodo.24717372} (latest \href{https://doi.org/10.5281/zenodo.24717371}{24717371}) $\cdot$ \href{https://hexagonmath.org/2612.00144}{Hexagon 2612.00144}
+\item \textbf{2026-12-02, 11:43 UTC} --- v2.00: \href{https://doi.org/10.5281/zenodo.24748175}{doi:10.5281/zenodo.24748175} $\cdot$ \href{https://github.com/david44hello/paper_lasserre-barriers-binary-polytopes/tree/v2.00}{GitHub v2.00}
+\item \textbf{2026-12-02, 14:29 UTC} --- v2.11: \href{https://doi.org/10.5281/zenodo.24752296}{doi:10.5281/zenodo.24752296}
+\item \textbf{2026-12-05, 23:37 UTC} --- v2.12: \href{https://doi.org/10.5281/zenodo.24878310}{doi:10.5281/zenodo.24878310} $\cdot$ \href{https://github.com/david44hello/paper_lasserre-barriers-binary-polytopes/tree/v2.12}{GitHub v2.12}
+\item \textbf{2026-12-20, 17:40 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25457731}{doi:10.5281/zenodo.25457731} $\cdot$ \href{https://github.com/david44hello/paper_lasserre-barriers-binary-polytopes/tree/v3}{GitHub v3}
+\item \textbf{2026-12-23, 04:23 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25551590}{doi:10.5281/zenodo.25551590} $\cdot$ \href{https://github.com/david44hello/paper_lasserre-barriers-binary-polytopes/tree/v4}{GitHub v4}
+\end{itemize}
+Expanded version, with biased-layer, multi-split, convex-cover/Stabbing Planes, quantum $\mathrm{NPA}_r$, and compact-manifold extensions~\cite{Goel2026Expanded}: \url{https://hexagonmath.org/2612.00145}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_lasserre-barriers-binary-polytopes/tree/v2.00/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-12-03-000086} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000086&version=1} registers 14 selected statements, covering Lemma~2.1, Theorems~2.2, 3.1, and~3.2, and~Section~3.1 opposite-parity facets, on tag \url{https://github.com/david44hello/paper_lasserre-barriers-binary-polytopes/tree/v2.14/lean} ). All 25 checked statements (the five hierarchy foundations of~Section~2.1, Lemma~2.1, Theorems~2.2, 3.1, and~3.2, and the supporting lemmas and steps of~Sections~2--3) are proved unconditionally using only Lean's three standard axioms (the large-$n$ Hermite asymptote illustration in~Figure~2, the geometric facet-irredundancy remark for the symmetric cropped hypercube, and the companion expanded paper~\cite{Goel2026Expanded} lie outside this formalization).}
+\setcounter{footnote}{2}
+
+\input{figures/fig1_before_after_focused}
+\input{sections/sec1_intro}
+\input{sections/sec2_krawtchouk_lasserre}
+\input{sections/sec3_seven_hierarchy_atlas}
+\input{figures/fig3_seven_hierarchy_atlas}
+\input{sections/sec4_discussion_refs}
+
+\end{document}

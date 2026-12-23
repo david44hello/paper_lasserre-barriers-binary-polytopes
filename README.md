@@ -4,24 +4,26 @@ Author: Dave Goel (ORCID: https://orcid.org/0009-0008-7568-1943)
 
 ## Papers & Registry
 
-- **Focused paper (v3, December 20, 2026):**
-  - PDF: [paper/Goel_Exact_Lasserre_Barriers_Seven_Hierarchy_v3.pdf](paper/Goel_Exact_Lasserre_Barriers_Seven_Hierarchy_v3.pdf) (`17 pages`)
-  - LaTeX source: [tex/short/Goel_Exact_Lasserre_Barriers_Seven_Hierarchy_v3.tex](tex/short/Goel_Exact_Lasserre_Barriers_Seven_Hierarchy_v3.tex)
+- **Focused paper (v4):**
+  - PDF: [paper/Goel_Exact_Lasserre_Barriers_Seven_Hierarchy_v4.pdf](paper/Goel_Exact_Lasserre_Barriers_Seven_Hierarchy_v4.pdf) (`17 pages`)
+  - LaTeX source: [tex/short/Goel_Exact_Lasserre_Barriers_Seven_Hierarchy_v4.tex](tex/short/Goel_Exact_Lasserre_Barriers_Seven_Hierarchy_v4.tex)
+  - Permanent record: https://mathpreprints.org/OFBUN.PUBCP
   - Hexagon: https://hexagonmath.org/2612.00144
   - Zenodo (all versions): https://doi.org/10.5281/zenodo.24717371
-  - Zenodo (v3): https://doi.org/10.5281/zenodo.25457731
+  - Zenodo (v4): https://doi.org/10.5281/zenodo.25551590
   - Cryptographic timestamp proofs: [timestamps](https://github.com/david44hello/paper_lasserre-barriers-binary-polytopes/tree/main/timestamps)
-  - Palomar Registry (`PALOMAR-2026-12-03-000086`): https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000086&version=1 (registered from tag [`v2.14`](https://github.com/david44hello/paper_lasserre-barriers-binary-polytopes/tree/v2.14/lean), covering 14 selected targets of Lemma 2.1 and Theorems 2.2, 3.1, and 3.2)
 - **Expanded companion (v2.12, December 5, 2026):**
   - Hexagon: https://hexagonmath.org/2612.00145
   - Zenodo (all versions): https://doi.org/10.5281/zenodo.24717367
 
-Version v3 standardizes the front-page Lean verification wording and public chronology of the focused paper; the mathematics and Lean 4 formalization are unchanged. All 25 compared declarations are preserved at immutable tag [`v2.00`](https://github.com/david44hello/paper_lasserre-barriers-binary-polytopes/tree/v2.00/lean), and the 14-target Palomar registration is anchored at immutable tag [`v2.14`](https://github.com/david44hello/paper_lasserre-barriers-binary-polytopes/tree/v2.14/lean).
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_lasserre-barriers-binary-polytopes/tree/v2.00/lean (checked with `lake comparator` using `nanoda` 0.4.32; Palomar entry `PALOMAR-2026-12-03-000086` v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000086&version=1 registers 14 selected statements, covering Lemma 2.1, Theorems 2.2, 3.1, and 3.2, and Section 3.1 opposite-parity facets, on tag https://github.com/david44hello/paper_lasserre-barriers-binary-polytopes/tree/v2.14/lean ). All 25 checked statements (the five hierarchy foundations of Section 2.1, Lemma 2.1, Theorems 2.2, 3.1, and 3.2, and the supporting lemmas and steps of Sections 2–3) are proved unconditionally using only Lean's three standard axioms (the large-n Hermite asymptote illustration in Figure 2, the geometric facet-irredundancy remark for the symmetric cropped hypercube, and the companion expanded paper lie outside this formalization).
 
 ## What is in this repository
 
-- `paper/` — frozen PDFs of the focused paper (`Goel_Exact_Lasserre_Barriers_Seven_Hierarchy_v3.pdf`, v3, 17 pages) and expanded companion (`Goel_Exact_Lasserre_Barriers_Seven_Hierarchy_Expanded.pdf`, v2.12, 35 pages).
-- `tex/short/` — public LaTeX source for the focused paper (v3).
+- `paper/` — frozen PDFs of the focused paper (`Goel_Exact_Lasserre_Barriers_Seven_Hierarchy_v4.pdf`, v4, 17 pages) and expanded companion (`Goel_Exact_Lasserre_Barriers_Seven_Hierarchy_Expanded.pdf`, v2.12, 35 pages).
+- `tex/short/` — public LaTeX source for the focused paper (v4).
 - `tex/expanded/` — public LaTeX source for the expanded companion (v2.12).
 - [lean/](lean/) — Lean 4 formalization of all 25 declarations covering Section 2.1, Lemma 2.1, and Theorems 2.2, 3.1, and 3.2 from Lean's three standard axioms alone. Its README says what is proved and how to verify it.
 - [comparator/](comparator/) — Independent statement challenge and configuration for checking the Lean proofs with `lake comparator`.
